@@ -1,4 +1,4 @@
-export const inquiryServices: Record<string, string> = { website: "Svetainė", shop: "El. parduotuvė", redesign: "Svetainės atnaujinimas", automation: "AI automatizacija", apps: "Programa", integrations: "Integracijos", seo: "SEO ir priežiūra", motion: "Judesio reklama", ads3d: "3D reklama", social: "Socialinių tinklų paketas", geo: "AI matomumas", chatbot: "AI pokalbių asistentas", analytics: "Duomenų analitika", bots: "Telegram ir Discord botai" }
+export const inquiryServices: Record<string, string> = { website: "Svetainė", shop: "El. parduotuvė", redesign: "Svetainės atnaujinimas", automation: "AI automatizacija", apps: "Programa", integrations: "Integracijos", seo: "SEO ir priežiūra", motion: "Judesio reklama", ads3d: "3D reklama", social: "Socialinių tinklų paketas", geo: "AI matomumas", chatbot: "AI pokalbių asistentas", analytics: "Duomenų analitika", bots: "Telegram ir Discord botai", security: "Kibernetinis saugumas" }
 // Websites ask about content; every other service asks whether the task is already clear.
 export const contentNeeds = ["website", "shop", "redesign"]
 const preparationLabels: Record<string, string> = { all: "Turiu tekstus ir nuotraukas", some: "Turiu dalį turinio", none: "Turinio dar neturiu", clear: "Žinau konkrečią užduotį", several: "Turiu kelias idėjas", explore: "Noriu išsiaiškinti galimybes" }
@@ -28,6 +28,7 @@ export function draftInquiry(answers: string[], context: { example?: string; pac
     chatbot: "Sveiki, norėčiau aptarti AI pokalbių asistentą, kuris atsakytų į dažnus klientų klausimus.",
     analytics: "Sveiki, norėčiau aptarti duomenų analitiką: ataskaitų skydelį, kuriame svarbiausi skaičiai būtų vienoje vietoje.",
     bots: "Sveiki, norėčiau aptarti Telegram ar Discord botą savo darbui.",
+    security: "Sveiki, norėčiau, kad patikrintumėte mūsų svetainės ir el. pašto saugumą ir pasakytumėte, ką sutvarkyti.",
   }
   const prep: Record<string, string> = {
     all: "Tekstus ir nuotraukas jau turiu. Norėčiau, kad įvertintumėte, ką galima panaudoti ir ką reikėtų pritaikyti.",
@@ -69,6 +70,7 @@ const briefOpenings: Record<string, string> = {
   "AI pokalbių asistentas": "Sveiki, norėčiau aptarti AI pokalbių asistentą.",
   "Duomenų analitika": "Sveiki, norėčiau aptarti duomenų analitiką ir ataskaitas.",
   "Telegram ir Discord botai": "Sveiki, norėčiau aptarti boto kūrimą.",
+  "Kibernetinis saugumas": "Sveiki, norėčiau aptarti svetainės ir el. pašto saugumo patikrą.",
 }
 // Answers from a service page, kept in sessionStorage so free text never goes into the URL.
 export function briefText(raw: string | null, service: string) {

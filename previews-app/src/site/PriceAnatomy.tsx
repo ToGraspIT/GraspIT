@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ArrowRight, ArrowUp, ChevronLeft, ChevronRight } from "lucide-react"
 
 import { serviceGroups, services } from "./content"
@@ -6,15 +6,16 @@ import { details, type ServiceKind } from "./serviceDetails"
 import { serviceIcons } from "./serviceIcons"
 
 // What raises each price, shortened from that service's own price note and price FAQ in serviceDetails.ts.
-// The business website has none written yet, so its column is left out.
+// The website column repeats the FAQ answer on what raises a website's price.
 const priced: Record<string, [kind: ServiceKind, raises: string[]]> = {
-  "/paslaugos/svetaines": ["websites", []],
+  "/paslaugos/svetaines": ["websites", ["Daugiau puslapių", "Turinio valdymas (nuo €450)"]],
   "/paslaugos/el-parduotuves": ["shop", ["Didesnis katalogas", "Prekių variantai", "Daugiau mokėjimo ir pristatymo būdų", "Integracijos"]],
   "/paslaugos/svetainiu-atnaujinimas": ["redesign", ["Dabartinės svetainės apimtis"]],
-  "/paslaugos/seo-prieziura": ["seo", ["Talpinimo darbai", "Atnaujinimai", "Smulkūs pakeitimai"]],
+  "/paslaugos/seo-prieziura": ["seo", ["Nuolatinis SEO darbas (€149 per mėnesį)"]],
+  "/paslaugos/kibernetinis-saugumas": ["security", ["Sutvarkymo darbai po patikros"]],
   "/paslaugos/ai-matomumas": ["geo", ["Daugiau tikrinamų klausimų", "Daugiau AI asistentų"]],
   "/paslaugos/programos": ["apps", ["Programos apimtis"]],
-  "/paslaugos/ai-agentai": ["ai", ["Proceso apimtis"]],
+  "/paslaugos/ai-agentai": ["ai", ["Daugiau procesų", "Daugiau sujungtų sistemų"]],
   "/paslaugos/integracijos": ["integrations", ["Daugiau sistemų", "Ilgesnė jų grandinė"]],
   "/paslaugos/ai-asistentas": ["chatbot", ["Kur asistentas veiks", "Kiek informacijos jam reikia"]],
   "/paslaugos/duomenu-analitika": ["analytics", ["Daugiau duomenų šaltinių", "Daugiau ataskaitų"]],
@@ -73,22 +74,42 @@ function Anatomy({ service }: { service: (typeof services)[number] }) {
   </>
 }
 
+// The strip loops: the list is drawn three times and the middle copy is the real one, so the chosen
+// service sits in the centre with other services on both sides, also on the first view.
+const count = services.length
+const strip = [...services, ...services, ...services]
+
 export function PriceAnatomy() {
   const [active, setActive] = useState(0)
   const track = useRef<HTMLDivElement>(null)
   const settle = useRef(0)
   const itemWidth = () => (track.current?.firstElementChild as HTMLElement).offsetWidth
-  function choose(index: number) {
-    const next = (index + services.length) % services.length
-    setActive(next)
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    track.current?.scrollTo({ left: next * itemWidth(), behavior: calm ? "auto" : "smooth" })
+  const position = () => Math.round((track.current?.scrollLeft ?? 0) / itemWidth())
+  const jump = (index: number) => { if (track.current) track.current.scrollLeft = index * itemWidth() }
+  useEffect(() => {
+    const element = track.current
+    if (!element) return
+    const width = () => (element.firstElementChild as HTMLElement).offsetWidth
+    element.scrollLeft = count * width()
+    // The item width changes at the md breakpoint, so keep the chosen service centred on resize.
+    const recentre = () => { element.scrollLeft = (count + (Math.round(element.scrollLeft / width()) % count)) * width() }
+    window.addEventListener("resize", recentre)
+    return () => window.removeEventListener("resize", recentre)
+  }, [])
+  // Arrows and icons move the strip at once and always land in the middle copy. A smooth programmatic
+  // scroll was cancelled by scroll snapping and the loop's reset, so the counter and the strip drifted apart.
+  function show(index: number) {
+    const inMiddle = count + (((index % count) + count) % count)
+    jump(inMiddle)
+    setActive(inMiddle - count)
   }
-  // A swipe picks whatever came to rest in the middle.
+  // A swipe picks whatever came to rest in the middle; resting in an outer copy moves back to the middle one.
   function onScroll() {
     window.clearTimeout(settle.current)
     settle.current = window.setTimeout(() => {
-      if (track.current) setActive(Math.round(track.current.scrollLeft / itemWidth()))
+      const index = position()
+      setActive(index % count)
+      if (index < count || index >= 2 * count) jump(count + (index % count))
     }, 150)
   }
   return <>
@@ -97,16 +118,19 @@ export function PriceAnatomy() {
       <p className="ux-eyebrow whitespace-nowrap text-[var(--signal)]">{active + 1} / {services.length}</p>
     </div>
     <div className="mb-10 grid grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-1.5 md:grid-cols-[3rem_minmax(0,1fr)_3rem] md:gap-3">
-      <button type="button" aria-label="Ankstesnė paslauga" onClick={() => choose(active - 1)} className={arrow}><ChevronLeft aria-hidden="true" className="size-5" /></button>
+      <button type="button" aria-label="Ankstesnė paslauga" onClick={() => show(position() - 1)} className={arrow}><ChevronLeft aria-hidden="true" className="size-5" /></button>
       <div ref={track} onScroll={onScroll} role="group" aria-label="Pasirinkite paslaugą" className="relative flex snap-x snap-mandatory overflow-x-auto px-[calc(50%-75px)] [mask-image:linear-gradient(90deg,transparent,#000_24%,#000_76%,transparent)] [scrollbar-width:none] md:px-[calc(50%-92px)] [&::-webkit-scrollbar]:hidden">
-        {services.map((service, index) => {
+        {strip.map((service, index) => {
           const Icon = serviceIcons[service.href]
-          return <button key={service.href} type="button" aria-pressed={index === active} onClick={() => choose(index)} className={`flex w-[150px] shrink-0 snap-center flex-col items-center gap-2.5 border-b-[3px] px-3 pt-4 pb-4 text-center text-sm font-semibold leading-snug md:w-[184px] ${index === active ? "rounded-t-md border-foreground bg-background" : "border-foreground/15"}`}>
+          const copy = index < count || index >= 2 * count
+          const chosen = index % count === active
+          // Only the middle copy is announced and reachable by keyboard; the outer copies are for looks and swiping.
+          return <button key={index} type="button" aria-pressed={copy ? undefined : chosen} aria-hidden={copy || undefined} tabIndex={copy ? -1 : undefined} onClick={() => show(index)} className={`flex w-[150px] shrink-0 snap-center flex-col items-center gap-2.5 border-b-[3px] px-3 pt-4 pb-4 text-center text-sm font-semibold leading-snug md:w-[184px] ${chosen ? "rounded-t-md border-foreground bg-background" : "border-foreground/15"}`}>
             <Icon aria-hidden="true" className="size-6" />{service.title}
           </button>
         })}
       </div>
-      <button type="button" aria-label="Kita paslauga" onClick={() => choose(active + 1)} className={arrow}><ChevronRight aria-hidden="true" className="size-5" /></button>
+      <button type="button" aria-label="Kita paslauga" onClick={() => show(position() + 1)} className={arrow}><ChevronRight aria-hidden="true" className="size-5" /></button>
     </div>
     {/* Every price stays in the page for search engines; only the chosen one is shown. */}
     {services.map((service, index) => <div key={service.href} hidden={index !== active}><Anatomy service={service} /></div>)}

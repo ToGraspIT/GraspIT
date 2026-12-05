@@ -109,7 +109,7 @@ export function ServiceDetails({ kind }: { kind: ServiceKind }) {
     <section className="py-16 md:py-24" aria-labelledby={`${d.id}-included-heading`}><div className={`${wrap} grid gap-10 lg:grid-cols-2`}>
       <div>
         <p className="ux-eyebrow">Kas įeina</p>
-        <h2 id={`${d.id}-included-heading`} className="mt-5 max-w-[16ch] text-3xl font-bold leading-tight tracking-tight md:text-5xl">{d.packages ? "Du paketai." : "Kas įskaičiuota."}</h2>
+        <h2 id={`${d.id}-included-heading`} className="mt-5 max-w-[16ch] text-3xl font-bold leading-tight tracking-tight md:text-5xl">{d.packages ? (d.packages.length === 2 ? "Du paketai." : "Trys paketai.") : "Kas įskaičiuota."}</h2>
         <p className="mt-5 max-w-[45ch] text-lg leading-relaxed text-muted-foreground">{d.included.note}</p>
         {d.packages && <div className="mt-8 grid gap-4">{d.packages.map(pack => <article key={pack.name} className="ux-panel p-6"><p className="ux-eyebrow text-muted-foreground">{pack.name}</p><p className="mt-3 text-3xl font-bold">{pack.price}</p><p className="mt-3 leading-relaxed">{pack.text}</p></article>)}</div>}
       </div>

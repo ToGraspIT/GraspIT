@@ -31,7 +31,7 @@ export const posts: Post[] = [
     date: "2026-11-05",
     minutes: 6,
     summary: [
-      `Paprasta verslo svetainė GraspIT kainuoja nuo ${prices.website}, verslo svetainė su turinio valdymu ar el. parduotuvė – nuo ${prices.shop}.`,
+      `Paprasta verslo svetainė GraspIT kainuoja nuo ${prices.website}, verslo svetainė su turinio valdymu – nuo ${prices.business}, el. parduotuvė – nuo ${prices.shop}.`,
       "Kainą labiausiai lemia puslapių skaičius, funkcijos, turinio paruošimas ir integracijos.",
       "Domenas, talpinimas ir priežiūra – periodinės išlaidos, jas verta atskirti nuo vienkartinės kūrimo kainos.",
       "Lygindami pasiūlymus žiūrėkite, kas tiksliai įeina į kainą.",
@@ -83,7 +83,7 @@ export const posts: Post[] = [
       {
         h: "Kiek kainuoja svetainė GraspIT",
         body: [
-          `Pradinė iki 4 puslapių svetainė kainuoja nuo ${prices.website}, orientacinis terminas – 7 dienos. Verslo svetainė su turinio valdymu ar el. parduotuvė – nuo ${prices.shop}, orientacinis terminas – 14 dienų. Galutinę kainą fiksuojame pasiūlyme prieš pradėdami darbą. Daugiau – [kainų puslapyje](/kainos/).`,
+          `Pradinė iki 4 puslapių svetainė kainuoja nuo ${prices.website}, orientacinis terminas – 7 dienos. Verslo svetainė su turinio valdymu – nuo ${prices.business}, el. parduotuvė – nuo ${prices.shop}, orientacinis terminas – 14 dienų. Galutinę kainą fiksuojame pasiūlyme prieš pradėdami darbą. Daugiau – [kainų puslapyje](/kainos/).`,
           "Į kainą įeina pritaikymas telefonams, kodo ir turinio perdavimas bei 30 dienų pagalba po paleidimo. Domenas, talpinimas ir mokamos integracijos aptariami atskirai.",
         ],
       },

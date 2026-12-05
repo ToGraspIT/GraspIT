@@ -56,6 +56,7 @@ export function ServiceIndex() {
                 <a href={`${service.href}/`} onMouseEnter={() => setActive(service)} onFocus={() => setActive(service)} className={`hidden min-h-16 items-center gap-4 px-3 py-3 lg:flex ${active === service ? "bg-foreground text-background!" : ""}`}>
                   <span className="ux-eyebrow">{number}</span>
                   <h3 className="flex-1 text-xl font-bold leading-snug">{service.title}</h3>
+                  <span className="shrink-0 text-right text-sm font-semibold">{service.price}</span>
                   <ArrowRight aria-hidden="true" className="size-5 shrink-0" />
                 </a>
                 <Tile service={service} />

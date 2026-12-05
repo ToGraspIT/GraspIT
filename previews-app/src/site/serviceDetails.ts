@@ -1,7 +1,7 @@
 import { allFaq } from "./content"
 import { prices, pricingPackages } from "./pricing"
 
-export type ServiceKind = "websites" | "shop" | "redesign" | "ai" | "apps" | "seo" | "motion" | "ads3d" | "social" | "integrations" | "geo" | "chatbot" | "analytics" | "bots"
+export type ServiceKind = "websites" | "shop" | "redesign" | "ai" | "apps" | "seo" | "motion" | "ads3d" | "social" | "integrations" | "geo" | "chatbot" | "analytics" | "bots" | "security"
 
 export type Detail = {
   id: string
@@ -45,7 +45,7 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Norite patys tvarkyti prekes", text: "Iš anksto sutariame, ką redaguosite savarankiškai. Valdymo funkcijas įvardijame pasiūlyme.", example: "Pavyzdys: prekių aprašymai, nuotraukos, atsargos." },
       { title: "Reikia mokėjimų ir pristatymo", text: "Mokėjimo ir pristatymo būdus aptariame planuodami. Jų operatorių mokesčiai vertinami atskirai.", example: "Pavyzdys: Colorlisse el. parduotuvė." },
     ] },
-    included: { note: `Kaina nuo ${prices.shop}. Tiksli suma priklauso nuo katalogo, prekių variantų, mokėjimo ir pristatymo būdų bei integracijų.`, items: pricingPackages[1].features },
+    included: { note: `Kaina nuo ${prices.shop} parduotuvei iki maždaug 20 prekių, su vienu mokėjimo ir vienu pristatymo būdu. Tiksli suma priklauso nuo katalogo, prekių variantų, mokėjimo ir pristatymo būdų bei integracijų.`, items: pricingPackages[1].features },
     faq: { heading: "Apie el. parduotuvę.", items: fromFaq("Kiek kainuoja sukurti el. parduotuvę?", "Ar galima prijungti mokėjimus ir pristatymą?", "Ar galėsiu pats keisti svetainės turinį?") },
     questions: [
       { label: "Ką parduodate?", line: "Ką parduodu:", long: true, placeholder: "Pvz., rankų darbo žvakės ir dovanų rinkiniai" },
@@ -62,7 +62,7 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Telefone nepatogu", text: "Pritaikome tekstą, mygtukus ir išdėstymą mažam ekranui.", example: "Prieš paleidimą tikriname skirtingo pločio ekranuose." },
       { title: "WordPress svetainė netenkina", text: "Aptariame, ką keisti dabartinėje svetainėje ir kaip perkelti reikalingą turinį.", example: "Planuojame ir senų adresų peradresavimus." },
     ] },
-    included: { note: "Kaina pagal apimtį: ją suderiname įvertinę dabartinę svetainę.", items: [
+    included: { note: "Kaina nuo €250. Galutinę kainą suderiname įvertinę dabartinę svetainę.", items: [
       "Pažiūrime, kas veikia dabartinėje svetainėje: struktūra, turinys, techninė būklė",
       "Kartu nusprendžiame, ką palikti, o ką perkurti",
       "Perkeliame reikalingą turinį",
@@ -79,13 +79,18 @@ export const details: Record<ServiceKind, Detail> = {
   ai: {
     id: "ai",
     service: "AI automatizacija",
-    gets: [["Ką gaunate", "Vieną veikiantį procesą ir sutartą būdą, kaip tikrinsime rezultatą."],["Ką darote jūs", "Papasakojate, kaip darbas vyksta dabar, ir patvirtinate, kur sprendimą priima žmogus."],["Ko kainoje nėra", "Paslaugų tiekėjų mokesčių: jie vertinami atskirai."]],
+    gets: [["Ką gaunate", "Vieną veikiantį procesą ir sutartą būdą, kaip tikrinsime rezultatą."],["Ką darote jūs", "Papasakojate, kaip darbas vyksta dabar, ir patvirtinate, kur sprendimą priima žmogus."],["Ko kainoje nėra", "Įrankių mokesčių (pvz., n8n, Make, AI naudojimo): juos mokate tiekėjams tiesiogiai."]],
+    packages: [
+      { name: "Pirmas procesas", price: "€490", text: "Vienas veikiantis procesas, jungiantis iki 2 sistemų." },
+      { name: "Automatizavimo paketas", price: "nuo €1 500", text: "3–5 procesai, sujungti į vieną darbo eigą." },
+      { name: "Automatizacijų priežiūra", price: "€90 per mėnesį", text: "Stebėjimas, pataisymai ir smulkūs pakeitimai." },
+    ],
     fit: { eyebrow: "Kam tinka", heading: "„Tą patį darbą darome kiekvieną dieną.“", items: [
       { title: "Tie patys laiškai", text: "Klientai klausia to paties, o atsakymus tenka ruošti rankiniu būdu.", example: "Pavyzdys: kainų užklausos, užsakymo būsena." },
       { title: "Rankiniu būdu perkeliami duomenys", text: "Informacija iš laiško ar formos kopijuojama į kitą sistemą ar lentelę.", example: "Pavyzdys: užklausos iš pašto į užsakymų lentelę." },
       { title: "Žingsniai, kuriuos lengva pamiršti", text: "Priminimai, patvirtinimai ir tolesni veiksmai, kurie priklauso nuo žmogaus atminties.", example: "Pavyzdys: atsakymas klientui po savaitės." },
     ] },
-    included: { note: "Kainos čia nerodome: kiekvienas procesas skirtingas, todėl kainą sutariame po pokalbio. Paslaugų tiekėjų mokesčiai vertinami atskirai.", items: [
+    included: { note: "Pirmas procesas – €490. Tikslią sumą užrašome pasiūlyme prieš darbą. Įrankių mokesčius mokate tiekėjams tiesiogiai.", items: [
       "Aptariame, kaip darbas vyksta dabar ir kokiomis priemonėmis naudojatės",
       "Pradedame nuo vienos užduoties",
       "Sutariame, kaip tikrinsime rezultatą",
@@ -94,7 +99,7 @@ export const details: Record<ServiceKind, Detail> = {
     ] },
     faq: { heading: "Apie automatizaciją.", items: [
       { q: "Ar AI atsakys klientams be žmogaus?", a: "Tik ten, kur tai sutariame. Kiekvienai užduočiai nusprendžiame, kur sprendimą patvirtina žmogus." },
-      { q: "Kiek tai kainuos?", a: "Kaina priklauso nuo proceso apimties. Ją sutariame po pokalbio, prieš pradėdami darbą." },
+      { q: "Kiek tai kainuos?", a: "Pirmas procesas – €490, 3–5 procesų paketas – nuo €1 500, priežiūra – €90 per mėnesį. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą." },
       { q: "Ką daryti su slaptais duomenimis?", a: "Slaptažodžių ir slaptų duomenų per svetainės formą nesiųskite. Kokie duomenys naudojami, sutariame iš anksto." },
     ] },
     questions: [
@@ -107,12 +112,17 @@ export const details: Record<ServiceKind, Detail> = {
     id: "apps",
     service: "Programa",
     gets: [["Ką gaunate", "Pirmą veikiančią versiją su tuo, ką sutarėme pirmai daliai. Kitus norus aptariame atskirai."],["Ką darote jūs", "Žiūrite rezultatą kūrimo metu ir sakote, kas netinka."],["Kiek užtrunka", "Terminą pasakome, kai aiški pirmos versijos apimtis."]],
+    packages: [
+      { name: "Analizė ir prototipas", price: "€300", text: "Surašome reikalavimus ir parodome paspaudžiamą prototipą. Suma įskaičiuojama į kūrimo kainą." },
+      { name: "Pirma veikianti versija", price: "nuo €2 500", text: "Svarbiausia programos dalis, kurią galite naudoti." },
+      { name: "Programos priežiūra", price: "nuo €79 per mėnesį", text: "Pataisymai ir smulkūs pakeitimai veikiančioje programoje." },
+    ],
     fit: { eyebrow: "Kam tinka", heading: "„Mums nebeužtenka Excel ir laiškų.“", items: [
       { title: "Informacija išbarstyta", text: "Užsakymai ir užklausos gyvena laiškuose, lentelėse ir užrašuose, o bendros apžvalgos niekas neturi.", example: "Pavyzdys: užsakymų valdymas vienoje vietoje." },
       { title: "Klientai nuolat klausia, kas vyksta", text: "Klientas pats mato užsakymo ar paslaugos būseną, o jums nereikia atsakinėti.", example: "Pavyzdys: klientų portalas." },
       { title: "Ataskaitos renkamos ranka", text: "Skaičiai iš kelių vietų sudedami rankiniu būdu kiekvieną savaitę.", example: "Pavyzdys: savaitės ataskaita be skaičiavimo." },
     ] },
-    included: { note: "Kainos čia nerodome: programos būna labai skirtingos, todėl kainą sutariame po pokalbio, kai aiški apimtis.", items: [
+    included: { note: "Pradedame nuo analizės ir prototipo už €300. Didesnes sistemas įvertiname po analizės: dažniausiai tai €4 000–8 000.", items: [
       "Pasikalbame apie dabartinį darbą ir tai, ko programai reikia",
       "Sutariame, kas bus pirmoje versijoje, o kas vėliau",
       "Rodome rezultatą jau kūrimo metu",
@@ -120,7 +130,7 @@ export const details: Record<ServiceKind, Detail> = {
     ] },
     faq: { heading: "Apie programas.", items: [
       { q: "Nuo ko pradedama?", a: "Nuo pokalbio. Aptariame, ką šiandien darote rankiniu būdu ir kas svarbiausia pirmai versijai." },
-      { q: "Kiek tai kainuos?", a: "Kaina priklauso nuo apimties. Ją sutariame po pokalbio, prieš pradėdami darbą." },
+      { q: "Kiek tai kainuos?", a: "Analizė ir prototipas – €300, ir ši suma įskaičiuojama į kūrimo kainą. Pirma veikianti versija – nuo €2 500. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą." },
       { q: "Ar galėsiu ką nors pridėti vėliau?", a: "Pirmajai versijai pasirenkame svarbiausią dalį, o kitus norus aptariame atskirai." },
     ] },
     questions: [
@@ -132,13 +142,17 @@ export const details: Record<ServiceKind, Detail> = {
   seo: {
     id: "seo",
     service: "SEO ir priežiūra",
-    gets: [["Ką gaunate", "Techninės būklės patikrą ir sutartus atnaujinimus bei smulkius pakeitimus."],["Ką darote jūs", "Pasakote, kas svetainėje keičiasi, o ką atnaujinti turime mes."],["Ko kainoje nėra", "Pozicijų paieškoje negarantuojame. Trečiųjų šalių išlaidas įvardijame iš anksto."]],
+    gets: [["Ką gaunate", "Techninės būklės patikrą ir sutartus atnaujinimus bei smulkius pakeitimus."],["Ką darote jūs", "Pasakote, kas svetainėje keičiasi, o ką atnaujinti turime mes."],["Ko kainoje nėra", "Talpinimo ir domeno: juos mokate jų tiekėjams patys. Pozicijų paieškoje negarantuojame."]],
+    packages: [
+      { name: "Priežiūra", price: "€25 per mėnesį", text: "Atnaujinimai, atsarginės kopijos, veikimo stebėjimas ir iki 30 min. smulkių darbų." },
+      { name: "SEO ir priežiūra", price: "€149 per mėnesį", text: "Priežiūra ir nuolatinis SEO darbas. Ne trumpiau kaip 3 mėnesius." },
+    ],
     fit: { eyebrow: "Kam tinka", heading: "„Svetainę paleidome, bet niekas jos neprižiūri.“", items: [
       { title: "Užklausų mažai, o priežasties nežinote", text: "Patikriname indeksavimą, adresus, antraštes ir aprašymus, kad matytumėte, ką galima pagerinti.", example: "Pozicijų neprižadame: jas lemia ir konkurencija." },
       { title: "Informacija pasensta", text: "Kainos, kontaktai ir paslaugų aprašymai laikui bėgant keičiasi. Sutariame, kas juos atnaujina.", example: "Pavyzdys: pasikeitė darbo laikas ar kontaktai." },
-      { title: "Nėra kam atlikti smulkių pakeitimų", text: "Smulkūs pakeitimai, atnaujinimai ir talpinimas tvarkomi pagal sutartą planą.", example: "Plano apimtį ir trečiųjų šalių išlaidas įvardijame iš anksto." },
+      { title: "Nėra kam atlikti smulkių pakeitimų", text: "Smulkūs pakeitimai, atnaujinimai ir atsarginės kopijos tvarkomi pagal sutartą planą.", example: "Plano apimtį ir trečiųjų šalių išlaidas įvardijame iš anksto." },
     ] },
-    included: { note: "Vienos mėnesinės kainos neskelbiame: kainą pateikiame pagal reikalingus darbus.", items: [
+    included: { note: "Priežiūra – €25 per mėnesį, SEO ir priežiūra – €149 per mėnesį. Kas įtraukta, užrašome prieš susitardami.", items: [
       "Patikriname svetainės techninę būklę",
       "Stebime indeksavimą ir paieškos užklausas",
       "Atnaujiname pasenusią informaciją",
@@ -161,7 +175,7 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Dokumentai pildomi ranka", text: "Dokumentas pildomas iš naujo, nors visi duomenys jau yra sistemoje.", example: "Pavyzdys: sąskaita pagal gautą užsakymą." },
       { title: "Duomenys nesutampa", text: "Kai duomenys gyvena keliose vietose, jie greitai nebesutampa.", example: "Pavyzdys: prekės likutis parduotuvėje ir lentelėje." },
     ] },
-    included: { note: "Kainos čia nerodome: kiekviena sistemų grandinė skirtinga, todėl kainą sutariame po pokalbio. Paslaugų tiekėjų mokesčiai vertinami atskirai.", items: [
+    included: { note: "Viena integracija ar dokumento šablonas – nuo €490, dokumentų atpažinimas – nuo €690. Paslaugų tiekėjų mokesčiai vertinami atskirai.", items: [
       "Aptariame, kokias sistemas naudojate ir kur duomenys perrašomi ranka",
       "Pradedame nuo vienos grandinės, pavyzdžiui, užsakymas, lentelė, sąskaita",
       "Sutariame, kokie duomenys kur keliauja ir kas juos mato",
@@ -169,7 +183,7 @@ export const details: Record<ServiceKind, Detail> = {
     ] },
     faq: { heading: "Apie integracijas.", items: [
       { q: "Nuo ko pradedama?", a: "Nuo pokalbio apie sistemas, kuriomis jau naudojatės, ir vietas, kur duomenis perrašote ranka. Pradedame nuo vienos grandinės." },
-      { q: "Kiek tai kainuos?", a: "Kaina priklauso nuo sistemų ir grandinės apimties. Ją sutariame po pokalbio, prieš pradėdami darbą." },
+      { q: "Kiek tai kainuos?", a: "Viena integracija ar dokumento šablonas – nuo €490. Kaina auga su sistemų skaičiumi ir grandinės ilgiu. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą." },
       { q: "Ar reikės keisti sistemas, kuriomis naudojuosi?", a: "Kai įmanoma, jungiame tai, ką jau naudojate. Ar tai įmanoma jūsų atveju, išsiaiškiname pokalbyje." },
     ] },
     questions: [
@@ -187,14 +201,14 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Nuotraukų nepakanka", text: "Paprastas paveikslėlis lengvai praslysta, o judesys sulaiko žvilgsnį.", example: "Pavyzdys: prekių rinkinys, kuris turi pasirodyti ryškiai." },
       { title: "Neturite, kas sumontuotų", text: "Video sumontuojame mes, o jūs gaunate failą, kurį belieka paskelbti.", example: "Formatas – 9:16, tinka TikTok, Reels ir Facebook." },
     ] },
-    included: { note: "Kaina aptariama po pokalbio: ji priklauso nuo video ilgio ir sudėtingumo.", items: [
+    included: { note: "Vienas 15–30 sekundžių video – €100.", items: [
       "Vienas trumpas reklaminis video, apie 15–30 sekundžių",
       "9:16 formatas, paruoštas TikTok, Reels ar Facebook",
       "Jūsų logotipas, spalvos ir sutartas tekstas",
       "Pasakome iš anksto, kiek pataisymų įskaičiuota",
     ] },
     faq: { heading: "Apie judesio reklamas.", items: [
-      { q: "Kiek tai kainuos?", a: "Kaina priklauso nuo video ilgio ir sudėtingumo. Ją sutariame po pokalbio, prieš pradėdami darbą." },
+      { q: "Kiek tai kainuos?", a: "Vienas 15–30 sekundžių video kainuoja €100. Reklamos biudžetas į kainą neįeina." },
       { q: "Ar video atneš klientų?", a: "To negalime pažadėti: rezultatas priklauso ir nuo pasiūlymo, ir nuo to, kam rodoma reklama. Mūsų darbas – aiškus ir gerai atrodantis video." },
       { q: "Ar į kainą įeina reklamos apmokėjimas?", a: "Ne. Reklamos biudžetą mokate pats TikTok ar Meta pagal pasirinktą sumą." },
     ] },
@@ -208,19 +222,23 @@ export const details: Record<ServiceKind, Detail> = {
     id: "ads3d",
     service: "3D reklama",
     gets: [["Ką gaunate", "Jūsų produkto 3D vaizdą arba trumpą video, sukurtą kompiuteriu."], ["Ką darote jūs", "Atsiunčiate produkto nuotraukas iš kelių pusių ir matmenis."], ["Ko kainoje nėra", "Reklamos biudžeto, kurį mokate TikTok ar Meta. Rezultatų nežadame."]],
+    packages: [
+      { name: "3D produkto vaizdas", price: "nuo €150", text: "Produkto vaizdas pagal jūsų nuotraukas ir matmenis." },
+      { name: "Trumpas 3D video", price: "nuo €300", text: "10–15 sekundžių video su jūsų produktu." },
+    ],
     fit: { eyebrow: "Kam tinka", heading: "„Produktas turi atrodyti geriau nei nuotraukoje.“", items: [
       { title: "Produktas dar negaminamas", text: "Parodome, kaip jis atrodys, kol tikro dar nėra.", example: "Pavyzdys: naujas gaminys ar pakuotė." },
       { title: "Reikia ryškaus kadro", text: "Sukame, artiname ir rodome detales, kurių nuotraukoje nesimato.", example: "Pavyzdys: kokybės ar medžiagos detalė." },
       { title: "Norite vieno stiliaus visoms reklamoms", text: "Tas pats 3D vaizdas tinka ir video, ir paveikslėliams.", example: "Formatus aptariame prieš pradėdami." },
     ] },
-    included: { note: "Kaina aptariama po pokalbio: ji priklauso nuo produkto sudėtingumo ir video ilgio.", items: [
+    included: { note: "3D vaizdas – nuo €150, trumpas 3D video – nuo €300. Kaina auga su produkto sudėtingumu ir video ilgiu.", items: [
       "Produkto 3D vaizdas pagal jūsų nuotraukas ir matmenis",
       "Trumpas video arba paveikslėliai reklamai",
       "Jūsų spalvos ir sutarta žinutė",
       "Iš anksto sutariame, kiek pataisymų įskaičiuota",
     ] },
     faq: { heading: "Apie 3D reklamas.", items: [
-      { q: "Kiek tai kainuos?", a: "Kaina priklauso nuo produkto sudėtingumo ir to, ką norite gauti. Ją sutariame po pokalbio, prieš pradėdami darbą." },
+      { q: "Kiek tai kainuos?", a: "3D produkto vaizdas – nuo €150, trumpas 3D video – nuo €300. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą." },
       { q: "Ar tai bus identiška tikram produktui?", a: "Stengiamės kuo tiksliau pagal jūsų nuotraukas ir matmenis. Prieš baigdami parodome rezultatą ir pasakome, ką dar galima patikslinti." },
       { q: "Ar į kainą įeina reklamos apmokėjimas?", a: "Ne. Reklamos biudžetą mokate pats TikTok ar Meta pagal pasirinktą sumą." },
     ] },
@@ -269,7 +287,7 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Vietoj jūsų minimi konkurentai", text: "Pažiūrime, iš kokių šaltinių AI ima informaciją apie konkurentus ir ko trūksta apie jus.", example: "Pavyzdys: katalogai, atsiliepimai, straipsniai." },
       { title: "Svetainė AI neperskaitoma", text: "Patikriname, ar AI robotai gali pasiekti svetainę ir ar joje aiškiai parašyta, ką darote, kur ir už kiek.", example: "Tikriname robots.txt, struktūrinius duomenis ir turinį." },
     ] },
-    included: { note: "Kaina aptariama po pokalbio: ji priklauso nuo to, kiek klausimų ir AI asistentų tikriname.", items: [
+    included: { note: "Vienkartinė AI matomumo patikra – €150.", items: [
       "Sudarome klausimų sąrašą, kurį užduotų jūsų pirkėjai",
       "Tikriname atsakymus keliuose AI asistentuose",
       "Užsirašome, kas paminimas vietoj jūsų ir kokie šaltiniai cituojami",
@@ -279,7 +297,7 @@ export const details: Record<ServiceKind, Detail> = {
     faq: { heading: "Apie AI matomumą.", items: [
       { q: "Ar garantuojate, kad ChatGPT mus rekomenduos?", a: "Ne. AI atsakymus lemia daug šaltinių, kurių nekontroliuojame. Galime išmatuoti, kaip yra dabar, ir pasakyti, ką verta keisti." },
       { q: "Kuo tai skiriasi nuo SEO?", a: "SEO žiūri, kur esate Google paieškoje. Čia tikriname, ar AI asistentai jus mini savo atsakymuose ir kuo remiasi. Dalis darbų sutampa, pavyzdžiui, aiški svetainės struktūra." },
-      { q: "Kiek tai kainuos?", a: "Kaina priklauso nuo klausimų ir tikrinamų AI asistentų skaičiaus. Ją sutariame po pokalbio, prieš pradėdami darbą." },
+      { q: "Kiek tai kainuos?", a: "Vienkartinė patikra kainuoja €150. Jei norite tikrinti daugiau klausimų ar AI asistentų, kainą pasakome iš anksto." },
     ] },
     questions: [
       { label: "Ką parduodate ir kur?", line: "Ką parduodu ir kur:", long: true, placeholder: "Pvz., montuojame roletus Klaipėdos apskrityje" },
@@ -296,7 +314,7 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Klientas nelaukia atsakymo", text: "Jei atsakymas ateina rytoj, žmogus jau parašė kitiems. Asistentas atsako tuoj pat ir surenka kontaktą.", example: "Sudėtingesnį klausimą perduoda jums." },
       { title: "Atsakymai turi būti tikslūs", text: "Asistentas remiasi tik jūsų pateikta informacija. Ko nežino, to nesugalvoja, o pasiūlo susisiekti su jumis.", example: "Prieš paleidimą kartu patikriname atsakymus." },
     ] },
-    included: { note: "Kaina aptariama po pokalbio: ji priklauso nuo to, kur asistentas veiks ir kiek informacijos jam reikia.", items: [
+    included: { note: "Įdiegimas – €250. AI naudojimo kaštai priklauso nuo pokalbių kiekio ir skaičiuojami atskirai.", items: [
       "Surenkame informaciją, kuria remsis asistentas",
       "Sutariame, į ką jis atsako pats, o ką perduoda jums",
       "Įdiegiame svetainėje arba Messenger'yje",
@@ -306,7 +324,7 @@ export const details: Record<ServiceKind, Detail> = {
     faq: { heading: "Apie AI pokalbių asistentą.", items: [
       { q: "Ar asistentas gali pasakyti netiesą?", a: "Riziką mažiname: asistentas remiasi tik jūsų pateikta informacija, o ko nežino, pasiūlo susisiekti su jumis. Prieš paleidimą atsakymus patikriname kartu." },
       { q: "Ar matysiu, ką klientai klausia?", a: "Taip, jei taip sutariame. Pokalbių istorija padeda pamatyti, ko klientams trūksta svetainėje." },
-      { q: "Kiek tai kainuos?", a: "Kaina priklauso nuo apimties. Ją sutariame po pokalbio, prieš pradėdami darbą. AI tiekėjų mokesčiai už naudojimą skaičiuojami atskirai." },
+      { q: "Kiek tai kainuos?", a: "Įdiegimas kainuoja €250. AI tiekėjų mokesčiai už naudojimą skaičiuojami atskirai." },
     ] },
     questions: [
       { label: "Kokius klausimus klientai užduoda dažniausiai?", line: "Dažniausi klientų klausimai:", long: true, placeholder: "Pvz., kainos, darbo laikas, pristatymo terminai" },
@@ -323,7 +341,7 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Ataskaita užtrunka", text: "Tą pačią ataskaitą kas savaitę sudedate iš kelių failų. Skydelis ją parodo be rankinio darbo.", example: "Pavyzdys: savaitės pardavimų apžvalga." },
       { title: "Sunku pamatyti tendenciją", text: "Lentelėje matote skaičius, bet ne tai, kas keičiasi. Grafikai parodo, kas auga, o kas krenta.", example: "Pavyzdys: kurios prekės parduodamos vis prasčiau." },
     ] },
-    included: { note: "Kaina aptariama po pokalbio: ji priklauso nuo duomenų šaltinių ir ataskaitų skaičiaus.", items: [
+    included: { note: "Vienas skydelis iki 3 duomenų šaltinių – nuo €400. Power BI licenciją perkate iš Microsoft.", items: [
       "Aptariame, kokius sprendimus priimate pagal skaičius",
       "Sujungiame duomenis iš jūsų naudojamų sistemų ir lentelių",
       "Sukuriame skydelį su sutartais rodikliais",
@@ -333,7 +351,7 @@ export const details: Record<ServiceKind, Detail> = {
     faq: { heading: "Apie duomenų analitiką.", items: [
       { q: "Kokias programas naudojate?", a: "Dažniausiai Power BI, nes jis jungiasi prie Excel ir daugelio verslo sistemų. Jei jau naudojate kitą įrankį, pirmiausia pažiūrime, ar galima dirbti su juo." },
       { q: "Ar mano duomenys turi būti tvarkingi?", a: "Nebūtinai. Dalį duomenų sutvarkymo įtraukiame į darbą. Kiek jo reikės, pasakome pamatę duomenis." },
-      { q: "Kiek tai kainuos?", a: "Kaina priklauso nuo duomenų šaltinių ir ataskaitų skaičiaus. Ją sutariame po pokalbio, prieš pradėdami darbą." },
+      { q: "Kiek tai kainuos?", a: "Vienas skydelis iki 3 duomenų šaltinių – nuo €400. Daugiau šaltinių ar ataskaitų kainą didina. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą." },
     ] },
     questions: [
       { label: "Kokius skaičius norite matyti?", line: "Norimi skaičiai:", long: true, placeholder: "Pvz., pardavimai pagal prekę ir mėnesį, marža" },
@@ -350,7 +368,7 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Stebėjimas", text: "Botas tikrina jums svarbius šaltinius ir praneša, kai atsiranda kas nors nauja.", example: "Pavyzdys: kasdienė santrauka rytais." },
       { title: "Bendruomenė Discord'e", text: "Botas pasitinka naujus narius, suteikia roles ir atsako į pasikartojančius klausimus.", example: "Pavyzdys: klubo ar kurso bendruomenė." },
     ] },
-    included: { note: "Kaina aptariama po pokalbio: ji priklauso nuo to, ką botas turi daryti ir prie kokių sistemų jungtis.", items: [
+    included: { note: "Paprastas pranešimų botas – nuo €190. Daugiau užduočių ir integracijų kainą didina.", items: [
       "Sutariame, ką botas daro ir kas juo naudojasi",
       "Sukuriame ir paleidžiame botą",
       "Prijungiame prie jūsų sistemų, jei reikia",
@@ -359,12 +377,44 @@ export const details: Record<ServiceKind, Detail> = {
     faq: { heading: "Apie botus.", items: [
       { q: "Kur veiks botas?", a: "Telegram'e arba Discord'e, priklausomai nuo to, kur jūs ir jūsų komanda ar bendruomenė jau bendraujate." },
       { q: "Ar botui reikia serverio?", a: "Priklauso nuo užduoties. Kai kuriems pakanka kartą per dieną paleidžiamo darbo, kitiems reikia nuolat veikiančio serverio. Kainą įvardijame iš anksto." },
-      { q: "Kiek tai kainuos?", a: "Kaina priklauso nuo boto užduočių ir integracijų. Ją sutariame po pokalbio, prieš pradėdami darbą." },
+      { q: "Kiek tai kainuos?", a: "Paprastas pranešimų botas – nuo €190. Daugiau užduočių ir integracijų kainą didina. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą." },
     ] },
     questions: [
       { label: "Ką botas turėtų daryti?", line: "Ką botas turėtų daryti:", long: true, placeholder: "Pvz., pranešti grupei apie naujus užsakymus" },
       { label: "Kur jis veiks?", line: "Kur veiks botas:", options: ["Telegram", "Discord", "Dar nežinau"] },
       { label: "Kas juo naudosis?", line: "Kas naudosis:", options: ["Tik aš", "Mūsų komanda", "Klientai ar bendruomenė", "Nežinau"] },
+    ],
+  },
+  security: {
+    id: "security",
+    service: "Kibernetinis saugumas",
+    gets: [["Ką gaunate", "Svetainės ir el. pašto saugumo patikrą ir trumpą ataskaitą paprastais žodžiais: kas gerai, kas pavojinga ir ką daryti pirmiausia."], ["Ką darote jūs", "Pasakote svetainės adresą ir el. pašto domeną, o patikros metu atsakote į kelis klausimus apie prieigas."], ["Ko kainoje nėra", "Sutvarkymo darbų: juos įvertiname po patikros ir kainą pasakome iš anksto. Tai nėra Kibernetinio saugumo įstatymo reikalaujamas auditas."]],
+    packages: [
+      { name: "Saugumo patikra", price: "€200", text: "Vienkartinė svetainės, el. pašto ir prieigų patikra su ataskaita." },
+      { name: "Saugumo priežiūra", price: "€29 per mėnesį", text: "Atnaujinimai, kasdienės atsarginės kopijos, svetainės veikimo stebėjimas ir pranešimas jums, jei kas nors negerai." },
+    ],
+    fit: { eyebrow: "Kam tinka", heading: "„Nežinome, ar mūsų svetainę ir paštą lengva užpulti.“", items: [
+      { title: "Svetainė seniai atnaujinta", text: "Patikriname, ar svetainės sistema ir priedai atnaujinti ir ar juose nėra žinomų spragų.", example: "Pavyzdys: svetainė, kurios niekas neatnaujino kelerius metus." },
+      { title: "Kas nors gali rašyti jūsų vardu", text: "Be el. pašto apsaugos įrašų (SPF, DKIM, DMARC) kiti gali siųsti laiškus, kurie atrodo kaip jūsų.", example: "Patikriname, ar šie įrašai yra ir ar teisingi." },
+      { title: "Nežinote, kas turi prieigą", text: "Buvę darbuotojai ar kūrėjai, senos paskyros, prisijungimas be antro žingsnio.", example: "Patikriname svetainės, domeno ir svarbiausių paskyrų prieigas." },
+    ] },
+    included: { note: "Saugumo patikra – €200. Rastas problemas galime sutvarkyti patys: €25 už valandą, kainą pasakome iš anksto. Patikra sumažina dažniausias rizikas, bet tai nėra Kibernetinio saugumo įstatymo reikalaujamas auditas.", items: [
+      "Ar svetainė atsidaro saugiu ryšiu (spynelė naršyklėje) ir ar sertifikatas nepasibaigęs",
+      "Ar svetainės sistema ir priedai atnaujinti, ar nėra žinomų spragų",
+      "Ar daromos atsarginės kopijos ir ar iš jų tikrai galima atkurti svetainę",
+      "Ar kas nors negali siųsti laiškų jūsų vardu (SPF, DKIM, DMARC įrašai)",
+      "Ar svarbiausiose paskyrose (el. paštas, svetainė, domenas, banko prieiga) įjungtas antras prisijungimo žingsnis",
+      "Kas turi prieigą prie svetainės ir domeno, ar nėra senų, nebenaudojamų paskyrų",
+    ] },
+    faq: { heading: "Apie saugumo patikrą.", items: [
+      { q: "Ar tai įstatymo reikalaujamas kibernetinio saugumo auditas?", a: "Ne. Kibernetinio saugumo įstatymo reikalaujamą auditą gali atlikti tik įstatyme nurodyti nepriklausomi, sertifikuoti auditoriai. Mūsų patikra skirta mažam verslui: ji parodo dažniausias svetainės ir el. pašto rizikas ir ką sutvarkyti pirmiausia." },
+      { q: "Ar po patikros mūsų niekas neužpuls?", a: "To pažadėti negalime, ir niekas negali. Patikra ir sutvarkymas sumažina dažniausias rizikas, o ataskaitoje parašome, kas dar liko." },
+      { q: "Kiek kainuoja sutvarkyti, ką radote?", a: "Po patikros įvertiname darbus ir kainą pasakome iš anksto. Skaičiuojame €25 už valandą, dažniausiai tai €100–200. Sutvarkyti galite ir patys pagal ataskaitą." },
+    ] },
+    questions: [
+      { label: "Svetainės adresas", line: "Svetainė:", placeholder: "https://" },
+      { label: "Kokį el. paštą naudojate?", line: "El. paštas:", options: ["Google Workspace", "Microsoft 365", "Talpinimo tiekėjo paštas", "Nežinau"] },
+      { label: "Kas prižiūri svetainę?", line: "Kas prižiūri svetainę:", options: ["Mes patys", "Kūrėjas ar įmonė", "Niekas", "Nežinau"] },
     ],
   },
 }

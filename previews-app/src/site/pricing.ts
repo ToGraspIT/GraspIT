@@ -1,4 +1,14 @@
-export const prices = { website: "€350", shop: "€700" } as const
+// Final price list: ~/Projects/foreman/plans/graspit-pricing.md (2026-12-06). Change prices there first, then here.
+export const prices = { website: "€350", business: "€450", shop: "€700" } as const
+
+// Monthly plans, from the same price list. Shown on service pages and on /pristatymas.
+export const monthlyPlans = [
+  { name: "Svetainės priežiūra", price: "€25 per mėnesį", text: "Atnaujinimai, atsarginės kopijos, veikimo stebėjimas ir iki 30 min. smulkių darbų.", href: "/paslaugos/seo-prieziura" },
+  { name: "SEO ir priežiūra", price: "€149 per mėnesį", text: "Priežiūra ir nuolatinis SEO darbas. Ne trumpiau kaip 3 mėnesius.", href: "/paslaugos/seo-prieziura" },
+  { name: "Saugumo priežiūra", price: "€29 per mėnesį", text: "Atnaujinimai, kasdienės atsarginės kopijos, veikimo stebėjimas ir pranešimas, jei kas nors negerai.", href: "/paslaugos/kibernetinis-saugumas" },
+  { name: "Automatizacijų priežiūra", price: "€90 per mėnesį", text: "Stebėjimas, pataisymai ir smulkūs pakeitimai.", href: "/paslaugos/ai-agentai" },
+  { name: "Programos priežiūra", price: "nuo €79 per mėnesį", text: "Pataisymai ir smulkūs pakeitimai veikiančioje programoje.", href: "/paslaugos/programos" },
+] as const
 
 export const pricingPackages = [
           {

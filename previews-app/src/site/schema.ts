@@ -31,7 +31,7 @@ export function structuredData(path: string, origin = "") {
       areaServed: { "@type": "Country", name: "Lietuva" },
       sameAs: Object.values(social),
       knowsLanguage: ["lt"],
-      knowsAbout: ["Svetainių kūrimas", "El. parduotuvių kūrimas", "Techninis SEO", "GEO / AI paieškos optimizavimas", "WordPress svetainių atnaujinimas", "AI automatizacija", "AI pokalbių asistentai", "Duomenų analitika ir Power BI", "Telegram ir Discord botai", "Judesio ir 3D reklamos"],
+      knowsAbout: ["Svetainių kūrimas", "El. parduotuvių kūrimas", "Techninis SEO", "GEO / AI paieškos optimizavimas", "WordPress svetainių atnaujinimas", "AI automatizacija", "AI pokalbių asistentai", "Duomenų analitika ir Power BI", "Telegram ir Discord botai", "Judesio ir 3D reklamos", "Svetainės ir el. pašto saugumo patikra"],
       ...(contact.email || contact.phone
         ? { contactPoint: { "@type": "ContactPoint", contactType: "customer service", areaServed: "LT", availableLanguage: "lt", ...(contact.email && { email: contact.email }), ...(contact.phone && { telephone: contact.phone }) } }
         : {}),

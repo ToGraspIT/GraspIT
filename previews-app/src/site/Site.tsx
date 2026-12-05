@@ -8,7 +8,7 @@ import { About } from "./About"
 import { ProjectGallery } from "./ProjectGallery"
 import { MoreWorks } from "./MoreWorks"
 import { StudioScene, TrustPhoto } from "./Photography"
-import { contact, phoneHref, siteCopy } from "./settings"
+import { bookingUrl, contact, phoneHref, siteCopy } from "./settings"
 import { CookieNotice } from "./CookieNotice"
 import { MobileCallBar, Testimonials, TrustStrip } from "./Trust"
 import { BackToTop } from "./BackToTop"
@@ -19,14 +19,14 @@ import { hasMedia, type MediaId } from "./mediaSlots"
 import { ServiceIndex } from "./ServiceIndex"
 import { PackageFinder } from "./PackageFinder"
 import { PhoneCollapse } from "./PhoneCollapse"
-import { prices } from "./pricing"
+import { monthlyPlans, prices } from "./pricing"
 import { PriceAnatomy } from "./PriceAnatomy"
 import { ContactBrief } from "./ContactBrief"
 import { BlogIndex, BlogPost, RelatedArticles } from "./Blog"
 import { useEffect, useState, type ReactNode } from "react"
 import { ArrowDown, ArrowRight, Menu, Phone, X } from "lucide-react"
 import { lt } from "@/content-lt"
-import { allFaq, faqGroups, navigation, pages, services } from "./content"
+import { allFaq, faqGroups, navigation, pages, serviceGroups, services } from "./content"
 
 const pageUrl = (path: string) =>
   path === "/" ? path : path.replace(/\/?(#.*)?$/, "/$1")
@@ -188,7 +188,7 @@ function Pricing() {
         </div>
         <div>
           <h3 className="mb-3 text-2xl font-bold">Priežiūra po paleidimo</h3>
-          <p className="leading-relaxed text-muted-foreground">Talpinimo, atnaujinimų ir smulkių pakeitimų planą sudarome atskirai, pagal tai, ko reikia jūsų svetainei.</p>
+          <p className="leading-relaxed text-muted-foreground">Priežiūra – €25 per mėnesį: atnaujinimai, atsarginės kopijos, veikimo stebėjimas ir iki 30 min. smulkių darbų. SEO ir priežiūra – €149 per mėnesį. Talpinimą ir domeną mokate jų tiekėjams patys.</p>
           <Link href="/duk/#prieziura">Apie pagalbą ir priežiūrą</Link>
         </div>
       </div>
@@ -213,6 +213,15 @@ function Process() {
       title="Kaip vyksta darbas?"
     >
 <div className="mb-12 grid items-center gap-8 lg:grid-cols-2"><div><p className="text-2xl font-semibold leading-snug">Penki žingsniai. Kainą žinote jau antrame.</p><p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-muted-foreground">Visą laiką žinote, kas vyksta ir kas bus toliau.</p></div>{hasMedia("processWork") ? <Media id="processWork" /> : <div className="aspect-[3/2] overflow-hidden rounded-lg"><TrustPhoto /></div>}</div>
+      <ProcessSteps />
+      <p className="border-t border-foreground pt-6 text-muted-foreground">
+        Apie pasikeitusią apimtį ar terminą pasakome iš karto, o ne paleidimo dieną.
+      </p>
+    </Section>
+  )
+}
+function ProcessSteps() {
+  return (
       <ol>
         {lt.process.map((p, i) => (
           <li
@@ -229,10 +238,6 @@ function Process() {
           </li>
         ))}
       </ol>
-      <p className="border-t border-foreground pt-6 text-muted-foreground">
-        Apie pasikeitusią apimtį ar terminą pasakome iš karto, o ne paleidimo dieną.
-      </p>
-    </Section>
   )
 }
 const serviceTitles: Record<ServiceKind, string> = {
@@ -250,6 +255,7 @@ const serviceTitles: Record<ServiceKind, string> = {
   chatbot: "Atsakymas klientui iš karto, net vakare.",
   analytics: "Svarbiausi skaičiai vienoje vietoje.",
   bots: "Pranešimai ir užduotys ten, kur jau bendraujate.",
+  security: "Sumažiname dažniausias rizikas.",
 }
 const serviceRows: Record<ServiceKind, string[][]> = {
   websites: [
@@ -280,7 +286,7 @@ const serviceRows: Record<ServiceKind, string[][]> = {
   seo: [
     ["Techninė būklė", "Tikriname adresus, antraštes, aprašymus ir pritaikymą telefonams."],
     ["Matomumas paieškoje", "Stebime indeksavimą ir paieškos užklausas, atnaujiname pasenusią informaciją."],
-    ["Priežiūra", "Talpinimas, atnaujinimai ir smulkūs pakeitimai pagal sutartą planą."],
+    ["Priežiūra", "Atnaujinimai, atsarginės kopijos ir smulkūs pakeitimai pagal sutartą planą."],
   ],
   motion: [
     ["Trumpas video", "Apie 15–30 sekundžių, kad žinutė pasakyta, kol žmogus neperslinko toliau."],
@@ -322,6 +328,11 @@ const serviceRows: Record<ServiceKind, string[][]> = {
     ["Stebėjimas ir santraukos", "Botas tikrina šaltinius ir atsiunčia tai, kas svarbu."],
     ["Bendruomenei", "Pasitinka naujus narius, suteikia roles ir atsako į pasikartojančius klausimus."],
   ],
+  security: [
+    ["Svetainė", "Saugus ryšys, atnaujinta sistema ir priedai, atsarginės kopijos, iš kurių tikrai galima atkurti svetainę."],
+    ["El. paštas", "SPF, DKIM ir DMARC įrašai, kad kiti negalėtų siųsti laiškų jūsų vardu."],
+    ["Prieigos", "Antras prisijungimo žingsnis svarbiausiose paskyrose, jokių senų ir nebenaudojamų paskyrų."],
+  ],
 }
 
 function Services({ path }: { path: string }) {
@@ -359,6 +370,7 @@ function Services({ path }: { path: string }) {
     : path.endsWith("ai-asistentas") ? "chatbot"
     : path.endsWith("duomenu-analitika") ? "analytics"
     : path.endsWith("botai") ? "bots"
+    : path.endsWith("kibernetinis-saugumas") ? "security"
     : "websites"
   const slot = services.find((service) => service.href === path)?.media
   const rows = serviceRows[kind]
@@ -380,14 +392,15 @@ function Services({ path }: { path: string }) {
     </>
   )
 }
+const nextSteps = [
+  ["Pokalbis", "Pirmas 30 minučių pokalbis. Išsiaiškiname jūsų veiklą, tikslą ir ko reikia."],
+  ["Pasiūlymas", "Per 24 val. po pokalbio atsiunčiame fiksuotos kainos pasiūlymą su apimtimi ir terminu."],
+  ["Jūsų sprendimas", "Darbus pradedame tik jums patvirtinus pasiūlymą. Iki tol niekas jūsų neįpareigoja."],
+]
 function Contact() {
   const readyEmail = contact.email.length > 0
   const readyPhone = contact.phone.length > 0
-  const next = [
-    ["Pokalbis", "Pirmas 30 minučių pokalbis. Išsiaiškiname jūsų veiklą, tikslą ir ko reikia."],
-    ["Pasiūlymas", "Per 24 val. po pokalbio atsiunčiame fiksuotos kainos pasiūlymą su apimtimi ir terminu."],
-    ["Jūsų sprendimas", "Darbus pradedame tik jums patvirtinus pasiūlymą. Iki tol niekas jūsų neįpareigoja."],
-  ]
+  const next = nextSteps
   return (
     <Section
       number="01"
@@ -420,6 +433,90 @@ function Contact() {
       </div>
     </Section>
   )
+}
+// /pristatymas: a short presentation linked from outreach e-mails. Built only from content shown elsewhere on the site.
+function Pitch() {
+  return <>
+    <Section number="01" label="Kas esame" title="Dviejų žmonių IT studija.">
+      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+        <img src="/img/team/team-professional.webp" alt="Abu GraspIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
+        <div className="lg:col-span-8">
+          <p className="max-w-[30ch] text-3xl leading-snug font-semibold tracking-tight">Esame dviejų žmonių komanda. Su jumis kalbasi tie, kurie ir kuria.</p>
+          <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-muted-foreground">Kuriame svetaines, automatizuojame pasikartojantį darbą ir prižiūrime tai, kas jau veikia. Kainą pasakome prieš darbą, o paleidę perduodame jums kodą ir turinį.</p>
+          <div className="mt-7"><Link href="/apie-mus/">Susipažinkite su mumis</Link></div>
+        </div>
+      </div>
+    </Section>
+    <Section number="02" label="Ką darome" title="Trys sritys, viena komanda." sand>
+      <div className="grid gap-10 md:grid-cols-3">
+        {serviceGroups.map((group) => (
+          <article key={group.id} className="border-t border-foreground pt-5">
+            <h3 className="text-2xl font-bold">{group.title}</h3>
+            <p className="mt-3 leading-relaxed text-muted-foreground">{group.text}</p>
+            <ul className="mt-5 grid gap-1">
+              {services.filter((service) => service.group === group.id).map((service) => (
+                <li key={service.href}><a href={pageUrl(service.href)} className="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline">{service.title}<ArrowRight className="size-4 shrink-0" aria-hidden="true" /></a></li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </Section>
+    <Section number="03" label="Kainos" title="Kainą žinote prieš pradedant.">
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <h3 className="mb-4 text-2xl font-bold">Vienkartiniai darbai</h3>
+          <dl className="border-b border-foreground/30">
+            {services.map((service) => (
+              <div key={service.href} className="grid gap-1 border-t border-foreground/30 py-3 sm:grid-cols-[1fr_auto] sm:gap-6">
+                <dt><a href={pageUrl(service.href)} className="hover:underline">{service.title}</a></dt>
+                <dd className="font-semibold sm:text-right">{service.price}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="lg:col-span-5">
+          <h3 className="mb-4 text-2xl font-bold">Mėnesiniai planai</h3>
+          <dl className="border-b border-foreground/30">
+            {monthlyPlans.map((plan) => (
+              <div key={plan.name} className="border-t border-foreground/30 py-3">
+                <div className="flex flex-wrap justify-between gap-x-6 gap-y-1"><dt><a href={pageUrl(plan.href)} className="hover:underline">{plan.name}</a></dt><dd className="font-semibold">{plan.price}</dd></div>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{plan.text}</p>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-6 leading-relaxed text-muted-foreground">Tikslią sumą, apimtį ir terminą užrašome pasiūlyme prieš pradėdami darbą.</p>
+          <div className="mt-4"><Link href="/kainos/">Kas įskaičiuota į kainą</Link></div>
+        </div>
+      </div>
+    </Section>
+    <Section number="04" label="Atlikti darbai" title="Mūsų kurtos svetainės." sand>
+      <ProjectGallery />
+      <div className="mt-9"><Link href="/darbai/">Visi darbai</Link></div>
+    </Section>
+    <Section number="05" label="Kaip dirbame" title="Penki žingsniai. Kainą žinote jau antrame.">
+      <ProcessSteps />
+      <div className="border-t border-foreground pt-6"><Link href="/procesas/">Plačiau apie procesą</Link></div>
+    </Section>
+    <Section number="06" label="Pradžia" title="Pradėkime nuo 30 minučių pokalbio." sand>
+      <div className="grid gap-10 lg:grid-cols-12">
+        <ol className="grid gap-6 md:grid-cols-3 lg:col-span-12">
+          {nextSteps.map(([t, d], i) => (
+            <li key={t} className="border-t border-foreground pt-4">
+              <span className="text-sm text-[var(--signal)]">0{i + 1}</span>
+              <h3 className="mt-2 text-xl font-bold">{t}</h3>
+              <p className="mt-1 max-w-[48ch] leading-relaxed text-muted-foreground">{d}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-4 lg:col-span-12">
+          <a href={bookingUrl || "/kontaktai/"} {...(bookingUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})} style={{ color: "var(--background)" }} className="cta-glow inline-flex min-h-[52px] items-center gap-3 rounded-md bg-foreground px-6 py-3 font-semibold">{bookingUrl ? "Pasirinkti pokalbio laiką" : siteCopy.cta}<ArrowRight className="size-4" aria-hidden="true" /></a>
+          {contact.phone && <a href={phoneHref} className="inline-flex min-h-12 items-center gap-2 font-semibold"><Phone className="size-4" aria-hidden="true" />{contact.phone}</a>}
+          {contact.email && <a className={linkStyle} href={`mailto:${contact.email}`}>{contact.email}<ArrowRight className="size-4" /></a>}
+        </div>
+      </div>
+    </Section>
+  </>
 }
 function Work() {
   return <>
@@ -625,6 +722,7 @@ export function Site({ path = "/" }: { path?: string }) {
             </section>
             {path.startsWith("/paslaugos") && <Services path={path} />}
             {path === "/kainos" && <Pricing />}
+            {path === "/pristatymas" && <Pitch />}
             {path === "/procesas" && <Process />}
             {path === "/apie-mus" && <About />}
             {path === "/darbai" && <Work />}
@@ -677,7 +775,7 @@ export function Site({ path = "/" }: { path?: string }) {
           </>
         )}
         {page && ["/paslaugos", "/kainos", "/duk", "/procesas", "/darbai"].some((p) => path === p || path.startsWith(p + "/")) && !path.startsWith("/darbai/") && <RelatedArticles path={path} />}
-        {path !== "/kontaktai" && (
+        {path !== "/kontaktai" && path !== "/pristatymas" && (
           <section className={`${band} bg-[var(--signal)] text-white`}>
             <div className={`${wrap} grid items-end gap-8 lg:grid-cols-12`}>
               <div className="lg:col-span-8">

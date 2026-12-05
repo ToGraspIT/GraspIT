@@ -6,15 +6,16 @@ import { details, type ServiceKind } from "./serviceDetails"
 import { serviceIcons } from "./serviceIcons"
 
 // What raises each price, shortened from that service's own price note and price FAQ in serviceDetails.ts.
-// The business website has none written yet, so its column is left out.
+// The website column repeats the FAQ answer on what raises a website's price.
 const priced: Record<string, [kind: ServiceKind, raises: string[]]> = {
-  "/paslaugos/svetaines": ["websites", []],
+  "/paslaugos/svetaines": ["websites", ["Daugiau puslapių", "Turinio valdymas (nuo €450)"]],
   "/paslaugos/el-parduotuves": ["shop", ["Didesnis katalogas", "Prekių variantai", "Daugiau mokėjimo ir pristatymo būdų", "Integracijos"]],
   "/paslaugos/svetainiu-atnaujinimas": ["redesign", ["Dabartinės svetainės apimtis"]],
-  "/paslaugos/seo-prieziura": ["seo", ["Talpinimo darbai", "Atnaujinimai", "Smulkūs pakeitimai"]],
+  "/paslaugos/seo-prieziura": ["seo", ["Nuolatinis SEO darbas (€149 per mėnesį)"]],
+  "/paslaugos/kibernetinis-saugumas": ["security", ["Sutvarkymo darbai po patikros"]],
   "/paslaugos/ai-matomumas": ["geo", ["Daugiau tikrinamų klausimų", "Daugiau AI asistentų"]],
   "/paslaugos/programos": ["apps", ["Programos apimtis"]],
-  "/paslaugos/ai-agentai": ["ai", ["Proceso apimtis"]],
+  "/paslaugos/ai-agentai": ["ai", ["Daugiau procesų", "Daugiau sujungtų sistemų"]],
   "/paslaugos/integracijos": ["integrations", ["Daugiau sistemų", "Ilgesnė jų grandinė"]],
   "/paslaugos/ai-asistentas": ["chatbot", ["Kur asistentas veiks", "Kiek informacijos jam reikia"]],
   "/paslaugos/duomenu-analitika": ["analytics", ["Daugiau duomenų šaltinių", "Daugiau ataskaitų"]],

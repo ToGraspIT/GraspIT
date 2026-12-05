@@ -6,7 +6,7 @@ import { contentNeeds, inquiryServices } from "./inquiryDraft"
 
 type Option = { value: string; label: string; detail: string }
 type Question = { title: string; help: string; options: Option[] }
-type Need = "website" | "shop" | "redesign" | "automation" | "apps" | "integrations" | "seo" | "motion" | "ads3d" | "social" | "geo" | "chatbot" | "analytics" | "bots"
+type Need = "website" | "shop" | "redesign" | "automation" | "apps" | "integrations" | "seo" | "motion" | "ads3d" | "social" | "geo" | "chatbot" | "analytics" | "bots" | "security"
 
 const needQuestion: Question = {
   title: "Ką norite padaryti?",
@@ -26,10 +26,11 @@ const needQuestion: Question = {
     { value: "chatbot", label: "Atsakyti klientams iš karto", detail: "Kai į tuos pačius klausimus atsakote kelis kartus per dieną." },
     { value: "analytics", label: "Matyti skaičius vienoje vietoje", detail: "Kai ataskaitą kas savaitę dėliojate ranka iš kelių failų." },
     { value: "bots", label: "Telegram ar Discord botas", detail: "Kai norite pranešimų apie užsakymus ar pokyčius iš karto." },
+    { value: "security", label: "Patikrinti svetainės ir pašto saugumą", detail: "Kai nežinote, ar svetainę ir el. paštą lengva užpulti." },
   ],
 }
 // First screen: three areas, as on /paslaugos/. The second screen shows only the choices of that area.
-const areaNeeds: Record<string, string[]> = { websites: ["website", "shop", "redesign", "geo"], apps: ["automation", "chatbot", "apps", "integrations", "analytics", "bots", "seo"], ads: ["motion", "ads3d", "social"] }
+const areaNeeds: Record<string, string[]> = { websites: ["website", "shop", "redesign", "geo", "security"], apps: ["automation", "chatbot", "apps", "integrations", "analytics", "bots", "seo"], ads: ["motion", "ads3d", "social"] }
 const areaQuestion: Question = {
   title: "Kokia sritis jums artimiausia?",
   help: "Pasirinkite sritį, o tada tikslesnį poreikį. Techninių žinių nereikia.",
@@ -74,18 +75,19 @@ const timingQuestion: Question = {
 const results: Record<Need, { title: string; price: string; detail: string; href: string }> = {
   website: { title: "Naujos svetainės kūrimas", price: `Nuo ${prices.website}`, detail: "Jūsų tikslui gali pakakti pradinės svetainės iki 4 puslapių: pristatyti veiklą, paslaugas ir pateikti kontaktus. Tokio projekto orientacinė trukmė — 7 dienos, kai sutarta apimtis ir paruoštas turinys.", href: "/paslaugos/svetaines/" },
   shop: { title: "El. parduotuvės kūrimas", price: `Nuo ${prices.shop}`, detail: "Aptarsime prekių katalogą, pirkimo žingsnius, mokėjimą ir pristatymą. Orientacinė projekto trukmė — 14 dienų; ji priklauso nuo sutartos apimties, integracijų ir turinio paruošimo.", href: "/paslaugos/el-parduotuves/" },
-  redesign: { title: "Esamos svetainės atnaujinimas", price: "Kaina įvertinus svetainę", detail: "Pirmiausia peržiūrėsime dabartinę svetainę: kas joje trukdo lankytojui, ką verta išlaikyti ir ką pakeisti. Galite kreiptis ir dėl WordPress, ir dėl kitaip sukurtos svetainės.", href: "/paslaugos/svetainiu-atnaujinimas/" },
-  automation: { title: "Darbo procesų automatizavimas", price: "Kaina aptariama po pokalbio", detail: "Pradėsime nuo vienos pasikartojančios užduoties. Aptarsime, kokius įrankius naudojate, kokio rezultato reikia ir ką turės patikrinti žmogus. Galimybę automatizuoti įvertinsime prieš siūlydami sprendimą.", href: "/paslaugos/ai-agentai/" },
-  apps: { title: "Programos kūrimas", price: "Kaina pagal apimtį", detail: "Pradėsime nuo vienos darbo eigos, kurią dabar atliekate lentelėse, laiškuose ar užrašuose. Aptarsime, kas ja naudosis ir ką programa turi parodyti.", href: "/paslaugos/programos/" },
-  integrations: { title: "Sistemų integracija", price: "Kaina pagal apimtį", detail: "Aptarsime, kurias sistemas naudojate ir kurie duomenys dabar perrašomi ranka. Pradėsime nuo vieno ryšio tarp dviejų sistemų.", href: "/paslaugos/integracijos/" },
-  seo: { title: "SEO ir svetainės priežiūra", price: "Kaina pagal apimtį", detail: "Peržiūrėsime techninę svetainės būklę ir smulkius trūkumus. Aptarsime, ar reikia vienkartinės patikros, ar nuolatinės priežiūros.", href: "/paslaugos/seo-prieziura/" },
-  motion: { title: "Judesio reklama", price: "Kaina pagal apimtį", detail: "Aptarsime, ką norite parodyti ir kur video bus rodomas: socialiniuose tinkluose ar svetainėje.", href: "/paslaugos/judesio-reklamos/" },
-  ads3d: { title: "3D reklama", price: "Kaina pagal apimtį", detail: "Aptarsime, kurį produktą reikia parodyti ir kur vaizdas bus naudojamas. Pažiūrėsime, ar pakanka esamų nuotraukų, ar reikia 3D modelio.", href: "/paslaugos/3d-reklamos/" },
-  social: { title: "Socialinių tinklų paketas", price: "Kaina pagal apimtį", detail: "Aptarsime, kuriuose tinkluose skelbiate ir kaip dažnai. Paketų apimtį ir kainas rasite paslaugos puslapyje.", href: "/paslaugos/socialiniu-tinklu-paketas/" },
-  geo: { title: "AI matomumo patikra", price: "Kaina pagal apimtį", detail: "Sudarysime klausimų, kuriuos užduotų jūsų pirkėjai, sąrašą ir patikrinsime, ar AI asistentai jus mini. Pažiūrėsime, ką jie siūlo vietoj jūsų.", href: "/paslaugos/ai-matomumas/" },
-  chatbot: { title: "AI pokalbių asistentas", price: "Kaina pagal apimtį", detail: "Aptarsime dažniausius klientų klausimus ir kur asistentas turi veikti: svetainėje ar Messenger'yje. Sutarsime, ką jis perduoda jums.", href: "/paslaugos/ai-asistentas/" },
-  analytics: { title: "Duomenų analitika", price: "Kaina pagal apimtį", detail: "Aptarsime, kokius skaičius norite matyti ir kur dabar laikomi duomenys. Pradėsime nuo vienos ataskaitos.", href: "/paslaugos/duomenu-analitika/" },
-  bots: { title: "Telegram ar Discord botas", price: "Kaina pagal apimtį", detail: "Aptarsime, ką botas turi daryti, kas juo naudosis ir prie kokių sistemų jį reikia prijungti.", href: "/paslaugos/telegram-discord-botai/" },
+  redesign: { title: "Esamos svetainės atnaujinimas", price: "Nuo €250", detail: "Pirmiausia peržiūrėsime dabartinę svetainę: kas joje trukdo lankytojui, ką verta išlaikyti ir ką pakeisti. Galite kreiptis ir dėl WordPress, ir dėl kitaip sukurtos svetainės.", href: "/paslaugos/svetainiu-atnaujinimas/" },
+  automation: { title: "Darbo procesų automatizavimas", price: "Pirmas procesas €490", detail: "Pradėsime nuo vienos pasikartojančios užduoties. Aptarsime, kokius įrankius naudojate, kokio rezultato reikia ir ką turės patikrinti žmogus. Galimybę automatizuoti įvertinsime prieš siūlydami sprendimą.", href: "/paslaugos/ai-agentai/" },
+  apps: { title: "Programos kūrimas", price: "Nuo €2 500", detail: "Pradėsime nuo vienos darbo eigos, kurią dabar atliekate lentelėse, laiškuose ar užrašuose. Aptarsime, kas ja naudosis ir ką programa turi parodyti.", href: "/paslaugos/programos/" },
+  integrations: { title: "Sistemų integracija", price: "Nuo €490", detail: "Aptarsime, kurias sistemas naudojate ir kurie duomenys dabar perrašomi ranka. Pradėsime nuo vieno ryšio tarp dviejų sistemų.", href: "/paslaugos/integracijos/" },
+  seo: { title: "SEO ir svetainės priežiūra", price: "Nuo €25 per mėnesį", detail: "Peržiūrėsime techninę svetainės būklę ir smulkius trūkumus. Aptarsime, ar reikia vienkartinės patikros, ar nuolatinės priežiūros.", href: "/paslaugos/seo-prieziura/" },
+  motion: { title: "Judesio reklama", price: "€100 už video", detail: "Aptarsime, ką norite parodyti ir kur video bus rodomas: socialiniuose tinkluose ar svetainėje.", href: "/paslaugos/judesio-reklamos/" },
+  ads3d: { title: "3D reklama", price: "Nuo €150", detail: "Aptarsime, kurį produktą reikia parodyti ir kur vaizdas bus naudojamas. Pažiūrėsime, ar pakanka esamų nuotraukų, ar reikia 3D modelio.", href: "/paslaugos/3d-reklamos/" },
+  social: { title: "Socialinių tinklų paketas", price: "€200–€300 per savaitę", detail: "Aptarsime, kuriuose tinkluose skelbiate ir kaip dažnai. Paketų apimtį ir kainas rasite paslaugos puslapyje.", href: "/paslaugos/socialiniu-tinklu-paketas/" },
+  geo: { title: "AI matomumo patikra", price: "€150", detail: "Sudarysime klausimų, kuriuos užduotų jūsų pirkėjai, sąrašą ir patikrinsime, ar AI asistentai jus mini. Pažiūrėsime, ką jie siūlo vietoj jūsų.", href: "/paslaugos/ai-matomumas/" },
+  chatbot: { title: "AI pokalbių asistentas", price: "€250 + veikimo kaštai", detail: "Aptarsime dažniausius klientų klausimus ir kur asistentas turi veikti: svetainėje ar Messenger'yje. Sutarsime, ką jis perduoda jums.", href: "/paslaugos/ai-asistentas/" },
+  analytics: { title: "Duomenų analitika", price: "Nuo €400", detail: "Aptarsime, kokius skaičius norite matyti ir kur dabar laikomi duomenys. Pradėsime nuo vienos ataskaitos.", href: "/paslaugos/duomenu-analitika/" },
+  bots: { title: "Telegram ar Discord botas", price: "Nuo €190", detail: "Aptarsime, ką botas turi daryti, kas juo naudosis ir prie kokių sistemų jį reikia prijungti.", href: "/paslaugos/telegram-discord-botai/" },
+  security: { title: "Saugumo patikra", price: "€200", detail: "Patikrinsime svetainę, el. paštą ir prieigas, o ataskaitoje parašysime, ką sutvarkyti pirmiausia. Tai nėra Kibernetinio saugumo įstatymo reikalaujamas auditas.", href: "/paslaugos/kibernetinis-saugumas/" },
 }
 const preparationNotes: Record<string, string> = {
   all: "Peržiūrėsime jūsų tekstus bei nuotraukas ir aptarsime, ką galima panaudoti.",

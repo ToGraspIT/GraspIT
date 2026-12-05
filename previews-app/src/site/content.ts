@@ -48,48 +48,48 @@ export const pages: Record<
     title: "AI automatizacija verslui | GraspIT",
     heading: "Darbo procesų automatizavimas",
     intro:
-      "Automatizuojame laiškų ir darbo procesus pasitelkdami dirbtinį intelektą. Pradedame nuo vienos aiškios užduoties ir sutariame, kaip tikrinsime rezultatą.",
+      "Automatizuojame laiškų ir darbo procesus pasitelkdami dirbtinį intelektą. Pradedame nuo vienos aiškios užduoties: pirmas automatizuotas procesas kainuoja €490.",
     label: "AI automatizacija",
   },
   "/paslaugos/programos": {
     title: "Programos ir vidaus sistemos verslui | GraspIT",
     heading: "Programos ir vidaus sistemos",
     intro:
-      "Kuriame programas kasdieniam darbui: užsakymų valdymą, rezervacijas, klientų portalą ar ataskaitas. Pradedame nuo pokalbio ir aiškios apimties.",
+      "Kuriame programas kasdieniam darbui: užsakymų valdymą, rezervacijas, klientų portalą ar ataskaitas. Analizė ir prototipas – €300, pirma veikianti versija – nuo €2 500.",
     label: "Programos",
   },
   "/paslaugos/svetainiu-atnaujinimas": {
     title: "Svetainių dizaino atnaujinimas | GraspIT",
     heading: "Svetainių atnaujinimas",
-    intro: "Atnaujiname esamų svetainių dizainą, struktūrą ir pritaikymą telefonams. Pirmiausia įvertiname dabartinę svetainę, tada suderiname darbų apimtį ir kainą.",
+    intro: "Atnaujiname esamų svetainių dizainą, struktūrą ir pritaikymą telefonams. Kaina nuo €250: pirmiausia įvertiname dabartinę svetainę, tada suderiname darbų apimtį ir galutinę kainą.",
     label: "Svetainės dizaino atnaujinimas",
   },
   "/paslaugos/seo-prieziura": {
     title: "Svetainės SEO ir priežiūra | GraspIT",
     heading: "SEO ir svetainės priežiūra",
     intro:
-      "Po paleidimo svetainę verta prižiūrėti: stebėti indeksavimą, atnaujinti informaciją ir tvarkyti smulkius pakeitimus. Kainą pateikiame pagal reikalingus darbus.",
+      "Po paleidimo svetainę verta prižiūrėti: stebėti indeksavimą, atnaujinti informaciją ir tvarkyti smulkius pakeitimus. Priežiūra – €25 per mėnesį, SEO ir priežiūra – €149 per mėnesį.",
     label: "SEO ir priežiūra",
   },
   "/paslaugos/integracijos": {
     title: "Integracijos ir dokumentų automatizavimas | GraspIT",
     heading: "Integracijos ir dokumentų automatizavimas",
     intro:
-      "Sujungiame jūsų naudojamas sistemas, kad duomenys ir dokumentai nereikalautų perrašymo ranka. Pradedame nuo vienos grandinės. Kaina aptariama po pokalbio.",
+      "Sujungiame jūsų naudojamas sistemas, kad duomenys ir dokumentai nereikalautų perrašymo ranka. Pradedame nuo vienos grandinės: viena integracija ar dokumento šablonas – nuo €490.",
     label: "Integracijos",
   },
   "/paslaugos/judesio-reklamos": {
     title: "Judesio reklamos socialiniams tinklams | GraspIT",
     heading: "Judesio reklamos",
     intro:
-      "Kuriame trumpus reklaminius video socialiniams tinklams: apie 15–30 sekundžių, 9:16 formatu, paruoštus skelbti. Kaina aptariama po pokalbio.",
+      "Kuriame trumpus reklaminius video socialiniams tinklams: apie 15–30 sekundžių, 9:16 formatu, paruoštus skelbti. Vienas video – €100.",
     label: "Judesio reklamos",
   },
   "/paslaugos/3d-reklamos": {
     title: "3D reklamos ir produktų vaizdai | GraspIT",
     heading: "3D reklamos",
     intro:
-      "Sukuriame jūsų produkto 3D vaizdą arba trumpą video, kai paprastų nuotraukų nepakanka. Kaina aptariama po pokalbio.",
+      "Sukuriame jūsų produkto 3D vaizdą arba trumpą video, kai paprastų nuotraukų nepakanka. 3D produkto vaizdas – nuo €150, trumpas 3D video – nuo €300.",
     label: "3D reklamos",
   },
   "/paslaugos/socialiniu-tinklu-paketas": {
@@ -103,36 +103,50 @@ export const pages: Record<
     title: "AI matomumas: ar ChatGPT mini jūsų verslą | GraspIT",
     heading: "AI matomumas",
     intro:
-      "Patikriname, ar ChatGPT, Perplexity ir kiti AI asistentai mini jūsų verslą, kai pirkėjas klausia apie jūsų sritį, ką jie siūlo vietoj jūsų ir ką verta pakeisti. Kaina aptariama po pokalbio.",
+      "Patikriname, ar ChatGPT, Perplexity ir kiti AI asistentai mini jūsų verslą, kai pirkėjas klausia apie jūsų sritį, ką jie siūlo vietoj jūsų ir ką verta pakeisti. Vienkartinė patikra – €150.",
     label: "AI matomumas",
   },
   "/paslaugos/ai-asistentas": {
     title: "AI pokalbių asistentas svetainei ir Messenger | GraspIT",
     heading: "AI pokalbių asistentas",
     intro:
-      "Asistentas svetainėje ar Messenger'yje atsako į dažnus klientų klausimus pagal jūsų pateiktą informaciją, o sudėtingesnius perduoda jums. Kaina aptariama po pokalbio.",
+      "Asistentas svetainėje ar Messenger'yje atsako į dažnus klientų klausimus pagal jūsų pateiktą informaciją, o sudėtingesnius perduoda jums. Įdiegimas – €250, AI naudojimo kaštai skaičiuojami atskirai.",
     label: "AI pokalbių asistentas",
   },
   "/paslaugos/duomenu-analitika": {
     title: "Duomenų analitika ir Power BI ataskaitos | GraspIT",
     heading: "Duomenų analitika",
     intro:
-      "Sujungiame duomenis iš parduotuvės, lentelių ir kitų sistemų į vieną ataskaitų skydelį, kuris atsinaujina pats. Kaina aptariama po pokalbio.",
+      "Sujungiame duomenis iš parduotuvės, lentelių ir kitų sistemų į vieną ataskaitų skydelį, kuris atsinaujina pats. Vienas skydelis iki 3 duomenų šaltinių – nuo €400.",
     label: "Duomenų analitika",
   },
   "/paslaugos/telegram-discord-botai": {
     title: "Telegram ir Discord botai verslui | GraspIT",
     heading: "Telegram ir Discord botai",
     intro:
-      "Kuriame botus, kurie praneša apie naujus užsakymus, seka jums svarbius pokyčius ar padeda tvarkyti bendruomenę. Kaina aptariama po pokalbio.",
+      "Kuriame botus, kurie praneša apie naujus užsakymus, seka jums svarbius pokyčius ar padeda tvarkyti bendruomenę. Paprastas pranešimų botas – nuo €190.",
     label: "Telegram ir Discord botai",
   },
   "/kainos": {
-    title: `Svetainių kūrimo kainos: nuo ${prices.website} ir ${prices.shop} | GraspIT`,
+    title: `Kainos: svetainės nuo ${prices.website}, el. parduotuvės nuo ${prices.shop} | GraspIT`,
     heading: "Kas įskaičiuota į kainą, o kas ne",
     intro:
-      `Du paketai: pradinė svetainė nuo ${prices.website}, verslo svetainė ar el. parduotuvė nuo ${prices.shop}. Ką jie apima, kas skaičiuojama atskirai ir kaip susitariame dėl mokėjimo.`,
+      `Pradinė svetainė nuo ${prices.website}, verslo svetainė su turinio valdymu nuo ${prices.business}, el. parduotuvė nuo ${prices.shop}. Čia rasite ir kitų paslaugų bei mėnesinių planų kainas: ką jos apima ir kas skaičiuojama atskirai.`,
     label: "Kainos",
+  },
+  "/pristatymas": {
+    title: "GraspIT pristatymas: kas esame, ką darome ir kiek kainuoja",
+    heading: "GraspIT trumpai.",
+    intro:
+      "IT studija: svetainės, automatizacija ir priežiūra verslui. Per kelias minutes pamatysite, kas esame, ką darome, kiek tai kainuoja, ką jau padarėme ir kaip vyksta darbas.",
+    label: "Pristatymas",
+  },
+  "/paslaugos/kibernetinis-saugumas": {
+    title: "Svetainės ir el. pašto saugumo patikra mažam verslui | GraspIT",
+    heading: "Kibernetinis saugumas",
+    intro:
+      "Patikriname, ar jūsų svetainę ir el. paštą lengva užpulti, ir parašome, ką sutvarkyti. Saugumo patikra – €200, saugumo priežiūra – €29 per mėnesį.",
+    label: "Kibernetinis saugumas",
   },
   "/procesas": {
     title: "Kaip vyksta svetainės kūrimas: 5 etapai | GraspIT",
@@ -238,26 +252,27 @@ export const services: Service[] = [
     group: "websites",
     media: "serviceShop",
   },
-  { href: "/paslaugos/svetainiu-atnaujinimas", title: "Svetainės dizaino atnaujinimas", text: "Kai svetainė yra, bet atrodo pasenusi arba nepatogi telefone.", gets: "Naują esamos svetainės dizainą ir struktūrą bei senų adresų nukreipimus.", price: "Kaina pagal apimtį", number: "03", group: "websites", media: "serviceRedesign" },
-  { href: "/paslaugos/seo-prieziura", title: "SEO ir svetainės priežiūra", text: "Kai paleistos svetainės niekas neprižiūri ir nežinote, ką pagerinti.", gets: "Techninę svetainės patikrą ir sutartus atnaujinimus bei smulkius pakeitimus.", price: "Kaina pagal darbus", number: "04", group: "websites", media: "serviceSeo" },
-  { href: "/paslaugos/ai-matomumas", title: "AI matomumas", text: "Kai klientai klausia ChatGPT, o jis jūsų nemini.", gets: "Ataskaitą, ar AI asistentai jus mini, ką siūlo vietoj jūsų ir ką verta pakeisti.", price: "Kaina aptariama po pokalbio", number: "11", group: "websites" },
-  { href: "/paslaugos/programos", title: "Programos ir vidaus sistemos", text: "Kai Excel, laiškai ir užrašai nebeužtenka kasdieniam darbui.", gets: "Pirmą veikiančią programos versiją, kurią galite išbandyti dar kuriant.", price: "Kaina aptariama po pokalbio", number: "05", group: "apps", media: "serviceApps" },
+  { href: "/paslaugos/svetainiu-atnaujinimas", title: "Svetainės dizaino atnaujinimas", text: "Kai svetainė yra, bet atrodo pasenusi arba nepatogi telefone.", gets: "Naują esamos svetainės dizainą ir struktūrą bei senų adresų nukreipimus.", price: "nuo €250", number: "03", group: "websites", media: "serviceRedesign" },
+  { href: "/paslaugos/seo-prieziura", title: "SEO ir svetainės priežiūra", text: "Kai paleistos svetainės niekas neprižiūri ir nežinote, ką pagerinti.", gets: "Techninę svetainės patikrą ir sutartus atnaujinimus bei smulkius pakeitimus.", price: "nuo €25/mėn.", number: "04", group: "websites", media: "serviceSeo" },
+  { href: "/paslaugos/kibernetinis-saugumas", title: "Kibernetinis saugumas", text: "Kai nežinote, ar svetainę ir el. paštą lengva užpulti.", gets: "Svetainės ir el. pašto patikrą ir trumpą ataskaitą: kas gerai, kas pavojinga ir ką daryti pirmiausia.", price: "€200", number: "15", group: "websites" },
+  { href: "/paslaugos/ai-matomumas", title: "AI matomumas", text: "Kai klientai klausia ChatGPT, o jis jūsų nemini.", gets: "Ataskaitą, ar AI asistentai jus mini, ką siūlo vietoj jūsų ir ką verta pakeisti.", price: "€150", number: "11", group: "websites" },
+  { href: "/paslaugos/programos", title: "Programos ir vidaus sistemos", text: "Kai Excel, laiškai ir užrašai nebeužtenka kasdieniam darbui.", gets: "Pirmą veikiančią programos versiją, kurią galite išbandyti dar kuriant.", price: "nuo €2 500", number: "05", group: "apps", media: "serviceApps" },
   {
     href: "/paslaugos/ai-agentai",
     title: "AI automatizacija",
     text: "Kai pasikartojantys laiškai ar procesai atima per daug laiko.",
     gets: "Vieną veikiantį procesą, pavyzdžiui, parengtus atsakymų į laiškus juodraščius. Ten, kur sutariame, sprendimą patvirtinate jūs.",
-    price: "Kaina aptariama po pokalbio",
+    price: "nuo €490",
     number: "06",
     group: "apps",
     media: "serviceAutomation",
   },
-  { href: "/paslaugos/integracijos", title: "Integracijos ir dokumentų automatizavimas", text: "Kai tie patys duomenys perrašomi ranka iš vienos sistemos į kitą.", gets: "Sujungtas jūsų naudojamas sistemas, kad duomenų ir dokumentų nebereikėtų perrašyti ranka.", price: "Kaina aptariama po pokalbio", number: "07", group: "apps", media: "serviceIntegrations" },
-  { href: "/paslaugos/ai-asistentas", title: "AI pokalbių asistentas", text: "Kai į tuos pačius klientų klausimus atsakote kelis kartus per dieną.", gets: "Asistentą svetainėje ar Messenger'yje, kuris atsako pagal jūsų informaciją ir sudėtingesnius klausimus perduoda jums.", price: "Kaina aptariama po pokalbio", number: "12", group: "apps" },
-  { href: "/paslaugos/duomenu-analitika", title: "Duomenų analitika", text: "Kai ataskaitą kas savaitę dėliojate ranka iš kelių failų.", gets: "Ataskaitų skydelį, kuriame svarbiausi skaičiai matomi vienoje vietoje ir atsinaujina patys.", price: "Kaina aptariama po pokalbio", number: "13", group: "apps" },
-  { href: "/paslaugos/telegram-discord-botai", title: "Telegram ir Discord botai", text: "Kai norite žinoti iš karto, kai atsiranda užsakymas ar kažkas pasikeičia.", gets: "Veikiantį botą, kuris siunčia pranešimus, priima užsakymus arba seka pokyčius.", price: "Kaina aptariama po pokalbio", number: "14", group: "apps" },
-  { href: "/paslaugos/judesio-reklamos", title: "Judesio reklamos", text: "Kai norite trumpo video, kuris sustabdo žmogų socialiniuose tinkluose.", gets: "Trumpą reklaminį video, apie 15–30 sekundžių, 9:16 formatu, paruoštą skelbti.", price: "Kaina aptariama po pokalbio", number: "08", group: "ads" },
-  { href: "/paslaugos/3d-reklamos", title: "3D reklamos", text: "Kai produktas turi atrodyti ryškiai, o paprastų nuotraukų nepakanka.", gets: "Jūsų produkto 3D vaizdą arba trumpą video, sukurtą kompiuteriu.", price: "Kaina aptariama po pokalbio", number: "09", group: "ads" },
+  { href: "/paslaugos/integracijos", title: "Integracijos ir dokumentų automatizavimas", text: "Kai tie patys duomenys perrašomi ranka iš vienos sistemos į kitą.", gets: "Sujungtas jūsų naudojamas sistemas, kad duomenų ir dokumentų nebereikėtų perrašyti ranka.", price: "nuo €490", number: "07", group: "apps", media: "serviceIntegrations" },
+  { href: "/paslaugos/ai-asistentas", title: "AI pokalbių asistentas", text: "Kai į tuos pačius klientų klausimus atsakote kelis kartus per dieną.", gets: "Asistentą svetainėje ar Messenger'yje, kuris atsako pagal jūsų informaciją ir sudėtingesnius klausimus perduoda jums.", price: "€250 + veikimo kaštai", number: "12", group: "apps" },
+  { href: "/paslaugos/duomenu-analitika", title: "Duomenų analitika", text: "Kai ataskaitą kas savaitę dėliojate ranka iš kelių failų.", gets: "Ataskaitų skydelį, kuriame svarbiausi skaičiai matomi vienoje vietoje ir atsinaujina patys.", price: "nuo €400", number: "13", group: "apps" },
+  { href: "/paslaugos/telegram-discord-botai", title: "Telegram ir Discord botai", text: "Kai norite žinoti iš karto, kai atsiranda užsakymas ar kažkas pasikeičia.", gets: "Veikiantį botą, kuris siunčia pranešimus, priima užsakymus arba seka pokyčius.", price: "nuo €190", number: "14", group: "apps" },
+  { href: "/paslaugos/judesio-reklamos", title: "Judesio reklamos", text: "Kai norite trumpo video, kuris sustabdo žmogų socialiniuose tinkluose.", gets: "Trumpą reklaminį video, apie 15–30 sekundžių, 9:16 formatu, paruoštą skelbti.", price: "€100", number: "08", group: "ads" },
+  { href: "/paslaugos/3d-reklamos", title: "3D reklamos", text: "Kai produktas turi atrodyti ryškiai, o paprastų nuotraukų nepakanka.", gets: "Jūsų produkto 3D vaizdą arba trumpą video, sukurtą kompiuteriu.", price: "nuo €150", number: "09", group: "ads" },
   { href: "/paslaugos/socialiniu-tinklu-paketas", title: "Socialinių tinklų paketas", text: "Kai norite reguliariai skelbti TikTok, Reels ar Facebook ir neturite laiko kurti.", gets: "4 trumpus video per savaitę. Du paketai: paprastesni arba sudėtingesni įrašai.", price: "€200–€300 per savaitę", number: "10", group: "ads" },
 ]
 
@@ -275,7 +290,7 @@ export const faqGroups = [
     items: [
       {
         q: "Kiek kainuoja interneto svetainės kūrimas?",
-        a: `Pigiausia – ${prices.website}: svetainė iki 4 puslapių. Verslo svetainė su turinio valdymu ar el. parduotuvė – nuo ${prices.shop}. Brangina: daugiau puslapių, funkcijų ir sudėtingesnis dizainas. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą.`,
+        a: `Pigiausia – ${prices.website}: svetainė iki 4 puslapių. Verslo svetainė su turinio valdymu – nuo ${prices.business}, el. parduotuvė – nuo ${prices.shop}. Brangina: daugiau puslapių, funkcijų ir sudėtingesnis dizainas. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą.`,
       },
       {
         q: "Kas įskaičiuota į svetainės kainą?",
@@ -379,7 +394,7 @@ export const faqGroups = [
       },
       {
         q: "Kiek kainuoja svetainės priežiūra?",
-        a: "Kainą pateikiame pagal reikalingus darbus: talpinimą, atnaujinimus ir smulkius pakeitimus. Vienos mėnesinės kainos kol kas neskelbiame. Prieš susitardami užrašome, kas įtraukta ir kokios trečiųjų šalių išlaidos yra atskirai.",
+        a: "Priežiūra kainuoja €25 per mėnesį: atnaujinimai, atsarginės kopijos, veikimo stebėjimas ir iki 30 min. smulkių darbų. SEO ir priežiūra – €149 per mėnesį, ne trumpiau kaip 3 mėnesius. Talpinimą ir domeną mokate jų tiekėjams patys.",
       },
       {
         q: "Ar dirbate su klientais visoje Lietuvoje?",

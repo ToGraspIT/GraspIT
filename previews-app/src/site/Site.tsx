@@ -26,7 +26,7 @@ import { BlogIndex, BlogPost, RelatedArticles } from "./Blog"
 import { useEffect, useState, type ReactNode } from "react"
 import { ArrowDown, ArrowRight, Menu, Phone, X } from "lucide-react"
 import { lt } from "@/content-lt"
-import { allFaq, faqGroups, navigation, pages, serviceGroups, services } from "./content"
+import { allFaq, faqGroups, navigation, pages, services } from "./content"
 
 const pageUrl = (path: string) =>
   path === "/" ? path : path.replace(/\/?(#.*)?$/, "/$1")
@@ -171,15 +171,21 @@ function Home() {
     </Section>
   </>
 }
-function Pricing() {
+// The /kainos price diagram with its service carousel; /pristatymas shows the same block.
+function PriceAnatomySection({ number, sand = true }: { number: string; sand?: boolean }) {
   return (
-    <>
-    <section className={`${band} bg-secondary`} aria-labelledby="price-anatomy-heading">
+    <section className={`${band} ${sand ? "bg-secondary" : "bg-background"}`} aria-labelledby="price-anatomy-heading">
       <div className={wrap}>
-        <h2 id="price-anatomy-heading" className="ux-eyebrow mb-8"><span className="mr-3 text-[var(--signal)]">01</span>Paslaugų kainos</h2>
+        <h2 id="price-anatomy-heading" className="ux-eyebrow mb-8"><span className="mr-3 text-[var(--signal)]">{number}</span>Paslaugų kainos</h2>
         <PriceAnatomy />
       </div>
     </section>
+  )
+}
+function Pricing() {
+  return (
+    <>
+    <PriceAnatomySection number="01" />
     <section className="pt-16 md:pt-24">
       <div className={`${wrap} grid gap-8 md:grid-cols-2`}>
         <div>
@@ -479,33 +485,19 @@ function Pitch() {
         </div>
       </div>
     </Section>
-    <Section number="02" label="Ką darome" title="Trys sritys, viena komanda." sand>
-      <div className="grid gap-10 md:grid-cols-3">
-        {serviceGroups.map((group) => (
-          <article key={group.id} className="border-t border-foreground pt-5">
-            <h3 className="text-2xl font-bold">{group.title}</h3>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{group.text}</p>
-            <ul className="mt-5 grid gap-1">
-              {services.filter((service) => service.group === group.id).map((service) => (
-                <li key={service.href}><a href={pageUrl(service.href)} className="inline-flex min-h-11 items-center gap-2 font-semibold hover:underline">{service.title}<ArrowRight className="size-4 shrink-0" aria-hidden="true" /></a></li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </Section>
-    <Section number="03" label="Kainos" title="Kainą žinote prieš pradedant.">
-      <PriceList />
-    </Section>
-    <Section number="04" label="Atlikti darbai" title="Mūsų kurtos svetainės." sand>
+    {/* Services and prices use the same components as /paslaugos and /kainos, so the page looks like them. */}
+    <ServiceIndex />
+    <PriceAnatomySection number="02" sand={false} />
+    <Section number="03" label="Visos kainos" title="Visos paslaugos ir mėnesiniai planai." sand><PriceList /></Section>
+    <Section number="04" label="Atlikti darbai" title="Mūsų kurtos svetainės.">
       <ProjectGallery />
       <div className="mt-9"><Link href="/darbai/">Visi darbai</Link></div>
     </Section>
-    <Section number="05" label="Kaip dirbame" title="Penki žingsniai. Kainą žinote jau antrame.">
+    <Section number="05" label="Kaip dirbame" title="Penki žingsniai. Kainą žinote jau antrame." sand>
       <ProcessSteps />
       <div className="border-t border-foreground pt-6"><Link href="/procesas/">Plačiau apie procesą</Link></div>
     </Section>
-    <Section number="06" label="Pradžia" title="Pradėkime nuo 30 minučių pokalbio." sand>
+    <Section number="06" label="Pradžia" title="Pradėkime nuo 30 minučių pokalbio.">
       <div className="grid gap-10 lg:grid-cols-12">
         <ol className="grid gap-6 md:grid-cols-3 lg:col-span-12">
           {nextSteps.map(([t, d], i) => (

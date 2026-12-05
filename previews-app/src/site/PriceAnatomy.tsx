@@ -96,10 +96,12 @@ export function PriceAnatomy() {
     window.addEventListener("resize", recentre)
     return () => window.removeEventListener("resize", recentre)
   }, [])
-  function scrollToIndex(index: number) {
-    setActive(((index % count) + count) % count)
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    track.current?.scrollTo({ left: index * itemWidth(), behavior: calm ? "auto" : "smooth" })
+  // Arrows and icons move the strip at once and always land in the middle copy. A smooth programmatic
+  // scroll was cancelled by scroll snapping and the loop's reset, so the counter and the strip drifted apart.
+  function show(index: number) {
+    const inMiddle = count + (((index % count) + count) % count)
+    jump(inMiddle)
+    setActive(inMiddle - count)
   }
   // A swipe picks whatever came to rest in the middle; resting in an outer copy moves back to the middle one.
   function onScroll() {
@@ -116,19 +118,19 @@ export function PriceAnatomy() {
       <p className="ux-eyebrow whitespace-nowrap text-[var(--signal)]">{active + 1} / {services.length}</p>
     </div>
     <div className="mb-10 grid grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-1.5 md:grid-cols-[3rem_minmax(0,1fr)_3rem] md:gap-3">
-      <button type="button" aria-label="Ankstesnė paslauga" onClick={() => scrollToIndex(position() - 1)} className={arrow}><ChevronLeft aria-hidden="true" className="size-5" /></button>
+      <button type="button" aria-label="Ankstesnė paslauga" onClick={() => show(position() - 1)} className={arrow}><ChevronLeft aria-hidden="true" className="size-5" /></button>
       <div ref={track} onScroll={onScroll} role="group" aria-label="Pasirinkite paslaugą" className="relative flex snap-x snap-mandatory overflow-x-auto px-[calc(50%-75px)] [mask-image:linear-gradient(90deg,transparent,#000_24%,#000_76%,transparent)] [scrollbar-width:none] md:px-[calc(50%-92px)] [&::-webkit-scrollbar]:hidden">
         {strip.map((service, index) => {
           const Icon = serviceIcons[service.href]
           const copy = index < count || index >= 2 * count
           const chosen = index % count === active
           // Only the middle copy is announced and reachable by keyboard; the outer copies are for looks and swiping.
-          return <button key={index} type="button" aria-pressed={copy ? undefined : chosen} aria-hidden={copy || undefined} tabIndex={copy ? -1 : undefined} onClick={() => scrollToIndex(index)} className={`flex w-[150px] shrink-0 snap-center flex-col items-center gap-2.5 border-b-[3px] px-3 pt-4 pb-4 text-center text-sm font-semibold leading-snug md:w-[184px] ${chosen ? "rounded-t-md border-foreground bg-background" : "border-foreground/15"}`}>
+          return <button key={index} type="button" aria-pressed={copy ? undefined : chosen} aria-hidden={copy || undefined} tabIndex={copy ? -1 : undefined} onClick={() => show(index)} className={`flex w-[150px] shrink-0 snap-center flex-col items-center gap-2.5 border-b-[3px] px-3 pt-4 pb-4 text-center text-sm font-semibold leading-snug md:w-[184px] ${chosen ? "rounded-t-md border-foreground bg-background" : "border-foreground/15"}`}>
             <Icon aria-hidden="true" className="size-6" />{service.title}
           </button>
         })}
       </div>
-      <button type="button" aria-label="Kita paslauga" onClick={() => scrollToIndex(position() + 1)} className={arrow}><ChevronRight aria-hidden="true" className="size-5" /></button>
+      <button type="button" aria-label="Kita paslauga" onClick={() => show(position() + 1)} className={arrow}><ChevronRight aria-hidden="true" className="size-5" /></button>
     </div>
     {/* Every price stays in the page for search engines; only the chosen one is shown. */}
     {services.map((service, index) => <div key={service.href} hidden={index !== active}><Anatomy service={service} /></div>)}

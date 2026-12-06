@@ -2,7 +2,7 @@ import { HeroBackdrop } from "./HeroBackdrop"
 import { CaseStudy } from "./CaseStudy"
 import { ServiceDetails, ServiceScenarios, StructureExplorer, PackageScope } from "./DecisionContent"
 import { Legal } from "./Legal"
-import type { ServiceKind } from "./serviceDetails"
+import { details, type ServiceKind } from "./serviceDetails"
 import { ProjectLibrary } from "./ProjectLibrary"
 import { About } from "./About"
 import { ProjectGallery } from "./ProjectGallery"
@@ -497,7 +497,29 @@ function Pitch() {
       <ProcessSteps />
       <div className="border-t border-foreground pt-6"><Link href="/procesas/">Plačiau apie procesą</Link></div>
     </Section>
-    <Section number="06" label="Pradžia" title="Pradėkime nuo 30 minučių pokalbio.">
+    <Section id="saugumas" number="06" label="Saugumas" title="Ar jūsų svetainę ir el. paštą lengva užpulti?" sand>
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="max-w-[55ch] text-lg leading-relaxed text-muted-foreground">Patikriname svetainę, el. paštą ir prieigas, o trumpoje ataskaitoje paprastais žodžiais parašome, kas gerai, kas pavojinga ir ką sutvarkyti pirmiausia.</p>
+          <h3 className="mt-8 text-xl font-bold">Ką tikriname</h3>
+          <ul className="mt-3 grid gap-2">
+            {details.security.included?.items.map((t) => <li key={t} className="border-t border-foreground pt-2 leading-relaxed">{t}</li>)}
+          </ul>
+        </div>
+        <div className="lg:col-span-5">
+          {details.security.packages?.map((p) => (
+            <div key={p.name} className="border-t border-foreground py-4">
+              <p className="text-2xl font-bold">{p.price}</p>
+              <h3 className="mt-1 text-lg font-semibold">{p.name}</h3>
+              <p className="mt-1 leading-relaxed text-muted-foreground">{p.text}</p>
+            </div>
+          ))}
+          <p className="mt-2 border-t border-foreground pt-4 leading-relaxed text-muted-foreground">Tai nėra Kibernetinio saugumo įstatymo reikalaujamas auditas: jį gali atlikti tik įstatyme nurodyti sertifikuoti auditoriai.</p>
+          <div className="mt-6"><Link href="/paslaugos/kibernetinis-saugumas/">Plačiau apie saugumo patikrą</Link></div>
+        </div>
+      </div>
+    </Section>
+    <Section number="07" label="Pradžia" title="Pradėkime nuo 30 minučių pokalbio.">
       <div className="grid gap-10 lg:grid-cols-12">
         <ol className="grid gap-6 md:grid-cols-3 lg:col-span-12">
           {nextSteps.map(([t, d], i) => (

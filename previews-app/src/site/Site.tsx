@@ -19,7 +19,7 @@ import { hasMedia, type MediaId } from "./mediaSlots"
 import { ServiceIndex } from "./ServiceIndex"
 import { PackageFinder } from "./PackageFinder"
 import { PhoneCollapse } from "./PhoneCollapse"
-import { monthlyPlans, prices } from "./pricing"
+import { prices } from "./pricing"
 import { PriceAnatomy } from "./PriceAnatomy"
 import { ContactBrief } from "./ContactBrief"
 import { BlogIndex, BlogPost, RelatedArticles } from "./Blog"
@@ -199,9 +199,8 @@ function Pricing() {
         </div>
       </div>
     </section>
-    <Section number="02" label="Visos kainos" title="Visos paslaugos ir mėnesiniai planai."><PriceList more={false} /></Section>
     <PackageScope />
-    <Section number="03" label="Pasirinkimas" title="Nežinote, kuris variantas tinka?" sand><PackageFinder /></Section>
+    <Section number="02" label="Pasirinkimas" title="Nežinote, kuris variantas tinka?" sand><PackageFinder /></Section>
     </>
   )
 }
@@ -441,37 +440,6 @@ function Contact() {
     </Section>
   )
 }
-// Every price in one list: one-off work from `services`, monthly plans from pricing.ts. Used on /kainos and /pristatymas.
-function PriceList({ more = true }: { more?: boolean }) {
-  return (
-    <div className="grid gap-12 lg:grid-cols-12">
-    <div className="lg:col-span-7">
-      <h3 className="mb-4 text-2xl font-bold">Vienkartiniai darbai</h3>
-      <dl className="border-b border-foreground/30">
-        {services.map((service) => (
-          <div key={service.href} className="grid gap-1 border-t border-foreground/30 py-3 sm:grid-cols-[1fr_auto] sm:gap-6">
-            <dt><a href={pageUrl(service.href)} className="hover:underline">{service.title}</a></dt>
-            <dd className="font-semibold sm:text-right">{service.price}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-    <div className="lg:col-span-5">
-      <h3 className="mb-4 text-2xl font-bold">Mėnesiniai planai</h3>
-      <dl className="border-b border-foreground/30">
-        {monthlyPlans.map((plan) => (
-          <div key={plan.name} className="border-t border-foreground/30 py-3">
-            <div className="flex flex-wrap justify-between gap-x-6 gap-y-1"><dt><a href={pageUrl(plan.href)} className="hover:underline">{plan.name}</a></dt><dd className="font-semibold">{plan.price}</dd></div>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{plan.text}</p>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-6 leading-relaxed text-muted-foreground">Tikslią sumą, apimtį ir terminą užrašome pasiūlyme prieš pradėdami darbą.</p>
-      {more && <div className="mt-4"><Link href="/kainos/">Kas įskaičiuota į kainą</Link></div>}
-    </div>
-  </div>
-  )
-}
 // /pristatymas: a short presentation linked from outreach e-mails. Built only from content shown elsewhere on the site.
 function Pitch() {
   return <>
@@ -488,16 +456,15 @@ function Pitch() {
     {/* Services and prices use the same components as /paslaugos and /kainos, so the page looks like them. */}
     <ServiceIndex />
     <PriceAnatomySection number="02" sand={false} />
-    <Section number="03" label="Visos kainos" title="Visos paslaugos ir mėnesiniai planai." sand><PriceList /></Section>
-    <Section number="04" label="Atlikti darbai" title="Mūsų kurtos svetainės.">
+    <Section number="03" label="Atlikti darbai" title="Mūsų kurtos svetainės." sand>
       <ProjectGallery />
       <div className="mt-9"><Link href="/darbai/">Visi darbai</Link></div>
     </Section>
-    <Section number="05" label="Kaip dirbame" title="Penki žingsniai. Kainą žinote jau antrame." sand>
+    <Section number="04" label="Kaip dirbame" title="Penki žingsniai. Kainą žinote jau antrame.">
       <ProcessSteps />
       <div className="border-t border-foreground pt-6"><Link href="/procesas/">Plačiau apie procesą</Link></div>
     </Section>
-    <Section number="06" label="Pradžia" title="Pradėkime nuo 30 minučių pokalbio.">
+    <Section number="05" label="Pradžia" title="Pradėkime nuo 30 minučių pokalbio." sand>
       <div className="grid gap-10 lg:grid-cols-12">
         <ol className="grid gap-6 md:grid-cols-3 lg:col-span-12">
           {nextSteps.map(([t, d], i) => (

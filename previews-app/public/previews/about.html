@@ -28,6 +28,9 @@ body{container:b / inline-size;background:var(--ink);color:#fff}
 .chips span{font:600 1.7cqw var(--font);border:1px solid var(--ink);border-radius:99px;padding:.8cqh 1.6cqw;background:#fff}
 .split{position:absolute;right:0;top:0;bottom:0;width:36%}
 .split img{object-position:50% 20%}
+.duo img{left:auto;right:0;width:46%;object-position:50% 20%;transform-origin:100% 50%}
+.duo .shade{display:none}
+.duo .copy{width:44%}
 .ctl{position:absolute;right:3%;bottom:4%;z-index:5;width:34px;height:34px;border:1px solid rgba(255,255,255,.6);border-radius:6px;background:rgba(16,55,43,.65);color:#fff;display:grid;place-items:center;cursor:pointer}
 .ctl svg{width:12px;height:12px;fill:currentColor}
 .segs2{mix-blend-mode:difference;position:absolute;left:6%;right:calc(3% + 46px);bottom:5%;z-index:5;display:flex;gap:4px}
@@ -40,11 +43,12 @@ body{container:b / inline-size;background:var(--ink);color:#fff}
   .shade{background:linear-gradient(0deg,rgba(16,55,43,.9) 0%,rgba(16,55,43,.3) 70%,rgba(16,55,43,0) 100%)}
   .copy{justify-content:flex-end;bottom:14%}
   .split{display:none}
+  .duo img{width:100%;object-position:50% 12%}.duo .shade{display:block}.duo .copy{width:88%}
 }
 </style>
 </head>
 <body>
-<section class="sc on"><img src="/img/team/team-casual.webp" alt="" width="1672" height="941"><div class="shade"></div>
+<section class="sc on duo"><img src="/img/team/team-professional.webp" alt="" width="1086" height="1448"><div class="shade"></div>
   <div class="copy"><small>Susipažinkime</small><h2>Už ToGraspIT, mes dviese.</h2><p>Du žmonės. Viena komanda.</p></div></section>
 <section class="sc sand"><div class="copy" style="width:58%"><small>Ką darome</small><h2>Svetainės ir el. parduotuvės.</h2><p>Kuriame naujas, atnaujiname esamą dizainą ir padedame aiškiau pristatyti verslą internete.</p>
   <div class="chips"><span>Verslo svetainės</span><span>El. parduotuvės</span><span>AI automatizacija</span><span>Svetainių atnaujinimas</span></div></div></section>

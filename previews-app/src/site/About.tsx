@@ -67,19 +67,9 @@ export function About() {
         </div>
       </div>
     </section>
-    <section className="bg-secondary py-16 md:py-20" aria-labelledby="casual-heading">
-      <div className={`${wrap} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
-        <div>
-          <p className={eyebrow}>04 / Kita mūsų pusė</p>
-          <h2 id="casual-heading" className="mt-6 max-w-[19ch] text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-tight">Ne visada su kostiumais.</h2>
-          <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">Su mumis galima kalbėti paprastai: nuo pirmos idėjos iki smulkių pastabų dizainui.</p>
-        </div>
-        <img src="/img/team/team-casual.webp" alt="Abu ToGraspIT komandos nariai neformalioje nuotraukoje lauke" width={1672} height={941} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-lg object-cover" />
-      </div>
-    </section>
-    <section className="bg-background py-16 md:py-20" aria-labelledby="principles-heading">
+    <section className="bg-secondary py-16 md:py-20" aria-labelledby="principles-heading">
       <div className={wrap}>
-        <p className={eyebrow}>05 / Bendradarbiavimas</p>
+        <p className={eyebrow}>04 / Bendradarbiavimas</p>
         <h2 id="principles-heading" className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight">Ko galite tikėtis iš mūsų.</h2>
         <div className="mt-10 grid gap-x-12 md:grid-cols-2">
           {[

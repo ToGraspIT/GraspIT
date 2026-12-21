@@ -600,13 +600,13 @@ export function Site({ path = "/" }: { path?: string }) {
         </div>
       </div>
       <header data-hidden={navHidden && !menu ? "true" : undefined} className="site-header sticky top-0 z-40 border-b border-foreground bg-background/95 backdrop-blur">
-        <div className={`${wrap} flex h-20 items-center justify-between gap-4`}>
+        <div className={`${wrap} flex h-20 items-center justify-between gap-4 whitespace-nowrap`}>
           <a href="/" aria-label="ToGraspIT – pradžia">
             <Brand />
           </a>
           <nav
             aria-label="Pagrindinis meniu"
-            className="hidden items-center gap-6 text-sm font-medium lg:flex"
+            className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6"
           >
             {navigation.map(([href, text]) => (
               <a

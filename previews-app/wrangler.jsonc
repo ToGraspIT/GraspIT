@@ -11,7 +11,8 @@
     "run_worker_first": ["/api/*"]
   },
   "routes": [{ "pattern": "tograspit.lt", "custom_domain": true }],
-  "workers_dev": true,
+  "workers_dev": false,
+  "preview_urls": false,
   "vars": { "SITE_URL": "https://tograspit.lt" },
   // The contact form also needs the secrets RESEND_API_KEY, CONTACT_FROM and CONTACT_TO
   // (`npx wrangler secret put <name>`). Without them the form says sending is not connected yet.

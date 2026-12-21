@@ -1,4 +1,4 @@
-# GraspIT
+# ToGraspIT
 
 Lithuanian website for a two-person web studio. The chosen direction is **Bento × Swiss**, with the Forest + sand palette.
 
@@ -36,7 +36,7 @@ For publication, set the confirmed production origin at build time:
 SITE_URL=https://your-confirmed-domain.lt npm run build
 ```
 
-This generates absolute canonical URLs, `sitemap.xml` and the sitemap reference in `robots.txt`. No domain is assumed while the GraspIT domain decision is pending. FAQ markup does not guarantee rich results or search rankings.
+This generates absolute canonical URLs, `sitemap.xml` and the sitemap reference in `robots.txt`. No domain is assumed while the ToGraspIT domain decision is pending. FAQ markup does not guarantee rich results or search rankings.
 
 Serve `dist` as a static directory with directory index support. Redirect `/duk` to `/duk/` (and likewise for the other page directories), and serve the corresponding `index.html`. Vite development and preview handle those redirects. Configure your production host to return `404.html` with HTTP 404 for unknown URLs; do not configure a universal SPA fallback to the homepage.
 

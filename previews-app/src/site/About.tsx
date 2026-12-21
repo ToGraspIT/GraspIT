@@ -10,12 +10,12 @@ export function About() {
     <section className="bg-background py-12 md:py-20" aria-labelledby="team-heading">
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
         <figure className="lg:col-span-5">
-          <img src="/img/team/team-professional.webp" alt="Abu GraspIT komandos nariai su kostiumais prie šviesios sienos" width={1086} height={1448} fetchPriority="high" className="mx-auto aspect-[3/4] w-full max-w-[420px] rounded-lg object-cover" />
+          <img src="/img/team/team-professional.webp" alt="Abu ToGraspIT komandos nariai su kostiumais prie šviesios sienos" width={1086} height={1448} fetchPriority="high" className="mx-auto aspect-[3/4] w-full max-w-[420px] rounded-lg object-cover" />
           <figcaption className="mt-4 text-sm text-muted-foreground">Du žmonės. Viena komanda.</figcaption>
         </figure>
         <div className="lg:col-span-7">
           <p className={eyebrow}>01 / Susipažinkime</p>
-          <h2 id="team-heading" className="mt-6 max-w-[18ch] text-[clamp(2.2rem,4.5vw,3.8rem)] font-bold leading-[1.06] tracking-tight">Už GraspIT — mes dviese.</h2>
+          <h2 id="team-heading" className="mt-6 max-w-[18ch] text-[clamp(2.2rem,4.5vw,3.8rem)] font-bold leading-[1.06] tracking-tight">Už ToGraspIT — mes dviese.</h2>
           <p className="mt-7 max-w-[48ch] text-xl leading-relaxed">Kuriame svetaines ir el. parduotuves, atnaujiname senas ir padedame žmonėms jus rasti.</p>
           <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-muted-foreground">Dirbame dviese, todėl nieko nereikia aiškinti du kartus.</p>
           <a href="/darbai/" className="mt-7 inline-flex min-h-12 items-center gap-3 border-b border-current py-2 font-semibold">Pažiūrėti, prie ko dirbome<ArrowRight className="size-4" /></a>
@@ -74,7 +74,7 @@ export function About() {
           <h2 id="casual-heading" className="mt-6 max-w-[19ch] text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-tight">Ne visada su kostiumais.</h2>
           <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">Su mumis galima kalbėti paprastai: nuo pirmos idėjos iki smulkių pastabų dizainui.</p>
         </div>
-        <img src="/img/team/team-casual.webp" alt="Abu GraspIT komandos nariai neformalioje nuotraukoje lauke" width={1672} height={941} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-lg object-cover" />
+        <img src="/img/team/team-casual.webp" alt="Abu ToGraspIT komandos nariai neformalioje nuotraukoje lauke" width={1672} height={941} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-lg object-cover" />
       </div>
     </section>
     <section className="bg-background py-16 md:py-20" aria-labelledby="principles-heading">

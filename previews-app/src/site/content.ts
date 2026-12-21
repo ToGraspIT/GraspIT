@@ -17,203 +17,203 @@ export const pages: Record<
   { title: string; heading: string; intro: string; label: string }
 > = {
   "/": {
-    title: "Programos, svetainės, automatizacija verslui | GraspIT",
+    title: "Programos, svetainės, automatizacija verslui | ToGraspIT",
     heading: "Kuriame ir atnaujiname svetaines verslui.",
     intro:
       `Dviejų žmonių studija: programos, svetainės, automatizacija. Pradedame nuo pokalbio, kainą pasakome prieš darbą. Svetainės nuo ${prices.website}.`,
     label: "Svetainių studija Lietuvoje",
   },
   "/paslaugos": {
-    title: "Svetainės, programos, automatizacija ir video | GraspIT",
+    title: "Svetainės, programos, automatizacija ir video | ToGraspIT",
     heading: "Pasakykite problemą, parinksime paslaugą",
     intro:
       "Svetainės, programos, automatizacija ir trumpi reklaminiai video. Raskite situaciją, panašią į jūsų, ir pamatysite, ką gausite ir kaip pradedame.",
     label: "Paslaugos",
   },
   "/paslaugos/svetaines": {
-    title: `Interneto svetainių kūrimas nuo ${prices.website} | GraspIT`,
+    title: `Interneto svetainių kūrimas nuo ${prices.website} | ToGraspIT`,
     heading: "Svetainė jūsų verslui",
     intro:
       `Kuriame verslo svetaines nuo ${prices.website}. Pradinę iki 4 puslapių svetainę paruošiame per 7 dienas pagal sutartą apimtį ir gavę reikalingą turinį.`,
     label: "Svetainių kūrimas",
   },
   "/paslaugos/el-parduotuves": {
-    title: `Elektroninių parduotuvių kūrimas nuo ${prices.shop} | GraspIT`,
+    title: `Elektroninių parduotuvių kūrimas nuo ${prices.shop} | ToGraspIT`,
     heading: "El. parduotuvių kūrimas",
     intro:
       `Kuriame el. parduotuves su turinio valdymu nuo ${prices.shop}. Katalogą, mokėjimus, pristatymą ir integracijas aptariame prieš fiksuodami kainą.`,
     label: "El. parduotuvių kūrimas",
   },
   "/paslaugos/ai-agentai": {
-    title: "AI automatizacija verslui | GraspIT",
+    title: "AI automatizacija verslui | ToGraspIT",
     heading: "Darbo procesų automatizavimas",
     intro:
       "Automatizuojame laiškų ir darbo procesus pasitelkdami dirbtinį intelektą. Pradedame nuo vienos aiškios užduoties: pirmas automatizuotas procesas kainuoja €490.",
     label: "AI automatizacija",
   },
   "/paslaugos/programos": {
-    title: "Programos ir vidaus sistemos verslui | GraspIT",
+    title: "Programos ir vidaus sistemos verslui | ToGraspIT",
     heading: "Programos ir vidaus sistemos",
     intro:
       "Kuriame programas kasdieniam darbui: užsakymų valdymą, rezervacijas, klientų portalą ar ataskaitas. Analizė ir prototipas – €300, pirma veikianti versija – nuo €2 500.",
     label: "Programos",
   },
   "/paslaugos/svetainiu-atnaujinimas": {
-    title: "Svetainių dizaino atnaujinimas | GraspIT",
+    title: "Svetainių dizaino atnaujinimas | ToGraspIT",
     heading: "Svetainių atnaujinimas",
     intro: "Atnaujiname esamų svetainių dizainą, struktūrą ir pritaikymą telefonams. Kaina nuo €250: pirmiausia įvertiname dabartinę svetainę, tada suderiname darbų apimtį ir galutinę kainą.",
     label: "Svetainės dizaino atnaujinimas",
   },
   "/paslaugos/seo-prieziura": {
-    title: "Svetainės SEO ir priežiūra | GraspIT",
+    title: "Svetainės SEO ir priežiūra | ToGraspIT",
     heading: "SEO ir svetainės priežiūra",
     intro:
       "Po paleidimo svetainę verta prižiūrėti: stebėti indeksavimą, atnaujinti informaciją ir tvarkyti smulkius pakeitimus. Priežiūra – €25 per mėnesį, SEO ir priežiūra – €149 per mėnesį.",
     label: "SEO ir priežiūra",
   },
   "/paslaugos/integracijos": {
-    title: "Integracijos ir dokumentų automatizavimas | GraspIT",
+    title: "Integracijos ir dokumentų automatizavimas | ToGraspIT",
     heading: "Integracijos ir dokumentų automatizavimas",
     intro:
       "Sujungiame jūsų naudojamas sistemas, kad duomenys ir dokumentai nereikalautų perrašymo ranka. Pradedame nuo vienos grandinės: viena integracija ar dokumento šablonas – nuo €490.",
     label: "Integracijos",
   },
   "/paslaugos/judesio-reklamos": {
-    title: "Judesio reklamos socialiniams tinklams | GraspIT",
+    title: "Judesio reklamos socialiniams tinklams | ToGraspIT",
     heading: "Judesio reklamos",
     intro:
       "Kuriame trumpus reklaminius video socialiniams tinklams: apie 15–30 sekundžių, 9:16 formatu, paruoštus skelbti. Vienas video – €100.",
     label: "Judesio reklamos",
   },
   "/paslaugos/3d-reklamos": {
-    title: "3D reklamos ir produktų vaizdai | GraspIT",
+    title: "3D reklamos ir produktų vaizdai | ToGraspIT",
     heading: "3D reklamos",
     intro:
       "Sukuriame jūsų produkto 3D vaizdą arba trumpą video, kai paprastų nuotraukų nepakanka. 3D produkto vaizdas – nuo €150, trumpas 3D video – nuo €300.",
     label: "3D reklamos",
   },
   "/paslaugos/socialiniu-tinklu-paketas": {
-    title: "Socialinių tinklų paketas: 4 trumpi video per savaitę | GraspIT",
+    title: "Socialinių tinklų paketas: 4 trumpi video per savaitę | ToGraspIT",
     heading: "Socialinių tinklų paketas",
     intro:
       "Keturi trumpi video per savaitę TikTok, Reels ar Facebook: paprastesni už €200 arba sudėtingesni už €300 per savaitę. Reklamos biudžetas mokamas atskirai.",
     label: "Socialinių tinklų paketas",
   },
   "/paslaugos/ai-matomumas": {
-    title: "AI matomumas: ar ChatGPT mini jūsų verslą | GraspIT",
+    title: "AI matomumas: ar ChatGPT mini jūsų verslą | ToGraspIT",
     heading: "AI matomumas",
     intro:
       "Patikriname, ar ChatGPT, Perplexity ir kiti AI asistentai mini jūsų verslą, kai pirkėjas klausia apie jūsų sritį, ką jie siūlo vietoj jūsų ir ką verta pakeisti. Vienkartinė patikra – €150.",
     label: "AI matomumas",
   },
   "/paslaugos/ai-asistentas": {
-    title: "AI pokalbių asistentas svetainei ir Messenger | GraspIT",
+    title: "AI pokalbių asistentas svetainei ir Messenger | ToGraspIT",
     heading: "AI pokalbių asistentas",
     intro:
       "Asistentas svetainėje ar Messenger'yje atsako į dažnus klientų klausimus pagal jūsų pateiktą informaciją, o sudėtingesnius perduoda jums. Įdiegimas – €250, AI naudojimo kaštai skaičiuojami atskirai.",
     label: "AI pokalbių asistentas",
   },
   "/paslaugos/duomenu-analitika": {
-    title: "Duomenų analitika ir Power BI ataskaitos | GraspIT",
+    title: "Duomenų analitika ir Power BI ataskaitos | ToGraspIT",
     heading: "Duomenų analitika",
     intro:
       "Sujungiame duomenis iš parduotuvės, lentelių ir kitų sistemų į vieną ataskaitų skydelį, kuris atsinaujina pats. Vienas skydelis iki 3 duomenų šaltinių – nuo €400.",
     label: "Duomenų analitika",
   },
   "/paslaugos/telegram-discord-botai": {
-    title: "Telegram ir Discord botai verslui | GraspIT",
+    title: "Telegram ir Discord botai verslui | ToGraspIT",
     heading: "Telegram ir Discord botai",
     intro:
       "Kuriame botus, kurie praneša apie naujus užsakymus, seka jums svarbius pokyčius ar padeda tvarkyti bendruomenę. Paprastas pranešimų botas – nuo €190.",
     label: "Telegram ir Discord botai",
   },
   "/kainos": {
-    title: `Kainos: svetainės nuo ${prices.website}, el. parduotuvės nuo ${prices.shop} | GraspIT`,
+    title: `Kainos: svetainės nuo ${prices.website}, el. parduotuvės nuo ${prices.shop} | ToGraspIT`,
     heading: "Kas įskaičiuota į kainą, o kas ne",
     intro:
       `Pradinė svetainė nuo ${prices.website}, verslo svetainė su turinio valdymu nuo ${prices.business}, el. parduotuvė nuo ${prices.shop}. Čia rasite ir kitų paslaugų bei mėnesinių planų kainas: ką jos apima ir kas skaičiuojama atskirai.`,
     label: "Kainos",
   },
   "/pristatymas": {
-    title: "GraspIT pristatymas: kas esame, ką darome ir kiek kainuoja",
-    heading: "GraspIT trumpai.",
+    title: "ToGraspIT pristatymas: kas esame, ką darome ir kiek kainuoja",
+    heading: "ToGraspIT trumpai.",
     intro:
       "IT studija: svetainės, automatizacija ir priežiūra verslui. Per kelias minutes pamatysite, kas esame, ką darome, kiek tai kainuoja, ką jau padarėme ir kaip vyksta darbas.",
     label: "Pristatymas",
   },
   "/paslaugos/kibernetinis-saugumas": {
-    title: "Svetainės ir el. pašto saugumo patikra mažam verslui | GraspIT",
+    title: "Svetainės ir el. pašto saugumo patikra mažam verslui | ToGraspIT",
     heading: "Kibernetinis saugumas",
     intro:
       "Patikriname, ar jūsų svetainę ir el. paštą lengva užpulti, ir parašome, ką sutvarkyti. Saugumo patikra – €200, saugumo priežiūra – €29 per mėnesį.",
     label: "Kibernetinis saugumas",
   },
   "/procesas": {
-    title: "Kaip vyksta svetainės kūrimas: 5 etapai | GraspIT",
+    title: "Kaip vyksta svetainės kūrimas: 5 etapai | ToGraspIT",
     heading: "Nieko nepradedame, kol nepatvirtinate kainos.",
     intro:
       "Pasiūlymą gaunate antrame žingsnyje, o darbus pradedame, kai jį patvirtinate. Kūrimo metu matote peržiūrą ir rašote pastabas.",
     label: "Procesas",
   },
   "/apie-mus": {
-    title: "GraspIT komanda – apie mus ir mūsų darbus",
-    heading: "Susipažinkite su GraspIT komanda",
+    title: "ToGraspIT komanda – apie mus ir mūsų darbus",
+    heading: "Susipažinkite su ToGraspIT komanda",
     intro:
       "Esame dviejų žmonių studija. Su jumis kalbasi tie patys žmonės, kurie planuoja, kuria ir paleidžia jūsų svetainę.",
     label: "Apie mus",
   },
   "/biblioteka": {
-    title: "Asmeninių projektų biblioteka | GraspIT",
+    title: "Asmeninių projektų biblioteka | ToGraspIT",
     heading: "Idėjos, kurioms norėjosi parašyti kodą.",
     intro: "Asmeniniai Nojaus projektai ir technologijų eksperimentai — nuo AI įrankių iki web platformų. Kuriu iš smalsumo, mokydamasis ir bandydamas savo idėjas.",
     label: "Biblioteka",
   },
   "/darbai": {
-    title: "Atlikti darbai – Colorlisse ir Kalvita | GraspIT",
+    title: "Atlikti darbai – Colorlisse ir Kalvita | ToGraspIT",
     heading: "Atlikti darbai",
     intro: "El. parduotuvė ir paslaugų svetainė: skirtingi verslai, skirtingi lankytojo keliai. Pažiūrėkite, kam skirtas kiekvienas projektas ir kaip jis veikia.",
     label: "Darbai",
   },
   "/darbai/colorlisse": {
-    title: "Colorlisse el. parduotuvė – projekto pristatymas | GraspIT",
+    title: "Colorlisse el. parduotuvė – projekto pristatymas | ToGraspIT",
     heading: "Colorlisse. Produktas ir kelias iki užsakymo.",
     intro: "Profesionalios kirpėjų folijos pristatymas ir pardavimas internetu. Kam skirta svetainė, iš ko ji sudaryta ir kodėl padaryta taip.",
     label: "Colorlisse / El. parduotuvė",
   },
   "/darbai/kalvita": {
-    title: "Kalvita paslaugų svetainė – projekto pristatymas | GraspIT",
+    title: "Kalvita paslaugų svetainė – projekto pristatymas | ToGraspIT",
     heading: "Kalvita. Darbai, kurie pradeda pokalbį.",
     intro: "Kalvystės paslaugų ir atliktų darbų pristatymas. Kaip paslaugų informacija ir galerija veda iki susisiekimo.",
     label: "Kalvita / Paslaugų svetainė",
   },
   "/duk": {
-    title: "DUK apie svetainių kūrimą, kainas ir priežiūrą | GraspIT",
+    title: "DUK apie svetainių kūrimą, kainas ir priežiūrą | ToGraspIT",
     heading: "Dažniausi klausimai",
     intro:
       "Kiek kainuoja svetainė, ko reikia pradžiai ir kas vyksta po paleidimo? Čia rasite atsakymus apie kūrimą, el. parduotuves, SEO ir priežiūrą.",
     label: "Dažniausiai užduodami klausimai",
   },
   "/blogas": {
-    title: "Blogas apie svetaines, SEO ir AI paiešką verslui | GraspIT",
+    title: "Blogas apie svetaines, SEO ir AI paiešką verslui | ToGraspIT",
     heading: "Patarimai, kaip būti randamam internete",
     intro:
       "Praktiški straipsniai apie svetainių kainas, techninį SEO, matomumą Google ir AI asistentų atsakymuose. Be reklamos biudžeto – su aiškiais žingsniais.",
     label: "Blogas",
   },
   "/privatumo-politika": {
-    title: "Privatumo politika | GraspIT",
+    title: "Privatumo politika | ToGraspIT",
     heading: "Privatumo politika",
-    intro: "Kaip GraspIT tvarko duomenis, kuriuos paliekate užklausos formoje ar parašę mums, kiek laiko juos saugo ir kokias teises turite.",
+    intro: "Kaip ToGraspIT tvarko duomenis, kuriuos paliekate užklausos formoje ar parašę mums, kiek laiko juos saugo ir kokias teises turite.",
     label: "Privatumo politika",
   },
   "/slapukai": {
-    title: "Slapukai ir panašios technologijos | GraspIT",
+    title: "Slapukai ir panašios technologijos | ToGraspIT",
     heading: "Slapukai",
     intro: "Šioje svetainėje slapukų nenaudojame. Čia aprašome, ką svetainė išsaugo jūsų įrenginyje ir kodėl.",
     label: "Slapukai",
   },
   "/kontaktai": {
-    title: "Aptarkime jūsų svetainę | GraspIT kontaktai",
+    title: "Aptarkime jūsų svetainę | ToGraspIT kontaktai",
     heading: "Rašykite arba skambinkite",
     intro:
       "Ką siūlote, kam parduodate ir ką turėtų padėti pasiekti svetainė? Trumpas projekto aprašymas – gera pokalbio pradžia.",

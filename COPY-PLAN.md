@@ -80,7 +80,7 @@ Heading: Kuo skiriamės nuo šabloninės svetainės. Keep it about practices we 
 
 ### 7 Apie mus (preview chapter 06, white band)
 - Heading: Pirmiausia suprantame jūsų verslą, tada kuriame
-- Lead: GraspIT – dviejų žmonių studija. Pavadinimas kilo iš žodžio „grasp“ – suvokti, suprasti. **[confirm: name story]**
+- Lead: ToGraspIT – dviejų žmonių studija. Pavadinimas kilo iš žodžio „grasp“ – suvokti, suprasti. **[confirm: name story]**
 - Story (3 short paragraphs): (1) we learn how your business works before we design; (2) **[confirm: how it started, what we do differently]**; (3) **[confirm: one project or result we are proud of]**
 - Ką išmanome (3 columns): Dizainas ir aiškumas · Kūrimas (Next.js, React, TypeScript **[confirm]**) · Paieška ir automatizacija (Google and AI answers, automations)
 - Kaip dirbame (4 ruled rows, all commitments we control): Kalbame paprastai · Kainą sakome pirmiausia · Rodome, ką darome · Nepaliekame po paleidimo
@@ -101,7 +101,7 @@ Heading: Kuo skiriamės nuo šabloninės svetainės. Keep it about practices we 
 - Footer: legal name and entity **[confirm: MB / IĮ / other, code, VAT]**, Privatumo politika, Taisyklės.
 
 ## SEO and AIO hooks for the homepage
-- Title: Svetainių kūrimas verslui nuo €350 | GraspIT. Description: price, days, 30-day support in under 160 characters.
+- Title: Svetainių kūrimas verslui nuo €350 | ToGraspIT. Description: price, days, 30-day support in under 160 characters.
 - One `<h1>`; chapter headings are `<h2>`; the without/with table and DUK are real HTML so they can be quoted.
 - JSON-LD: `ProfessionalService` (both people as `Person` once named), `FAQPage`, `Offer` for the three prices. Keep `llms.txt` and `hreflang` (lt default, en later).
 - City pages (Vilnius, Kaunas, Klaipėda) stay as separate pages and link from Paslaugos.
@@ -113,5 +113,5 @@ Heading: Kuo skiriamės nuo šabloninės svetainės. Keep it about practices we 
 4. Legal entity and company details for the footer.
 5. Reply-time promise (hours) and the booking link tool (Cal.com, Calendly, other).
 6. ~~OK to add the Procesas and DUK chapters~~ — done, confirmed.
-7. The company story: how it started, why the name GraspIT, one project to be proud of, confirm tech stack and work principles.
-8. Domain: keep webgenas.com or register a GraspIT domain.
+7. The company story: how it started, why the name ToGraspIT, one project to be proud of, confirm tech stack and work principles.
+8. Domain: keep webgenas.com or register a ToGraspIT domain.

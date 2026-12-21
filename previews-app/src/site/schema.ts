@@ -20,10 +20,10 @@ export function structuredData(path: string, origin = "") {
     {
       "@type": "Organization",
       "@id": org,
-      name: "GraspIT",
+      name: "ToGraspIT",
       // "GraspIt!" is also an unrelated robotic grasping simulator; these two fields keep search engines and AI answers apart.
-      alternateName: ["GraspIT studija", "GraspIT svetainių studija"],
-      disambiguatingDescription: "Svetainių, el. parduotuvių ir AI automatizacijos studija Lietuvoje (graspit.lt), nesusijusi su GraspIt! robotų griebimo simuliatoriumi.",
+      alternateName: ["ToGraspIT studija", "ToGraspIT svetainių studija"],
+      disambiguatingDescription: "Svetainių, el. parduotuvių ir AI automatizacijos studija Lietuvoje (tograspit.lt), nesusijusi su GraspIt! robotų griebimo simuliatoriumi.",
       url: url("/"),
       logo: `${origin}/img/logo.png`,
       description:
@@ -36,7 +36,7 @@ export function structuredData(path: string, origin = "") {
         ? { contactPoint: { "@type": "ContactPoint", contactType: "customer service", areaServed: "LT", availableLanguage: "lt", ...(contact.email && { email: contact.email }), ...(contact.phone && { telephone: contact.phone }) } }
         : {}),
     },
-    { "@type": "WebSite", "@id": site, url: url("/"), name: "GraspIT", inLanguage: "lt", publisher: { "@id": org } },
+    { "@type": "WebSite", "@id": site, url: url("/"), name: "ToGraspIT", inLanguage: "lt", publisher: { "@id": org } },
   ]
   if (!page) return { "@context": "https://schema.org", "@graph": graph }
 
@@ -88,7 +88,7 @@ export function structuredData(path: string, origin = "") {
     graph.push({
       "@type": "Blog",
       "@id": `${url(path)}#blogas`,
-      name: "GraspIT blogas",
+      name: "ToGraspIT blogas",
       url: url(path),
       inLanguage: "lt",
       publisher: { "@id": org },

@@ -15,7 +15,7 @@ test("the service pages send fifteen different service names", () => {
 })
 
 test("the server accepts every service name a service page sends", async () => {
-  const config = { key: "test-only-key", from: "GraspIT <sender@example.invalid>", to: "owner@example.invalid" }
+  const config = { key: "test-only-key", from: "ToGraspIT <sender@example.invalid>", to: "owner@example.invalid" }
   const rejected: string[] = []
   for (const service of pageServiceNames) {
     // A fresh handler per name, so the five-per-minute limit of one handler never decides the result.

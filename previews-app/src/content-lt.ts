@@ -6,7 +6,7 @@ import { prices } from "./site/pricing"
 export const img = { hero: `${import.meta.env.BASE_URL}img/handshake.webp` }
 
 export const lt = {
-  brand: "GraspIT",
+  brand: "ToGraspIT",
   nav: ["Paslaugos", "Darbai", "Procesas", "Kainos", "Apie mus", "DUK"],
   cta: "Gauti pasiūlymą",
   eyebrow: "Svetainių studija Lietuvoje",
@@ -65,7 +65,7 @@ export const lt = {
   ],
   about: {
     title: "Pirmiausia suprantame jūsų verslą, tada kuriame",
-    lead: "GraspIT – dviejų žmonių studija. Pavadinimas kilo iš žodžio „grasp“ – suprasti, suvokti. [Patvirtinti pavadinimo istoriją.]",
+    lead: "ToGraspIT – dviejų žmonių studija. Pavadinimas kilo iš žodžio „grasp“ – suprasti, suvokti. [Patvirtinti pavadinimo istoriją.]",
     story: [
       "Prieš piešdami ar programuodami, išsiaiškiname, kaip veikia jūsų verslas, kas yra jūsų klientai ir ko tikitės iš svetainės. Tik tada siūlome sprendimą ir kainą.",
       "[Kaip prasidėjo: vienas–du sakiniai apie tai, kodėl įkūrėte studiją ir ką norite daryti kitaip nei šabloninių svetainių kūrėjai.]",
@@ -117,5 +117,5 @@ export const lt = {
   online: "Atsakome per [N] val.",
   phone: "[+370 000 00000]",
   email: "[el. paštas]",
-  footer: { rights: "© GraspIT", note: "[Įmonės pavadinimas, kodas, PVM kodas]", privacy: "Privatumo politika", terms: "Taisyklės" },
+  footer: { rights: "© ToGraspIT", note: "[Įmonės pavadinimas, kodas, PVM kodas]", privacy: "Privatumo politika", terms: "Taisyklės" },
 }

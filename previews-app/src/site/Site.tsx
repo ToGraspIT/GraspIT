@@ -42,7 +42,7 @@ const linkStyle =
 function Brand() {
   return (
     <span className="font-display inline-flex items-center gap-2 text-2xl font-extrabold tracking-tight"><img src="/img/logo-96.png" alt="" width="36" height="36" className="size-9 rounded bg-background p-0.5 object-contain" />
-      <span>Grasp<span className="text-[var(--brand-it)]">IT</span></span>
+      <span>ToGrasp<span className="text-[var(--brand-it)]">IT</span></span>
     </span>
   )
 }
@@ -118,7 +118,7 @@ function Home() {
       <HeroBackdrop />
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
         <div className="hero-copy lg:col-span-12">
-          <p className={eyebrow}>GraspIT · Programos, svetainės, automatizacija</p>
+          <p className={eyebrow}>ToGraspIT · Programos, svetainės, automatizacija</p>
           <h1 className="mt-8 max-w-[22ch] text-[clamp(2.4rem,4.8vw,4.6rem)] font-bold leading-[1.05] tracking-[-.045em]">Kuriame programas verslams</h1>
           <p className="mt-7 max-w-[43ch] text-lg leading-relaxed md:text-xl">Pradedame nuo pokalbio apie tai, ką šiandien darote rankomis. Kainą sakome po jo, prieš pradėdami darbą.</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -156,9 +156,9 @@ function Home() {
     <Testimonials />
     <PhoneCollapse title="Nuo pirmo įspūdžio iki užklausos."><StructureExplorer /></PhoneCollapse>
     <StudioScene />
-    <Section number="04" label="Apie mus" title="Kas kuria GraspIT?">
+    <Section number="04" label="Apie mus" title="Kas kuria ToGraspIT?">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-        <img src="/img/team/team-professional.webp" alt="Abu GraspIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
+        <img src="/img/team/team-professional.webp" alt="Abu ToGraspIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
         <div className="lg:col-span-8">
           <p className="max-w-[30ch] text-3xl leading-snug font-semibold tracking-tight">Esame dviejų žmonių komanda. Su jumis kalbasi tie, kurie ir kuria.</p>
           <div className="mt-7"><Link href="/apie-mus/">Susipažinkite su mumis</Link></div>
@@ -477,7 +477,7 @@ function Pitch() {
   return <>
     <Section number="01" label="Kas esame" title="Dviejų žmonių IT studija.">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-        <img src="/img/team/team-professional.webp" alt="Abu GraspIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
+        <img src="/img/team/team-professional.webp" alt="Abu ToGraspIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
         <div className="lg:col-span-8">
           <p className="max-w-[30ch] text-3xl leading-snug font-semibold tracking-tight">Esame dviejų žmonių komanda. Su jumis kalbasi tie, kurie ir kuria.</p>
           <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-muted-foreground">Kuriame svetaines, automatizuojame pasikartojantį darbą ir prižiūrime tai, kas jau veikia. Kainą pasakome prieš darbą, o paleidę perduodame jums kodą ir turinį.</p>
@@ -576,11 +576,11 @@ export function Site({ path = "/" }: { path?: string }) {
   const photo = pageBackdrops[path]
   useEffect(() => {
     document.documentElement.lang = "lt"
-    document.title = page?.title ?? "Puslapis nerastas | GraspIT"
+    document.title = page?.title ?? "Puslapis nerastas | ToGraspIT"
     const description = document.querySelector('meta[name="description"]')
     description?.setAttribute(
       "content",
-      page?.intro ?? "Šis puslapis nerastas. Grįžkite į GraspIT pradžią."
+      page?.intro ?? "Šis puslapis nerastas. Grįžkite į ToGraspIT pradžią."
     )
   }, [page])
   return (
@@ -601,7 +601,7 @@ export function Site({ path = "/" }: { path?: string }) {
       </div>
       <header data-hidden={navHidden && !menu ? "true" : undefined} className="site-header sticky top-0 z-40 border-b border-foreground bg-background/95 backdrop-blur">
         <div className={`${wrap} flex h-20 items-center justify-between gap-4`}>
-          <a href="/" aria-label="GraspIT – pradžia">
+          <a href="/" aria-label="ToGraspIT – pradžia">
             <Brand />
           </a>
           <nav

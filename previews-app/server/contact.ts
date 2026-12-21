@@ -49,7 +49,7 @@ export function createContactHandler(rawConfig: ContactConfig, send: typeof fetc
       const response = await send("https://api.resend.com/emails", {
         method: "POST", signal: AbortSignal.timeout(10000),
         headers: { Authorization: `Bearer ${config.key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: config.from, to: [config.to], reply_to: email, subject: `GraspIT užklausa: ${service}`, text: `Vardas: ${name}\nEl. paštas: ${email}\nPaslauga: ${service}\nBiudžetas: ${budget || "Nenurodytas"}\n\n${message}` }),
+        body: JSON.stringify({ from: config.from, to: [config.to], reply_to: email, subject: `ToGraspIT užklausa: ${service}`, text: `Vardas: ${name}\nEl. paštas: ${email}\nPaslauga: ${service}\nBiudžetas: ${budget || "Nenurodytas"}\n\n${message}` }),
       })
       if (!response.ok) return json(502, { error: "Šiuo metu išsiųsti nepavyko. Jūsų įrašai liko formoje. Bandykite dar kartą arba išsisaugokite aprašymą." })
       return json(200, { sent: true })

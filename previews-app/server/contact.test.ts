@@ -3,7 +3,7 @@ import { createServer } from "node:http"
 import { test } from "node:test"
 import { createContactHandler } from "./contact.ts"
 
-const config = { key: "test-only-key", from: "GraspIT <sender@example.invalid>", to: "owner@example.invalid" }
+const config = { key: "test-only-key", from: "ToGraspIT <sender@example.invalid>", to: "owner@example.invalid" }
 const valid = { name: "Testas", email: "visitor@example.invalid", service: "Svetainė", budget: "Dar nežinau", message: "Tai yra tik izoliuotas formos bandymas.", website: "" }
 async function withApi(handler: ReturnType<typeof createContactHandler>, run: (url: string) => Promise<void>) {
   const server = createServer((req, res) => { void handler(req, res) })

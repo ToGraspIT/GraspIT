@@ -1,4 +1,4 @@
-# GraspIT website
+# ToGraspIT website
 
 React + TypeScript + Vite, styled with Tailwind.
 

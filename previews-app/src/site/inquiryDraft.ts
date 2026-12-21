@@ -54,7 +54,7 @@ export function inquiryFromParams(params: URLSearchParams) {
   return { answers: completeInquiry(answers) ? answers : Object.hasOwn(inquiryServices, need) ? [need] : [], service: Object.hasOwn(inquiryServices, need) ? inquiryServices[need] : "Dar nežinau", context: { example: params.get("pavyzdys")?.slice(0, 160), package: params.get("paketas")?.slice(0, 160) } }
 }
 
-export const briefKey = "graspit-brief"
+export const briefKey = "tograspit-brief"
 const briefOpenings: Record<string, string> = {
   Svetainė: "Sveiki, norėčiau aptarti svetainės kūrimą.",
   "El. parduotuvė": "Sveiki, norėčiau aptarti el. parduotuvės kūrimą.",

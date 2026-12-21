@@ -60,7 +60,7 @@ for (const [path, page] of Object.entries(pages)) {
     `<meta name="theme-color" content="#10372b" />`,
     `<link rel="apple-touch-icon" href="/img/logo.png" />`,
     `<meta property="og:locale" content="lt_LT" />`,
-    `<meta property="og:site_name" content="GraspIT" />`,
+    `<meta property="og:site_name" content="ToGraspIT" />`,
     `<meta property="og:title" content="${escape(page.title)}" />`,
     `<meta property="og:description" content="${escape(page.intro)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
@@ -96,7 +96,7 @@ for (const [path, page] of Object.entries(pages)) {
   await writeFile(`${directory}/index.html`, html)
 }
 const notFound = template
-  .replace(/<title>.*?<\/title>/s, "<title>Puslapis nerastas | GraspIT</title>")
+  .replace(/<title>.*?<\/title>/s, "<title>Puslapis nerastas | ToGraspIT</title>")
   .replace("</head>", '<meta name="robots" content="noindex" /></head>')
   .replace(
     '<div id="root"></div>',
@@ -137,11 +137,11 @@ const line = (path) => `- [${pages[path].heading}](${absolute(path)}): ${pages[p
 await writeFile(
   "dist/llms.txt",
   [
-    "# GraspIT",
+    "# ToGraspIT",
     "",
     "> Dviejų žmonių svetainių studija Lietuvoje. Kuriame ir atnaujiname svetaines, el. parduotuves ir AI automatizacijas vietiniam paslaugų verslui. Taip pat: AI matomumo patikra, AI pokalbių asistentai, duomenų analitika (Power BI), Telegram ir Discord botai, judesio ir 3D reklamos, svetainės ir el. pašto saugumo patikra (€200). Svetainės nuo €350, verslo svetainės su turinio valdymu nuo €450, el. parduotuvės nuo €700, automatizacija nuo €490, programos nuo €2 500, priežiūra €25 per mėnesį, fiksuota kaina pagal sutartą apimtį, 30 dienų pagalba po paleidimo. Kalba: lietuvių.",
     "",
-    "GraspIT (graspit.lt) nesusijęs su GraspIt! robotų griebimo simuliatoriumi.",
+    "ToGraspIT (tograspit.lt) nesusijęs su GraspIt! robotų griebimo simuliatoriumi.",
     "",
     "## Paslaugos",
     line("/paslaugos"),

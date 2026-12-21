@@ -36,7 +36,7 @@ body{background:var(--sand);color:var(--ink);font:15px/1.45 var(--font);overflow
 .pane.on{opacity:1;visibility:visible}
 
 
-/* GraspIT watermark: sits in the browser bar on desktop, in the corner on phone view */
+/* ToGraspIT watermark: sits in the browser bar on desktop, in the corner on phone view */
 .wm{position:absolute;z-index:9;top:calc(3.2vw + 5px);right:calc(3.2vw + 12px);display:flex;align-items:center;gap:6px;height:20px;
   padding:0 8px 0 3px;border-radius:5px;background:rgba(255,255,255,.92);color:var(--ink);font:700 12px/1 var(--font);letter-spacing:-.01em;pointer-events:none;
   transition:top .5s,right .5s}

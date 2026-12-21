@@ -77,7 +77,7 @@ const robots = await readFile("dist/robots.txt", "utf8")
 for (const bot of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot"]) assert.ok(robots.includes(`User-agent: ${bot}`), `robots.txt names ${bot}`)
 assert.ok(robots.includes("Disallow: /previews/"), "robots.txt hides design previews")
 const llms = await readFile("dist/llms.txt", "utf8")
-assert.ok(llms.startsWith("# GraspIT"), "llms.txt present")
+assert.ok(llms.startsWith("# ToGraspIT"), "llms.txt present")
 console.log(
   `PASS: ${titles.size} prerendered pages, JSON-LD on every page, robots.txt + llms.txt, unique titles, Lithuanian metadata, internal directory links, 22 visible FAQ answers matching JSON-LD, noindex 404, no alternative designs or gallery.`
 )

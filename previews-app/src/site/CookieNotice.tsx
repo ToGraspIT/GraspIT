@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react"
 
-const key = "graspit-slapukai"
-const changed = "graspit-slapukai-changed"
+const key = "tograspit-slapukai"
+const changed = "tograspit-slapukai-changed"
 
 const subscribe = (notify: () => void) => {
   window.addEventListener(changed, notify)

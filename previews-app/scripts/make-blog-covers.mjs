@@ -1,4 +1,4 @@
-// Renders original blog cover illustrations (1600x900 PNG) in the GraspIT palette. Add a scene per new post.
+// Renders original blog cover illustrations (1600x900 PNG) in the ToGraspIT palette. Add a scene per new post.
 // Usage (from previews-app, needs Playwright with Chromium): node scripts/make-blog-covers.mjs . /tmp/covers
 // then convert to WebP into public/img/blog/<slug>.webp and <slug>-800.webp.
 import { chromium } from "playwright"

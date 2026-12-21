@@ -141,7 +141,7 @@ export const documents: Record<"privacy" | "cookies", LegalDoc> = {
         p: ["Du įrašai naršyklės saugykloje. Tai ne slapukai."],
         cards: [
           {
-            title: "graspit-brief",
+            title: "tograspit-brief",
             rows: [
               ["Tikslas", "Perkelti atsakymus iš paslaugos puslapio į užklausos formą, kad nereikėtų rašyti iš naujo."],
               ["Kada atsiranda", "Tik paspaudus „Tęsti į užklausą“ paslaugos puslapyje."],
@@ -150,7 +150,7 @@ export const documents: Record<"privacy" | "cookies", LegalDoc> = {
             ],
           },
           {
-            title: "graspit-slapukai",
+            title: "tograspit-slapukai",
             rows: [
               ["Tikslas", "Atsiminti, kad matėte pranešimą apie slapukus, kad jo nerodytume kiekvieną kartą."],
               ["Kada atsiranda", "Paspaudus „Gerai“ pranešime."],

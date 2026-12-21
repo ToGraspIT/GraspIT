@@ -7,9 +7,9 @@ type Item = readonly [href: string, label: string]
 const pageUrl = (path: string) =>
   path === "/" ? path : path.replace(/\/?(#.*)?$/, "/$1")
 
-const word = "GraspIT"
+const word = "ToGraspIT"
 
-// Giant wordmark: sized so "GraspIT" spans the footer width exactly, letters rise in once when the footer scrolls into view.
+// Giant wordmark: sized so "ToGraspIT" spans the footer width exactly, letters rise in once when the footer scrolls into view.
 function Wordmark() {
   const box = useRef<HTMLAnchorElement>(null)
   const text = useRef<HTMLSpanElement>(null)
@@ -51,7 +51,7 @@ function Wordmark() {
   }, [])
 
   return (
-    <a ref={box} href="/" className="fm-wordmark" aria-label="GraspIT, į puslapio pradžią">
+    <a ref={box} href="/" className="fm-wordmark" aria-label="ToGraspIT, į puslapio pradžią">
       <span ref={text} aria-hidden="true">
         {[...word].map((letter, index) => <i key={index} style={{ "--d": `${index * 70}ms` } as React.CSSProperties}>{letter}</i>)}
       </span>
@@ -87,9 +87,9 @@ export function Footer({ links }: { links: readonly Item[] }) {
             </ul>
           </nav>
         </div>
-        <nav aria-label="Socialiniai tinklai" className="fm-social"><span>Sekite mus</span><a href={social.instagram} aria-label="GraspIT Instagram (@tograspit)"><InstagramIcon className="size-5" />Instagram</a><a href={social.tiktok} aria-label="GraspIT TikTok (@tograspit)"><TikTokIcon className="size-5" />TikTok</a></nav>
+        <nav aria-label="Socialiniai tinklai" className="fm-social"><span>Sekite mus</span><a href={social.instagram} aria-label="ToGraspIT Instagram (@tograspit)"><InstagramIcon className="size-5" />Instagram</a><a href={social.tiktok} aria-label="ToGraspIT TikTok (@tograspit)"><TikTokIcon className="size-5" />TikTok</a></nav>
         <div className="fm-meta">
-          <span className="fm-dim">© GraspIT · Svetainių kūrimas ir atnaujinimas{contact.email && ` · ${contact.email}`}</span>
+          <span className="fm-dim">© ToGraspIT · Svetainių kūrimas ir atnaujinimas{contact.email && ` · ${contact.email}`}</span>
           <nav aria-label="Teisinė informacija" className="fm-legal"><a href="/privatumo-politika/">Privatumo politika</a><a href="/slapukai/">Slapukai</a></nav>
         </div>
         <Wordmark />

@@ -37,14 +37,14 @@ h1{margin-top:22px;font-size:78px;line-height:1.04;font-weight:700;letter-spacin
 
 const slug = (path) => (path === "/" ? "home" : path.slice(1).replaceAll("/", "-"))
 const escape = (value) => value.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
-const work = await mkdtemp(join(tmpdir(), "graspit-og-"))
+const work = await mkdtemp(join(tmpdir(), "tograspit-og-"))
 await mkdir("public/og", { recursive: true })
 
 for (const [path, page] of Object.entries(pages)) {
   const home = path === "/"
   const heading = home ? "Programos, svetainės ir automatizacija verslui." : page.heading
   const html = `<!doctype html><meta charset="utf-8"><style>${css}</style>
-<div class="brand"><img src="${logo}" alt="">GraspIT</div>
+<div class="brand"><img src="${logo}" alt="">ToGraspIT</div>
 <div><p class="eyebrow">${escape(home ? "Programos, svetainės, automatizacija" : page.label)}</p><h1>${escape(heading)}</h1></div>
 <p class="foot">Svetainės ir el. parduotuvės verslui</p>`
   const file = join(work, `${slug(path)}.html`)

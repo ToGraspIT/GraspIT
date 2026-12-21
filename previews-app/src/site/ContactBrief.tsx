@@ -49,9 +49,9 @@ export function ContactBrief() {
   function download() {
     const data = read()
     if (data.message.length > 3000) { setNotice("Aprašymas su papildymais gali būti iki 3000 simbolių. Sutrumpinkite tekstą."); return }
-    const text = `GraspIT · Projekto aprašymas\n\nVardas: ${data.name}\nEl. paštas: ${data.email}\nPaslauga: ${data.service}\nBiudžetas: ${data.budget}\n\n${data.message}`
+    const text = `ToGraspIT · Projekto aprašymas\n\nVardas: ${data.name}\nEl. paštas: ${data.email}\nPaslauga: ${data.service}\nBiudžetas: ${data.budget}\n\n${data.message}`
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }))
-    const link = document.createElement("a"); link.href = url; link.download = "graspit-projekto-aprasymas.txt"; link.click()
+    const link = document.createElement("a"); link.href = url; link.download = "tograspit-projekto-aprasymas.txt"; link.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     setNotice("Aprašymas atsisiųstas į jūsų įrenginį. Užklausa niekur neišsiųsta.")
   }

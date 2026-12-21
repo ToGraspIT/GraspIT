@@ -25,3 +25,7 @@ dist-ssr
 
 # Original browser captures; optimized WebP versions are used by the site.
 public/img/projects/*.png
+
+# Cloudflare local state and secrets
+.wrangler
+.dev.vars*

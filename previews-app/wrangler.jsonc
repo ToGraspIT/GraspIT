@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tograspit",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-21",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": { "SITE_URL": "https://tograspit.lt" },
+  // The contact form also needs the secrets RESEND_API_KEY, CONTACT_FROM and CONTACT_TO
+  // (`npx wrangler secret put <name>`). Without them the form says sending is not connected yet.
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

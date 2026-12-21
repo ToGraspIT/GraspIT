@@ -22,6 +22,11 @@ const heroPreload = heroImage
     ? preload(heroImage, "(min-width: 640px)") + preload(mobileHero, "(max-width: 639px)")
     : preload(heroImage)
   : ""
+// Both alphabets of the site font (Lithuanian letters are in latin-ext), so text does not switch fonts after it appears.
+const fontPreload = (await readdir("dist/assets"))
+  .filter((file) => /^geist-latin(-ext)?-wght-normal-.*\.woff2$/.test(file))
+  .map((file) => `\n    <link rel="preload" as="font" type="font/woff2" href="/assets/${file}" crossorigin />`)
+  .join("")
 // trim() also drops an invisible BOM that a value piped from PowerShell into `vercel env add` carries.
 const configuredUrl = process.env.SITE_URL?.trim()
 let origin
@@ -85,7 +90,7 @@ for (const [path, page] of Object.entries(pages)) {
     )
     .replace(
       "</head>",
-      `    ${metadata}${path === "/" && heroImage ? heroPreload : ""}\n  </head>`
+      `    ${metadata}${fontPreload}${path === "/" && heroImage ? heroPreload : ""}\n  </head>`
     )
     .replace(
       '<div id="root"></div>',

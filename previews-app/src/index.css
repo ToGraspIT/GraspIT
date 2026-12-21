@@ -462,20 +462,14 @@ p, li { text-wrap: pretty; }
 
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .home-hero .hero-copy > * { animation: rise-in .4s cubic-bezier(.2, .7, .2, 1) backwards; }
-  .home-hero .hero-copy > :nth-child(2) { animation-delay: .06s; }
-  .home-hero .hero-copy > :nth-child(3) { animation-delay: .12s; }
-  .home-hero .hero-copy > :nth-child(4) { animation-delay: .18s; }
-  .home-hero .hero-copy > :nth-child(5) { animation-delay: .24s; }
-  .home-hero .hero-copy > :nth-child(6) { animation-delay: .3s; }
   .ux-panel[role="status"], p[role="status"]:not(:empty) { animation: rise-in .35s cubic-bezier(.2, .7, .2, 1); }
 }
 
 /* Placeholders while pictures and live demos load. */
 @keyframes shimmer { to { background-position: -200% 0; } }
 .embed-frame:not(:has(iframe)), img[loading="lazy"] { background: linear-gradient(100deg, var(--secondary) 30%, color-mix(in srgb, var(--secondary) 55%, #fff) 50%, var(--secondary) 70%) 100% 0 / 200% 100%; }
-/* Three passes (about 5 s) cover a normal load; an endless loop kept repainting every image after it had loaded. */
-@media (prefers-reduced-motion: no-preference) { .embed-frame:not(:has(iframe)), img[loading="lazy"] { animation: shimmer 1.6s linear 3; } }
+/* Only empty preview frames shimmer: on photos it kept repainting for seconds after they had loaded. */
+@media (prefers-reduced-motion: no-preference) { .embed-frame:not(:has(iframe)) { animation: shimmer 1.6s linear 3; } }
 
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }

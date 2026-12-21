@@ -28,7 +28,7 @@ export function PageBackdrop({ name }: { name: string }) {
   return <div ref={ref} className="page-backdrop" aria-hidden="true">
     <picture>
       <source media="(max-width: 639px)" srcSet={`/img/headers/${name}-mobile.webp`} />
-      <img src={`/img/headers/${name}.webp`} alt="" decoding="async" />
+      <img src={`/img/headers/${name}.webp`} alt="" fetchPriority="high" />
     </picture>
     <div className="page-backdrop-shade" />
   </div>

@@ -1,5 +1,5 @@
 import { useState, useSyncExternalStore } from "react"
-import { ArrowDown, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 import { serviceGroups, services, type Service } from "./content"
 import { Media } from "./Media"
@@ -43,16 +43,9 @@ export function ServiceIndex() {
   const [active, setActive] = useState(services[0])
   const wide = useSyncExternalStore(onWidthChange, () => window.matchMedia(wideScreen).matches, () => false)
   return <section className="bg-secondary py-10 md:py-16">
-    <nav aria-label="Paslaugų grupės" className="mx-auto mb-10 max-w-[1280px] px-5 md:px-8 lg:mb-14">
-      <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-        {serviceGroups.map((group) => <li key={group.id}>
-          <a href={`#${group.id}`} className="flex h-full min-h-12 items-center justify-between gap-3 rounded-md border border-foreground/30 bg-background px-3 py-3 text-sm font-semibold leading-snug md:px-4 md:text-base">{group.title}<ArrowDown aria-hidden="true" className="size-4 shrink-0 max-md:hidden" /></a>
-        </li>)}
-      </ul>
-    </nav>
     <div className="mx-auto grid max-w-[1280px] gap-14 px-5 md:px-8 lg:grid-cols-2">
       <div className="space-y-8 lg:space-y-14">
-        {serviceGroups.map((group) => <div key={group.id} id={group.id} className="scroll-mt-24">
+        {serviceGroups.map((group) => <div key={group.id}>
           <h2 className="text-2xl font-bold tracking-tight lg:text-4xl">{group.title}</h2>
           <p className="mt-3 mb-6 max-w-[48ch] text-lg leading-relaxed text-muted-foreground max-lg:hidden">{group.text}</p>
           <ul className="grid grid-cols-2 gap-2 max-lg:mt-3 max-[339px]:grid-cols-1 md:grid-cols-3 lg:block lg:border-b lg:border-foreground">

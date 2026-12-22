@@ -3,8 +3,8 @@
 ## Kad pradėtų veikti užklausų siuntimas
 
 1. **Užklausų gavėjo el. paštas** — adresas, į kurį turi ateiti klientų užklausos (`CONTACT_TO`).
-2. **Siuntėjo domenas ir adresas** — pvz., `ToGraspIT <uzklausos@jusu-domenas.lt>` (`CONTACT_FROM`). Domeną reikės patvirtinti Resend paskyroje, įrašant jų pateiktus DNS įrašus.
-3. **Resend API raktas su siuntimo teise** (`RESEND_API_KEY`). Įrašykite jį į serverio / talpinimo paslaptis arba vietinį `.env.local`. Į pokalbį jo nesiųskite. Jis negali turėti `VITE_` prefikso ir negali patekti į Git.
+2. **Siuntėjo domenas ir adresas** — `uzklausos@tograspit.lt` (`CONTACT_FROM`, įrašytas `wrangler.jsonc`). Domeną reikia įjungti Cloudflare „Email Sending“.
+3. **Gavėjo adreso patvirtinimas** — Cloudflare atsiunčia laišką į `CONTACT_TO` adresą, jame reikia paspausti nuorodą. API rakto nereikia.
 4. **Galutinis svetainės adresas** — pvz., `https://jusu-domenas.lt` (`SITE_URL`). Jis naudojamas domeno patikrai, canonical adresams ir sitemap.
 5. **Talpinimo vieta, vykdanti API**. Paruoštas `api/contact.js` Vercel Node funkcijai; Vite dev ir preview aplinkoje veikia tas pats serverio handleris. Vien statiško failų talpinimo neužtenka laiškams siųsti. Cloudflare platformai tą patį handlerį prijungia `worker.js` (žr. `README.md`).
 
@@ -30,4 +30,4 @@ Kol konfigūracija tuščia, forma siūlo tik aiškiai pažymėtą aprašymo ats
 - Tikras serverio siuntimo adapteris, validacija, dydžio ir dažnio ribojimas, klaidų bei sėkmės būsenos; patikrinta su imituota siuntimo paslauga, tikrų laiškų nesiųsta.
 - Pašalinti pavyzdiniai kontaktai, atsiliepimų rezervai ir įprastoje peržiūroje tušti media blokai.
 
-Resend API dokumentacija: https://resend.com/docs/api-reference/emails/send-email
+Cloudflare Email Sending dokumentacija: https://developers.cloudflare.com/email-service/

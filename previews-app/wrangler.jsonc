@@ -13,8 +13,10 @@
   "routes": [{ "pattern": "tograspit.lt", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
-  "vars": { "SITE_URL": "https://tograspit.lt" },
-  // The contact form also needs the secrets RESEND_API_KEY, CONTACT_FROM and CONTACT_TO
-  // (`npx wrangler secret put <name>`). Without them the form says sending is not connected yet.
+  "vars": { "SITE_URL": "https://tograspit.lt", "CONTACT_FROM": "uzklausos@tograspit.lt", "TURNSTILE_SITEKEY": "0x4AAAAAAG7eBnFKiA2_ahwZ" },
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["uzklausos@tograspit.lt"] }],
+  // The contact form also needs the secret CONTACT_TO (`npx wrangler secret put CONTACT_TO`): an inbox
+  // confirmed as a destination address in Cloudflare. Without it the form says sending is not connected yet.
+  // Spam check: set TURNSTILE_SITEKEY in vars (public) and the secret TURNSTILE_SECRET. The form stays closed without both.
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

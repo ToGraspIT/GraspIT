@@ -209,7 +209,7 @@ export const pages: Record<
   "/slapukai": {
     title: "Slapukai ir panašios technologijos | ToGraspIT",
     heading: "Slapukai",
-    intro: "Šioje svetainėje slapukų nenaudojame. Čia aprašome, ką svetainė išsaugo jūsų įrenginyje ir kodėl.",
+    intro: "Naudojame tik saugumo ir techninius slapukus. Čia aprašome, ką svetainė išsaugo jūsų įrenginyje ir kodėl.",
     label: "Slapukai",
   },
   "/kontaktai": {

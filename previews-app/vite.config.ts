@@ -24,7 +24,7 @@ function directoryUrls(
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "")
-  const contactHandler = createContactHandler({ key: env.RESEND_API_KEY, from: env.CONTACT_FROM, to: env.CONTACT_TO, origin: env.SITE_URL })
+  const contactHandler = createContactHandler({ from: env.CONTACT_FROM, to: env.CONTACT_TO, origin: env.SITE_URL, sitekey: env.TURNSTILE_SITEKEY, secret: env.TURNSTILE_SECRET })
   return {
   server: { host: "127.0.0.1", port: 5174, strictPort: true },
   plugins: [

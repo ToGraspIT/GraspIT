@@ -7,7 +7,7 @@ export const legal = {
   code: "[ĮRAŠYTI: veiklos kodas]",
   address: "[ĮRAŠYTI: buveinės adresas]",
   email: contact.email || "[ĮRAŠYTI: el. paštas duomenų klausimams]",
-  updated: "2026-11-22",
+  updated: "2026-12-22",
 }
 
 export type LegalSection = {
@@ -65,24 +65,33 @@ export const documents: Record<"privacy" | "cookies", LegalDoc> = {
           {
             title: "Svetainės ir formos apsauga",
             rows: [
-              ["Duomenys", "IP adresas ir bandymų pateikti formą skaičius. Techninius žurnalus gali rinkti svetainės talpinimo tiekėjas Cloudflare."],
-              ["Tikslas", "Apsaugoti formą nuo šlamšto ir piktnaudžiavimo, užtikrinti svetainės veikimą."],
+              ["Duomenys", "Lankantis svetainėje Cloudflare robotų patikra tvarko IP adresą, naršyklės ir ryšio techninius duomenis ir tai, kaip naudojamasi puslapiu, ir įrašo saugumo slapuką. Pateikiant formą – IP adresas ir bandymų ją pateikti skaičius. Atvėrus užklausos formą, „Cloudflare Turnstile“ patikra tvarko IP adresą, naršyklės ir ryšio techninius duomenis ir svetainės adresą. Techninius žurnalus gali rinkti svetainės talpinimo tiekėjas Cloudflare. Iš jų matome bendrus skaičius, pavyzdžiui, užklausų ir klaidų kiekį."],
+              ["Tikslas", "Atpažinti robotus, apsaugoti svetainę ir formą nuo šlamšto ir piktnaudžiavimo, užtikrinti svetainės veikimą."],
               ["Teisinis pagrindas", "Teisėtas interesas – saugi svetainė ir forma be šlamšto (BDAR 6 str. 1 d. f p.)."],
-              ["Saugojimo laikas", `Formos apsaugai IP adresas laikomas serverio atmintyje apie minutę ir nėra įrašomas į failus ar duomenų bazę. Techniniai žurnalai: kiek reikia saugumui ir svetainės veikimui, pagal Cloudflare sąlygas.`],
+              ["Saugojimo laikas", `Formos apsaugai IP adresas laikomas serverio atmintyje apie minutę ir nėra įrašomas į failus ar duomenų bazę. Techniniai žurnalai: kiek reikia saugumui ir svetainės veikimui, pagal Cloudflare sąlygas. Slapukų galiojimas nurodytas slapukų puslapyje.`],
+            ],
+          },
+          {
+            title: "Lankomumo statistika",
+            rows: [
+              ["Duomenys", "Aplankytas puslapis, iš kurios svetainės atėjote, šalis, įrenginio tipas, naršyklė, operacinė sistema ir puslapio įkėlimo greitis. Naudojame „Cloudflare Web Analytics“. Ji nenaudoja slapukų."],
+              ["Kam taikoma", "Tik lankytojams ne iš Europos ekonominės erdvės, Jungtinės Karalystės ir Šveicarijos. Šių šalių lankytojams statistikos įrankis neįkeliamas."],
+              ["Tikslas", "Suprasti, kurie puslapiai skaitomi ir ar jie greitai atsidaro."],
+              ["Teisinis pagrindas", "Teisėtas interesas – gerinti svetainę (BDAR 6 str. 1 d. f p.)."],
+              ["Saugojimo laikas", "Pagal Cloudflare sąlygas. Mes matome tik bendrus skaičius, ne atskirus žmones."],
             ],
           },
         ],
       },
       {
         h: "Ko nedarome",
-        p: ["Nenaudojame slapukų, statistikos ar reklamos įrankių, nesudarome jūsų profilio ir nepriimame automatizuotų sprendimų apie jus. Nesiunčiame naujienlaiškių ir neparduodame jūsų duomenų."],
+        p: ["Nenaudojame reklamos ar socialinių tinklų sekimo įrankių, nesudarome jūsų profilio ir nepriimame automatizuotų sprendimų apie jus. Nesiunčiame naujienlaiškių ir neparduodame jūsų duomenų."],
       },
       {
         h: "Kas gauna jūsų duomenis",
         p: ["Šie tiekėjai duomenis tvarko mūsų vardu ir tik tiek, kiek reikia jų paslaugai teikti:"],
         list: [
-          "Svetainės talpinimas: Cloudflare.",
-          "Užklausos formos turinio pristatymas el. paštu: Resend.",
+          "Svetainės talpinimas, apsauga nuo robotų, lankomumo statistika, užklausos formos apsauga nuo šlamšto ir jos turinio pristatymas el. paštu: Cloudflare. Formos patikros duomenis Cloudflare taip pat naudoja kaip savarankiškas duomenų valdytojas savo robotų atpažinimui gerinti.",
           "El. pašto paslauga: Google (Gmail).",
           "Domeno, apskaitos ir kiti pagalbiniai paslaugų teikėjai, jei jų prireikia ir tik tiek, kiek reikia jų paslaugai teikti. Apie tai pasakysime iš anksto, kai aptarsime jūsų projektą.",
           "Valstybės institucijos, kai to reikalauja teisės aktai.",
@@ -91,8 +100,8 @@ export const documents: Record<"privacy" | "cookies", LegalDoc> = {
       {
         h: "Duomenų perdavimas už Europos ekonominės erdvės ribų",
         p: [
-          "Cloudflare, Resend ir Google yra JAV bendrovės, todėl jūsų užklausos turinys ir IP adresas gali būti perduodami į JAV.",
-          "Perdavimo pagrindas: Europos Komisijos sprendimas dėl tinkamumo, susijęs su ES ir JAV duomenų privatumo programa (Įgyvendinimo sprendimas (ES) 2023/1795). Pagal šių tiekėjų skelbiamą informaciją, jie yra sertifikuoti pagal šią programą. Cloudflare ir Resend savo duomenų tvarkymo sutartyse papildomai nurodo standartines sutarčių sąlygas (Įgyvendinimo sprendimas (ES) 2021/914), kurios taikomos, jei programa nustotų galioti.",
+          "Cloudflare ir Google yra JAV bendrovės, todėl jūsų užklausos turinys ir IP adresas gali būti perduodami į JAV.",
+          "Perdavimo pagrindas: Europos Komisijos sprendimas dėl tinkamumo, susijęs su ES ir JAV duomenų privatumo programa (Įgyvendinimo sprendimas (ES) 2023/1795). Pagal šių tiekėjų skelbiamą informaciją, jie yra sertifikuoti pagal šią programą. Cloudflare savo duomenų tvarkymo sutartyje papildomai nurodo standartines sutarčių sąlygas (Įgyvendinimo sprendimas (ES) 2021/914), kurios taikomos, jei programa nustotų galioti.",
           `Informaciją apie šias apsaugos priemones ar jų kopiją galite gauti parašę ${legal.email}.`,
         ],
       },
@@ -121,12 +130,12 @@ export const documents: Record<"privacy" | "cookies", LegalDoc> = {
       },
       {
         h: "Slapukai",
-        p: ["Svetainėje slapukų nenaudojame. Pirmą kartą atvėrus svetainę parodome trumpą pranešimą apie tai."],
+        p: ["Naudojame tik Cloudflare saugumo ir techninius slapukus. Reklamos ir statistikos slapukų nėra. Pirmą kartą atvėrus svetainę parodome trumpą pranešimą apie tai."],
         link: { text: "Apie slapukus ir naršyklės saugyklą", href: "/slapukai/" },
       },
       {
         h: "Politikos pakeitimai",
-        p: [`Ši politika atnaujinta ${legal.updated}. Jei pradėsime naudoti statistikos ar kitus įrankius, pirmiausia atnaujinsime ją ir slapukų puslapį.`],
+        p: [`Ši politika atnaujinta ${legal.updated}. Jei pradėsime naudoti kitus įrankius, pirmiausia atnaujinsime ją ir slapukų puslapį.`],
       },
     ],
   },
@@ -134,12 +143,45 @@ export const documents: Record<"privacy" | "cookies", LegalDoc> = {
     sections: [
       {
         h: "Trumpai",
-        p: ["Ši svetainė nenustato slapukų ir nenaudoja statistikos, reklamos ar socialinių tinklų sekimo įrankių. Todėl sutikimo ar atsisakymo pasirinkimo nerodome, tik trumpai informuojame."],
+        p: ["Svetainė naudoja du Cloudflare slapukus: vieną apsaugai nuo robotų, kitą techninį. Reklamos, statistikos ar socialinių tinklų slapukų nėra, todėl sutikimo ar atsisakymo pasirinkimo nerodome, tik trumpai informuojame."],
       },
       {
-        h: "Ką svetainė išsaugo jūsų įrenginyje",
-        p: ["Du įrašai naršyklės saugykloje. Tai ne slapukai."],
+        h: "Slapukai",
+        p: ["Juos įrašo Cloudflare, per kurią veikia svetainė."],
         cards: [
+          {
+            title: "cf_clearance",
+            rows: [
+              ["Tikslas", "Apsaugoti svetainę nuo robotų. Slapuke saugomas naršyklės patikros rezultatas."],
+              ["Kada atsiranda", "Atvėrus svetainę, kai fone atliekama patikra."],
+              ["Kiek laiko", "Iki 1 metų."],
+              ["Kam siunčiama", "Cloudflare."],
+            ],
+          },
+          {
+            title: "__cf_ob",
+            rows: [
+              ["Tikslas", "Techninis Cloudflare slapukas. Atskiro jo aprašymo Cloudflare viešuose dokumentuose neradome. Mes jo nenaudojame."],
+              ["Kada atsiranda", "Atvėrus svetainę."],
+              ["Kiek laiko", "Kol uždarote naršyklę."],
+              ["Kam siunčiama", "Cloudflare."],
+            ],
+          },
+        ],
+      },
+      {
+        h: "Įrašai naršyklės saugykloje",
+        p: ["Tai ne slapukai."],
+        cards: [
+          {
+            title: "_cfPre_tabId",
+            rows: [
+              ["Tikslas", "Jį sukuria ta pati Cloudflare robotų patikra."],
+              ["Kada atsiranda", "Atvėrus svetainę."],
+              ["Kiek laiko", "Kol uždarote naršyklės skirtuką."],
+              ["Kam siunčiama", "Naudoja Cloudflare patikra."],
+            ],
+          },
           {
             title: "tograspit-brief",
             rows: [
@@ -162,17 +204,17 @@ export const documents: Record<"privacy" | "cookies", LegalDoc> = {
       },
       {
         h: "Išorinės paslaugos",
-        p: ["Šriftus talpiname patys, todėl dėl jų naršyklė nesikreipia į trečiųjų šalių serverius. Demonstracijos puslapiuose rodomi tos pačios svetainės failai."],
+        p: ["Šriftus talpiname patys, todėl dėl jų naršyklė nesikreipia į trečiųjų šalių serverius. Demonstracijos puslapiuose rodomi tos pačios svetainės failai.", "Visuose puslapiuose veikia Cloudflare robotų patikra. Ji vertina naršyklės techninius duomenis ir tai, kaip naudojamasi puslapiu.", "„Cloudflare Web Analytics“ skaičiuoja apsilankymus be slapukų. Lankytojams iš Europos ekonominės erdvės, Jungtinės Karalystės ir Šveicarijos ji neįkeliama.", "Atvėrus užklausos formą, naršyklė kreipiasi į „Cloudflare Turnstile“. Ši patikra saugo formą nuo šlamšto. Kituose puslapiuose jos nėra."],
       },
       {
         h: "Kodėl nereikia sutikimo",
         p: [
-          "Elektroninių ryšių įstatymo 73 str. 4 d. ir Direktyvos 2002/58/EB 5 str. 3 d. reikalauja sutikimo, kai informacija įrenginyje saugoma ne dėl paslaugos, kurią naudotojas pats užsisako. Išimtis taikoma, kai tai būtina tokiai paslaugai teikti. Čia saugykla reikalinga tik jūsų pradėtai užklausai užpildyti ir pranešimo pasirinkimui atsiminti, todėl sutikimo neprašome.",
+          "Elektroninių ryšių įstatymo 73 str. 4 d. ir Direktyvos 2002/58/EB 5 str. 3 d. reikalauja sutikimo, kai informacija įrenginyje saugoma ne dėl paslaugos, kurią naudotojas pats užsisako. Išimtis taikoma, kai tai būtina tokiai paslaugai teikti. Cloudflare slapukai skirti svetainės saugumui ir veikimui, o mūsų pačių įrašai – jūsų pradėtai užklausai užpildyti ir pranešimo pasirinkimui atsiminti, todėl sutikimo neprašome.",
         ],
       },
       {
         h: "Jei kas nors keisis",
-        p: ["Jei pradėsime naudoti statistiką ar kitus slapukus, pirmiausia parodysime pasirinkimą sutikti ar atsisakyti ir atnaujinsime šį puslapį bei privatumo politiką. Slapukus visada galite ištrinti ar blokuoti naršyklės nustatymuose."],
+        p: ["Jei pradėsime naudoti statistikos ar reklamos slapukus arba matuoti lankytojus iš Europos ekonominės erdvės, pirmiausia parodysime pasirinkimą sutikti ar atsisakyti ir atnaujinsime šį puslapį bei privatumo politiką. Slapukus visada galite ištrinti ar blokuoti naršyklės nustatymuose."],
         link: { text: "Privatumo politika", href: "/privatumo-politika/" },
       },
     ],

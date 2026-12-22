@@ -15,18 +15,18 @@ test("the service pages send fifteen different service names", () => {
 })
 
 test("the server accepts every service name a service page sends", async () => {
-  const config = { key: "test-only-key", from: "ToGraspIT <sender@example.invalid>", to: "owner@example.invalid" }
+  const config = { from: "sender@example.invalid", to: "owner@example.invalid", origin: "https://site.example.invalid", sitekey: "test-sitekey", secret: "test-secret" }
   const rejected: string[] = []
   for (const service of pageServiceNames) {
     // A fresh handler per name, so the five-per-minute limit of one handler never decides the result.
-    const handler = createContactHandler(config, async () => new Response(JSON.stringify({ id: "mock-id" }), { status: 200 }))
+    const handler = createContactHandler(config, async () => {}, async () => Response.json({ success: true, action: "contact", hostname: "site.example.invalid" }))
     const server = createServer((req, res) => { void handler(req, res) })
     await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve))
     const address = server.address()
     assert.ok(address && typeof address === "object")
     const url = `http://127.0.0.1:${address.port}`
     try {
-      const body = { name: "Testas", email: "visitor@example.invalid", service, budget: "", message: "Tai yra tik izoliuotas formos bandymas.", website: "" }
+      const body = { name: "Testas", email: "visitor@example.invalid", service, budget: "", message: "Tai yra tik izoliuotas formos bandymas.", website: "", token: "test-token" }
       const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Origin: url }, body: JSON.stringify(body) })
       if (response.status !== 200) rejected.push(`${service} (${response.status})`)
     } finally { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())) }

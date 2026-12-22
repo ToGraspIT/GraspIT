@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowRight, Check, Download } from "lucide-react"
 import { PackageFinder } from "./PackageFinder"
 import { serviceNames } from "./serviceNames"
+import { loadTurnstile } from "./turnstile"
 import { briefKey, briefText, completeInquiry, draftInquiry, inquiryFromParams, inquiryServices, inquirySummary } from "./inquiryDraft"
 
 function initialBrief() {
@@ -23,7 +24,10 @@ export function ContactBrief() {
   const [dirty, setDirty] = useState(false)
   const [pendingDraft, setPendingDraft] = useState("")
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const [enabled, setEnabled] = useState(false)
+  const [sitekey, setSitekey] = useState("")
+  const enabled = Boolean(sitekey)
+  const checkRef = useRef<HTMLDivElement>(null)
+  const checkId = useRef("")
   const [checked, setChecked] = useState(false)
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
@@ -31,9 +35,17 @@ export function ContactBrief() {
   const formRef = useRef<HTMLFormElement>(null)
   useEffect(() => {
     const abort = new AbortController()
-    fetch("/api/contact", { signal: abort.signal }).then(response => response.ok ? response.json() : { enabled: false }).then(data => { setEnabled(data.enabled === true); setChecked(true) }).catch(() => { if (!abort.signal.aborted) setChecked(true) })
+    fetch("/api/contact", { signal: abort.signal }).then(response => response.ok ? response.json() : { enabled: false }).then(data => { setSitekey(data.enabled === true ? data.sitekey : ""); setChecked(true) }).catch(() => { if (!abort.signal.aborted) setChecked(true) })
     return () => abort.abort()
   }, [])
+  useEffect(() => {
+    if (!sitekey || wizard || sent) return
+    let left = false
+    loadTurnstile().then(turnstile => {
+      if (!left) checkId.current = turnstile.render(checkRef.current!, { sitekey, action: "contact", language: "lt", theme: "light", size: "flexible", appearance: "interaction-only" })
+    }).catch(() => { if (!left) setNotice("Nepavyko įkelti apsaugos nuo šlamšto. Išjunkite turinio blokavimą šiam puslapiui ir atnaujinkite jį. Prieš tai galite išsisaugoti aprašymo kopiją.") })
+    return () => { left = true; if (checkId.current) window.turnstile?.remove(checkId.current); checkId.current = "" }
+  }, [sitekey, wizard, sent])
   function read() {
     const data = new FormData(formRef.current!)
     const extras = [data.get("url") ? `Dabartinė svetainė: ${String(data.get("url"))}` : "", String(data.get("extra") ?? "")].filter(Boolean)
@@ -62,13 +74,15 @@ export function ContactBrief() {
     try {
       const data = read()
       if (data.message.length < 10 || data.message.length > 3000) { setNotice("Aprašymas su papildymais turi būti nuo 10 iki 3000 simbolių."); setEditing(true); return }
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), signal: AbortSignal.timeout(15000) })
+      const token = checkId.current && window.turnstile?.getResponse(checkId.current)
+      if (!token) { setNotice("Dar tikriname, ar užklausą siunčia žmogus. Palaukite kelias sekundes ir bandykite dar kartą."); return }
+      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, token }), signal: AbortSignal.timeout(15000) })
       const result = await response.json()
       if (!response.ok || result.sent !== true) { setNotice(result.error || "Išsiųsti nepavyko. Jūsų įrašai liko formoje."); return }
       try { sessionStorage.removeItem(briefKey) } catch { /* storage blocked: nothing to clear */ }
       setSent(true)
     } catch { setNotice("Nepavyko patvirtinti išsiuntimo. Jūsų įrašai liko formoje. Bandykite vėliau arba išsisaugokite aprašymą.") }
-    finally { setBusy(false) }
+    finally { setBusy(false); if (checkId.current) window.turnstile?.reset(checkId.current) }
   }
   const field = "mt-2 min-h-12 w-full rounded-md border border-foreground/30 bg-background px-3 py-3 text-base"
   if (sent) return <div className="ux-panel mt-8 bg-secondary p-6" role="status"><Check className="size-6" /><h3 className="mt-4 text-2xl font-semibold">Užklausa išsiųsta.</h3><p className="mt-3 leading-relaxed">Gavome. Perskaitysime ir parašysime el. paštu, kad sutartume pokalbį.</p><a href="/procesas/" className="ux-text-link mt-5">Kas bus toliau<ArrowRight className="size-4" /></a></div>
@@ -108,6 +122,7 @@ export function ContactBrief() {
         <div className="ux-honeypot" aria-hidden="true"><label htmlFor="brief-website">Palikite tuščią<input id="brief-website" name="website" autoComplete="off" tabIndex={-1} /></label></div>
         <p id="brief-help" className="text-xs leading-relaxed text-muted-foreground">Vardą, el. paštą ir projekto aprašymą naudosime atsakymui apie jūsų projektą. Slaptų duomenų nesiųskite. Daugiau: <a href="/privatumo-politika/" className="underline underline-offset-4">privatumo politika</a>.</p>
         {checked && !enabled && <p id="brief-unavailable" className="border-l-2 border-foreground/40 pl-4 text-sm leading-relaxed text-muted-foreground">Užklausų siuntimą dar ruošiame. Kol kas galite išsisaugoti aprašymą, bet mums jis nebus išsiųstas.</p>}
+        <div ref={checkRef} />
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3"><button type="submit" disabled={busy || !enabled} aria-describedby={!enabled && checked ? "brief-unavailable" : undefined} className="inline-flex min-h-12 items-center gap-3 rounded-md bg-foreground px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">{busy ? "Siunčiama…" : "Pateikti užklausą"}<ArrowRight className="size-4" /></button><button type="button" onClick={download} className="ux-text-link"><Download className="size-4" />{enabled ? "Išsisaugoti kopiją" : "Atsisiųsti projekto aprašymą"}</button></div>
       </fieldset>
       <p role="status" aria-live="polite" className="text-sm leading-relaxed">{notice}</p>

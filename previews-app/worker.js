@@ -1,10 +1,11 @@
 // Cloudflare entry: static pages come from dist, the contact form reuses the shared Node handler.
 import { createServer } from "node:http"
 import { handleAsNodeRequest } from "cloudflare:node"
+import { env } from "cloudflare:workers"
 import { contactConfig, createContactHandler } from "./server/contact.ts"
 
 const port = 8080
-createServer(createContactHandler(contactConfig())).listen(port)
+createServer(createContactHandler(contactConfig(), mail => env.EMAIL.send(mail))).listen(port)
 
 export default {
   fetch(request, env) {

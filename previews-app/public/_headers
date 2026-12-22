@@ -1,3 +1,6 @@
+# Injected markup cannot send forms elsewhere, change link bases, embed plugins or frame the site.
+/*
+  Content-Security-Policy: base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self'
 # Files in /assets have a content hash in their name, so browsers can keep them for good.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

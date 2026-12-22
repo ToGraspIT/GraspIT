@@ -377,11 +377,22 @@ function Services({ path }: { path: string }) {
     : path.endsWith("botai") ? "bots"
     : path.endsWith("kibernetinis-saugumas") ? "security"
     : "websites"
-  const slot = services.find((service) => service.href === path)?.media
+  const current = services.find((service) => service.href === path)
+  const slot = current?.media
+  const related = services.filter((service) => service.group === current?.group && service !== current)
   const rows = serviceRows[kind]
   return (
     <>
-      <Section number="01" label="Sprendimo dalys" title={serviceTitles[kind]} sand>
+      <Section number="01" label="Paprastai tariant" title="Kas tai yra?">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <p className="max-w-[46ch] text-xl leading-relaxed md:text-2xl lg:col-span-7 lg:leading-relaxed">{details[kind].plain.what}</p>
+          <div className="rounded-lg bg-secondary p-6 md:p-8 lg:col-span-5">
+            <h3 className={`${eyebrow} text-[var(--signal)]`}>Pavyzdys iš kasdienybės</h3>
+            <p className="mt-4 text-lg leading-relaxed">{details[kind].plain.example}</p>
+          </div>
+        </div>
+      </Section>
+      <Section number="02" label="Sprendimo dalys" title={serviceTitles[kind]} sand>
         {slot && hasMedia(slot) && <Media id={slot} className="mb-10" />}
         <div className="grid gap-8 md:grid-cols-3">
           {rows.map(([t, d], i) => (
@@ -394,6 +405,17 @@ function Services({ path }: { path: string }) {
         </div>
       </Section>
       <ServiceDetails kind={kind} />
+      <Section label="Kitos paslaugos" title="Ką dar galime padaryti." sand>
+        <ul className="grid gap-x-10 md:grid-cols-2">
+          {related.map((service) => <li key={service.href} className="border-t border-foreground/30">
+            <a href={`${service.href}/`} className="flex h-full items-start justify-between gap-6 py-5">
+              <span><span className="block text-xl font-bold">{service.title}</span><span className="mt-1 block leading-relaxed text-muted-foreground">{service.text}</span></span>
+              <ArrowRight aria-hidden="true" className="mt-1 size-5 shrink-0" />
+            </a>
+          </li>)}
+        </ul>
+        <div className="mt-8"><Link href="/paslaugos/">Visos paslaugos</Link></div>
+      </Section>
     </>
   )
 }

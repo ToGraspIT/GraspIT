@@ -253,9 +253,9 @@ export const services: Service[] = [
     media: "serviceShop",
   },
   { href: "/paslaugos/svetainiu-atnaujinimas", title: "Svetainės dizaino atnaujinimas", text: "Kai svetainė yra, bet atrodo pasenusi arba nepatogi telefone.", gets: "Naują esamos svetainės dizainą ir struktūrą bei senų adresų nukreipimus.", price: "nuo €250", number: "03", group: "websites", media: "serviceRedesign" },
-  { href: "/paslaugos/seo-prieziura", title: "SEO ir svetainės priežiūra", text: "Kai paleistos svetainės niekas neprižiūri ir nežinote, ką pagerinti.", gets: "Techninę svetainės patikrą ir sutartus atnaujinimus bei smulkius pakeitimus.", price: "nuo €25/mėn.", number: "04", group: "websites", media: "serviceSeo" },
-  { href: "/paslaugos/kibernetinis-saugumas", title: "Kibernetinis saugumas", text: "Kai nežinote, ar svetainę ir el. paštą lengva užpulti.", gets: "Svetainės ir el. pašto patikrą ir trumpą ataskaitą: kas gerai, kas pavojinga ir ką daryti pirmiausia.", price: "€200", number: "15", group: "websites" },
-  { href: "/paslaugos/ai-matomumas", title: "AI matomumas", text: "Kai klientai klausia ChatGPT, o jis jūsų nemini.", gets: "Ataskaitą, ar AI asistentai jus mini, ką siūlo vietoj jūsų ir ką verta pakeisti.", price: "€150", number: "11", group: "websites", media: "serviceGeo" },
+  { href: "/paslaugos/seo-prieziura", title: "SEO ir svetainės priežiūra", text: "Kai paleistos svetainės niekas neprižiūri ir nežinote, ką pagerinti.", gets: "Techninę svetainės patikrą ir sutartus atnaujinimus bei smulkius pakeitimus.", price: "nuo €25/mėn.", number: "04", group: "care", media: "serviceSeo" },
+  { href: "/paslaugos/kibernetinis-saugumas", title: "Kibernetinis saugumas", text: "Kai nežinote, ar svetainę ir el. paštą lengva užpulti.", gets: "Svetainės ir el. pašto patikrą ir trumpą ataskaitą: kas gerai, kas pavojinga ir ką daryti pirmiausia.", price: "€200", number: "15", group: "care" },
+  { href: "/paslaugos/ai-matomumas", title: "AI matomumas", text: "Kai klientai klausia ChatGPT, o jis jūsų nemini.", gets: "Ataskaitą, ar AI asistentai jus mini, ką siūlo vietoj jūsų ir ką verta pakeisti.", price: "€150", number: "11", group: "care", media: "serviceGeo" },
   { href: "/paslaugos/programos", title: "Programos ir vidaus sistemos", text: "Kai Excel, laiškai ir užrašai nebeužtenka kasdieniam darbui.", gets: "Pirmą veikiančią programos versiją, kurią galite išbandyti dar kuriant.", price: "nuo €2 500", number: "05", group: "apps", media: "serviceApps" },
   {
     href: "/paslaugos/ai-agentai",
@@ -276,9 +276,10 @@ export const services: Service[] = [
   { href: "/paslaugos/socialiniu-tinklu-paketas", title: "Socialinių tinklų paketas", text: "Kai norite reguliariai skelbti TikTok, Reels ar Facebook ir neturite laiko kurti.", gets: "4 trumpus video per savaitę. Du paketai: paprastesni arba sudėtingesni įrašai.", price: "€200–€300 per savaitę", number: "10", group: "ads" },
 ]
 
-// Cards on /paslaugos are shown in these three groups; `group` on each service picks its place.
+// Cards on /paslaugos are shown in these four groups; `group` on each service picks its place.
 export const serviceGroups = [
-  { id: "websites", title: "Svetainės", text: "Kad klientas jus rastų, suprastų, ką darote, ir galėtų parašyti ar nusipirkti." },
+  { id: "websites", title: "Svetainės", text: "Kad klientas suprastų, ką darote, ir galėtų parašyti ar nusipirkti." },
+  { id: "care", title: "Priežiūra ir matomumas", text: "Kai svetainę jau turite: kad ji būtų saugi, tvarkinga ir randama paieškoje." },
   { id: "apps", title: "Programos ir automatizacija", text: "Kai tą patį darbą darote ranka: laiškai, lentelės, užsakymai." },
   { id: "ads", title: "Reklama ir video", text: "Trumpi video, kurie parodo jūsų veiklą socialiniuose tinkluose." },
 ] as const

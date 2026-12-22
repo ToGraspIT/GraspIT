@@ -1,9 +1,18 @@
 import { ArrowRight } from "lucide-react"
+import { services } from "./content"
 import { Media } from "./Media"
 import { hasMedia } from "./mediaSlots"
 
 const wrap = "mx-auto max-w-[1280px] px-5 md:px-8"
 const eyebrow = "text-xs font-bold uppercase tracking-[.16em]"
+
+// Why clients come to us, and the services that answer each need.
+const needs: [title: string, text: string, hrefs: string[]][] = [
+  ["Noriu naujos svetainės.", "Sudėliojame puslapius ir meniu, parašome kodą, paleidžiame. Svetainės ir el. parduotuvės gerai atrodo ir telefone.", ["svetaines", "el-parduotuves"]],
+  ["Noriu atnaujinti seną.", "Atnaujiname dizainą ir struktūrą, taip pat WordPress svetainių. Kas veikia, tą paliekame.", ["svetainiu-atnaujinimas", "seo-prieziura", "kibernetinis-saugumas", "ai-matomumas"]],
+  ["Noriu, kad būtų mažiau rankinio darbo.", "Pasikartojančius darbus atiduodame programai. Pradedame nuo vieno konkretaus poreikio.", ["programos", "ai-agentai", "integracijos", "ai-asistentas", "duomenu-analitika", "telegram-discord-botai"]],
+  ["Noriu, kad mane pastebėtų.", "Sukuriame trumpus video ir 3D vaizdus, kurie parodo jūsų produktą ar paslaugą socialiniuose tinkluose.", ["judesio-reklamos", "3d-reklamos", "socialiniu-tinklu-paketas"]],
+]
 
 export function About() {
   return <>
@@ -58,12 +67,15 @@ export function About() {
       <div className={wrap}>
         <p className={eyebrow}>03 / Ką darome</p>
         <h2 id="skills-heading" className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight">Ko pas mus ateinama ieškoti.</h2>
-        <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {[
-            ["Noriu naujos svetainės.", "Sudėliojame puslapius ir meniu, parašome kodą, paleidžiame. Svetainės ir el. parduotuvės gerai atrodo ir telefone."],
-            ["Noriu atnaujinti seną.", "Atnaujiname dizainą ir struktūrą, taip pat WordPress svetainių. Kas veikia, tą paliekame."],
-            ["Noriu, kad būtų mažiau rankinio darbo.", "Pasikartojančius darbus atiduodame programai. Pradedame nuo vieno konkretaus poreikio."],
-          ].map(([title, text], index) => <article key={title} className="border-t border-foreground/25 pt-5"><span className={`${eyebrow} text-muted-foreground`}>0{index + 1}</span><h3 className="mt-5 text-2xl font-bold tracking-tight">{title}</h3><p className="mt-4 leading-relaxed text-muted-foreground">{text}</p></article>)}
+        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Dažniausiai kreipiasi tie, kam reikia naujos svetainės arba kas nori atnaujinti seną. Galime padėti ir su kitais darbais.</p>
+        <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+          {needs.map(([title, text, hrefs]) => <article key={title} className="border-t border-foreground/25 pt-5">
+            <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
+            <p className="mt-4 max-w-[52ch] leading-relaxed text-muted-foreground">{text}</p>
+            <ul className="mt-5">{services.filter(service => hrefs.includes(service.href.replace("/paslaugos/", ""))).map(service => <li key={service.href} className="border-t border-foreground/15">
+              <a href={`${service.href}/`} className="flex min-h-12 items-center justify-between gap-4 py-2 font-semibold">{service.title}<ArrowRight aria-hidden="true" className="size-4 shrink-0" /></a>
+            </li>)}</ul>
+          </article>)}
         </div>
       </div>
     </section>

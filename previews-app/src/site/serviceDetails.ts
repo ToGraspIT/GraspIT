@@ -6,6 +6,8 @@ export type ServiceKind = "websites" | "shop" | "redesign" | "ai" | "apps" | "se
 export type Detail = {
   id: string
   service: string
+  // What the service is, for a reader who has never bought it, and one everyday situation.
+  plain: { what: string; example: string }
   // "Ką gausite" rows in plain words: what is delivered, what the client does, how long, what the price leaves out.
   gets: [label: string, text: string][]
   packages?: { name: string; price: string; text: string }[]
@@ -22,6 +24,7 @@ export const details: Record<ServiceKind, Detail> = {
   websites: {
     id: "websites",
     service: "Svetainė",
+    plain: { what: "Svetainė – tai jūsų verslo vieta internete. Žmogus ją atsidaro telefone ir greitai supranta, ką darote ir kaip su jumis susisiekti. Sukuriame ją nuo pirmo plano iki paleidimo.", example: "Žmogus ieško meistro savo mieste. Jis atsidaro jūsų svetainę, pamato darbus bei telefono numerį ir paskambina." },
     gets: [["Ką gaunate", "Svetainę iki 4 puslapių, pritaikytą telefonui ir planšetei, ir visą jos kodą bei turinį."],["Ką darote jūs", "Atsiunčiate tekstus, nuotraukas ir pastabas, kai rodome peržiūrą."],["Kiek užtrunka", "Pradinį sprendimą paruošiame per 7 dienas, kai turime reikalingą turinį."],["Ko kainoje nėra", "Domeno, talpinimo, tekstų rašymo ir mokamų integracijų: jos skaičiuojamos atskirai."]],
     fit: { eyebrow: "Kam tinka", heading: "„Mūsų niekas neranda, o radęs nesupranta, ką darome.“", items: [
       { title: "Informacija išbarstyta", text: "Paslaugos, kainos ir kontaktai gyvena socialiniuose tinkluose ar žinutėse, o klientas turi jų ieškoti.", example: "Pavyzdys: meistras, specialistas, paslaugų įmonė." },
@@ -39,6 +42,7 @@ export const details: Record<ServiceKind, Detail> = {
   shop: {
     id: "shop",
     service: "El. parduotuvė",
+    plain: { what: "Tai parduotuvė, kuri priima užsakymus ir tada, kai jūs nedirbate. Pirkėjas išsirenka prekę, sumoka ir nurodo, kur ją pristatyti, o jūs gaunate užsakymą su visa informacija.", example: "Dabar prekes užsako žinutėmis, ir kiekvienam atrašote kainą atskirai. Parduotuvėje pirkėjas viską pamato ir užsisako pats." },
     gets: [["Ką gaunate", "Parduotuvę su prekių katalogu, krepšeliu ir užsakymo keliu, kurią galėsite patys papildyti."],["Ką darote jūs", "Pateikiate prekes, nuotraukas ir sakote, kaip norite priimti mokėjimus bei pristatyti."],["Kiek užtrunka", "Orientacinis terminas – 14 dienų."],["Ko kainoje nėra", "Mokėjimo ir pristatymo operatorių mokesčių bei papildomų integracijų: jos vertinamos atskirai."]],
     fit: { eyebrow: "Kam tinka", heading: "„Užsakymus renkame žinutėmis.“", items: [
       { title: "Prekes užsako žinutėmis", text: "Prekės, pasirinkimai ir užsakymo kelias vienoje vietoje, kad pirkėjui nereikėtų klausinėti.", example: "Pavyzdys: nedidelis prekių ženklas ar specializuotas katalogas." },
@@ -56,6 +60,7 @@ export const details: Record<ServiceKind, Detail> = {
   redesign: {
     id: "redesign",
     service: "Svetainės atnaujinimas",
+    plain: { what: "Jūsų svetainę padarome šiuolaikišką ir patogią telefone. Pirmiausia pažiūrime, kas joje veikia gerai, ir tą paliekame. Reikalingus tekstus bei nuotraukas perkeliame, todėl nereikia visko pradėti iš naujo.", example: "Telefone tekstas per mažas, o kontaktus sunku rasti. Sutvarkome išvaizdą ir meniu, o seni puslapių adresai nukreipia į naujus." },
     gets: [["Ką gaunate", "Naują esamos svetainės dizainą ir struktūrą, perkeltą reikalingą turinį ir senų adresų nukreipimus."],["Ką darote jūs", "Duodate dabartinės svetainės adresą ir pasakote, kas netenkina."],["Kiek užtrunka", "Terminą pasakome, kai įvertiname dabartinę svetainę."]],
     fit: { eyebrow: "Kam tinka", heading: "„Svetainė yra, bet jau nebeatspindi, ką darome.“", items: [
       { title: "Dizainas atrodo pasenęs", text: "Aiškiau pristatome paslaugas ir sutvarkome navigaciją, išlaikydami tai, kas veikia.", example: "Pirmiausia įvertiname, ką verta palikti." },
@@ -79,6 +84,7 @@ export const details: Record<ServiceKind, Detail> = {
   ai: {
     id: "ai",
     service: "AI automatizacija",
+    plain: { what: "Darbą, kurį kartojate kiekvieną dieną, perduodame programai su dirbtiniu intelektu (AI). Ji gali perskaityti laišką, suprasti, ko klientas nori, ir paruošti atsakymą. Ten, kur sutariame, paskutinį žodį tariate jūs.", example: "Klientas laišku klausia kainos. Programa paruošia atsakymą, o jums lieka jį perskaityti ir išsiųsti." },
     gets: [["Ką gaunate", "Vieną veikiantį procesą ir sutartą būdą, kaip tikrinsime rezultatą."],["Ką darote jūs", "Papasakojate, kaip darbas vyksta dabar, ir patvirtinate, kur sprendimą priima žmogus."],["Ko kainoje nėra", "Įrankių mokesčių (pvz., n8n, Make, AI naudojimo): juos mokate tiekėjams tiesiogiai."]],
     packages: [
       { name: "Pirmas procesas", price: "€490", text: "Vienas veikiantis procesas, jungiantis iki 2 sistemų." },
@@ -111,6 +117,7 @@ export const details: Record<ServiceKind, Detail> = {
   apps: {
     id: "apps",
     service: "Programa",
+    plain: { what: "Sukuriame programą, pritaikytą tam, kaip dirbate jūs. Užsakymai, klientai ir užduotys sudėti į vieną vietą, todėl nebereikia ieškoti laiškuose ir lentelėse. Pradedame nuo pirmos versijos, kurią galite išbandyti.", example: "Užsakymas ateina laišku, jį perrašote į Excel, o kolega klausia, ar jau padaryta. Programoje visi mato tą patį užsakymą ir jo būseną." },
     gets: [["Ką gaunate", "Pirmą veikiančią versiją su tuo, ką sutarėme pirmai daliai. Kitus norus aptariame atskirai."],["Ką darote jūs", "Žiūrite rezultatą kūrimo metu ir sakote, kas netinka."],["Kiek užtrunka", "Terminą pasakome, kai aiški pirmos versijos apimtis."]],
     packages: [
       { name: "Analizė ir prototipas", price: "€300", text: "Surašome reikalavimus ir parodome paspaudžiamą prototipą. Suma įskaičiuojama į kūrimo kainą." },
@@ -142,6 +149,7 @@ export const details: Record<ServiceKind, Detail> = {
   seo: {
     id: "seo",
     service: "SEO ir priežiūra",
+    plain: { what: "Paleistą svetainę reikia prižiūrėti. Atnaujiname jos sistemą, darome atsargines kopijas ir pakeičiame tai, kas paseno. SEO reiškia, kad svetainę sutvarkome taip, jog „Google“ suprastų, apie ką ji.", example: "Pasikeitė jūsų darbo laikas. Parašote mums, ir mes jį pakeičiame svetainėje pagal sutartą planą." },
     gets: [["Ką gaunate", "Techninės būklės patikrą ir sutartus atnaujinimus bei smulkius pakeitimus."],["Ką darote jūs", "Pasakote, kas svetainėje keičiasi, o ką atnaujinti turime mes."],["Ko kainoje nėra", "Talpinimo ir domeno: juos mokate jų tiekėjams patys. Pozicijų paieškoje negarantuojame."]],
     packages: [
       { name: "Priežiūra", price: "€25 per mėnesį", text: "Atnaujinimai, atsarginės kopijos, veikimo stebėjimas ir iki 30 min. smulkių darbų." },
@@ -169,6 +177,7 @@ export const details: Record<ServiceKind, Detail> = {
   integrations: {
     id: "integrations",
     service: "Integracijos",
+    plain: { what: "Sujungiame programas, kuriomis jau naudojatės, kad jos pačios persiųstų duomenis viena kitai. Jums nebereikia to paties įrašyti du ar tris kartus.", example: "Parduotuvėje gaunate užsakymą. Jis pats atsiranda jūsų lentelėje, o sąskaita paruošiama iš tų pačių duomenų." },
     gets: [["Ką gaunate", "Sujungtas jūsų naudojamas sistemas, kad duomenų ir dokumentų nebereikėtų perrašyti ranka."], ["Ką darote jūs", "Pasakote, kokias sistemas naudojate ir kur duomenis tenka perrašyti ranka."], ["Ko kainoje nėra", "Paslaugų tiekėjų mokesčių: jie vertinami atskirai."]],
     fit: { eyebrow: "Kam tinka", heading: "„Tuos pačius duomenis perrašome kelis kartus.“", items: [
       { title: "Užsakymas iš laiško į lentelę", text: "Informacija iš laiško ar formos kopijuojama į kitą sistemą ar lentelę.", example: "Pavyzdys: užsakymas iš pašto į užsakymų lentelę." },
@@ -195,6 +204,7 @@ export const details: Record<ServiceKind, Detail> = {
   motion: {
     id: "motion",
     service: "Judesio reklama",
+    plain: { what: "Sukuriame trumpą reklaminį video, kuriame juda tekstas, nuotraukos ir jūsų logotipas. Jums užtenka papasakoti, ką norite pasakyti, ir atsiųsti nuotraukas, jei jų turite. Gaunate failą, kurį belieka paskelbti.", example: "Norite pranešti apie akciją. Per 15–30 sekundžių video parodo, ką siūlote ir kur kreiptis." },
     gets: [["Ką gaunate", "Vieną trumpą reklaminį video, apie 15–30 sekundžių, 9:16 formatu (TikTok, Reels), paruoštą skelbti."], ["Ką darote jūs", "Papasakojate apie produktą ar paslaugą ir atsiunčiate logotipą bei nuotraukas, jei jų turite."], ["Ko kainoje nėra", "Reklamos biudžeto, kurį mokate TikTok ar Meta. Rezultatų (peržiūrų, klientų) nežadame."]],
     fit: { eyebrow: "Kam tinka", heading: "„Norime, kad žmonės sustotų ir pažiūrėtų.“", items: [
       { title: "Reikia vieno aiškaus video", text: "Vieną žinutę pasakome per kelias sekundes: kas tai, kam skirta ir ką daryti toliau.", example: "Pavyzdys: nauja paslauga ar akcija." },
@@ -221,6 +231,7 @@ export const details: Record<ServiceKind, Detail> = {
   ads3d: {
     id: "ads3d",
     service: "3D reklama",
+    plain: { what: "Jūsų produktą atkuriame kompiuteriu, todėl jį galima pasukti, priartinti ir parodyti iš visų pusių. Taip galima parodyti ir gaminį, kurio dar negaminate.", example: "Kuriate naują pakuotę, bet ji dar neatspausdinta. Padarome vaizdą, kurį jau galite rodyti pirkėjams." },
     gets: [["Ką gaunate", "Jūsų produkto 3D vaizdą arba trumpą video, sukurtą kompiuteriu."], ["Ką darote jūs", "Atsiunčiate produkto nuotraukas iš kelių pusių ir matmenis."], ["Ko kainoje nėra", "Reklamos biudžeto, kurį mokate TikTok ar Meta. Rezultatų nežadame."]],
     packages: [
       { name: "3D produkto vaizdas", price: "nuo €150", text: "Produkto vaizdas pagal jūsų nuotraukas ir matmenis." },
@@ -251,6 +262,7 @@ export const details: Record<ServiceKind, Detail> = {
   social: {
     id: "social",
     service: "Socialinių tinklų paketas",
+    plain: { what: "Kiekvieną savaitę sukuriame 4 trumpus video jūsų socialiniams tinklams. Temas sutariame iš anksto, o montuojame mes.", example: "Turite kavinę, bet paskutinis įrašas paskelbtas prieš kelis mėnesius. Kas savaitę gaunate 4 video, tinkamus TikTok, Reels ir Facebook." },
     gets: [["Ką gaunate", "4 trumpus video per savaitę, 9:16 formatu, skirtus TikTok, Reels ar Facebook."], ["Ką darote jūs", "Sutariame iš anksto, apie ką kuriame ir kas skelbia."], ["Ko kainoje nėra", "Reklamos biudžeto, kurį mokate TikTok ar Meta. Rezultatų (peržiūrų, klientų) nežadame."]],
     packages: [
       { name: "Paprastesni įrašai", price: "€200 per savaitę", text: "4 trumpi video per savaitę, paprastesnio montažo." },
@@ -281,6 +293,7 @@ export const details: Record<ServiceKind, Detail> = {
   geo: {
     id: "geo",
     service: "AI matomumas",
+    plain: { what: "Žmonės patarimo klausia ne tik „Google“, bet ir „ChatGPT“. Patikriname, ar tokiuose atsakymuose minimas jūsų verslas, ir parašome, ką verta pakeisti.", example: "Pirkėjas klausia „ChatGPT“, kur jūsų mieste užsisakyti roletus, ir gauna du konkurentus. Parodome, kokiais šaltiniais atsakymas remiasi ir ko trūksta apie jus." },
     gets: [["Ką gaunate", "Ataskaitą, ar ChatGPT, Perplexity ir kiti AI asistentai mini jūsų verslą, kai pirkėjas klausia apie jūsų sritį, ir ką jie siūlo vietoj jūsų."], ["Ką darote jūs", "Pasakote, ką parduodate, kur dirbate ir kokius konkurentus žinote."], ["Ko kainoje nėra", "Pažado, kad AI jus rekomenduos. Atsakymus lemia ir kiti šaltiniai, kurių nekontroliuojame."]],
     fit: { eyebrow: "Kam tinka", heading: "„Klientai klausia ChatGPT, o mūsų jis nemini.“", items: [
       { title: "Nežinote, ką AI sako apie jus", text: "Užduodame AI asistentams tuos klausimus, kuriuos užduotų jūsų pirkėjas, ir užsirašome, kas paminimas.", example: "Pavyzdys: „kur Klaipėdoje užsisakyti roletus?“" },
@@ -308,6 +321,7 @@ export const details: Record<ServiceKind, Detail> = {
   chatbot: {
     id: "chatbot",
     service: "AI pokalbių asistentas",
+    plain: { what: "Tai pokalbių langelis jūsų svetainėje arba „Messenger“. Klientas parašo klausimą ir iš karto gauna atsakymą pagal jūsų pateiktą informaciją. Sudėtingesnius klausimus asistentas perduoda jums.", example: "Vakare klientas klausia, ar dirbate šeštadienį. Asistentas atsako iš karto, nors jūs jau nebedirbate." },
     gets: [["Ką gaunate", "Pokalbių asistentą svetainėje arba Messenger'yje, kuris atsako į klientų klausimus pagal jūsų pateiktą informaciją."], ["Ką darote jūs", "Atsiunčiate kainas, paslaugų aprašymus ir dažniausius klausimus, o paskui peržiūrite asistento atsakymus."], ["Ko kainoje nėra", "AI paslaugų tiekėjų mokesčių už naudojimą: jie priklauso nuo pokalbių kiekio ir vertinami atskirai."]],
     fit: { eyebrow: "Kam tinka", heading: "„Į tuos pačius klausimus atsakome kelis kartus per dieną.“", items: [
       { title: "Tie patys klausimai", text: "Darbo laikas, kainos, pristatymas, ar turite prekę. Asistentas atsako iš karto, net vakare.", example: "Pavyzdys: „ar dirbate šeštadienį?“" },
@@ -335,6 +349,7 @@ export const details: Record<ServiceKind, Detail> = {
   analytics: {
     id: "analytics",
     service: "Duomenų analitika",
+    plain: { what: "Svarbiausius verslo skaičius sudedame į vieną ekraną. Jie atsinaujina patys, todėl nebereikia kas savaitę dėlioti ataskaitos iš kelių failų.", example: "Pirmadienio rytą atsidarote vieną puslapį ir matote, kurios prekės praėjusią savaitę pirktos dažniausiai, o kurios vis rečiau." },
     gets: [["Ką gaunate", "Ataskaitų skydelį (pvz., Power BI), kuriame pagrindiniai jūsų verslo skaičiai matomi vienoje vietoje ir atsinaujina patys."], ["Ką darote jūs", "Pasakote, kokius skaičius žiūrite dabar ir iš kur juos imate, ir suteikiate prieigą prie duomenų."], ["Ko kainoje nėra", "Programų licencijų, pavyzdžiui, Power BI Pro: jos priklauso nuo naudotojų skaičiaus ir vertinamos atskirai."]],
     fit: { eyebrow: "Kam tinka", heading: "„Ataskaitą kas savaitę dėliojame ranka.“", items: [
       { title: "Skaičiai keliose vietose", text: "Pardavimai parduotuvėje, išlaidos lentelėje, užsakymai buhalterijoje. Sujungiame juos į vieną vaizdą.", example: "Pavyzdys: pardavimai pagal prekę ir mėnesį." },
@@ -362,6 +377,7 @@ export const details: Record<ServiceKind, Detail> = {
   bots: {
     id: "bots",
     service: "Telegram ir Discord botai",
+    plain: { what: "Botas – tai programa, kuri rašo jums žinutes „Telegram“ arba „Discord“. Ji praneša, kai kas nors įvyksta, ir gali atlikti paprastas užduotis, pavyzdžiui, priimti užsakymą.", example: "Svetainėje atsiranda nauja užklausa, ir apie ją iš karto gaunate žinutę telefone." },
     gets: [["Ką gaunate", "Veikiantį Telegram ar Discord botą, kuris siunčia pranešimus, priima užsakymus arba seka jums svarbius pokyčius."], ["Ką darote jūs", "Papasakojate, ką botas turi daryti ir kas juo naudosis."], ["Ko kainoje nėra", "Serverio ir išorinių paslaugų mokesčių, jei botui jų reikia: juos įvardijame iš anksto."]],
     fit: { eyebrow: "Kam tinka", heading: "„Norime žinoti iš karto, kai kažkas nutinka.“", items: [
       { title: "Pranešimai komandai", text: "Nauja užklausa, užsakymas ar klaida svetainėje iš karto atkeliauja į Telegram grupę.", example: "Pavyzdys: pranešimas apie naują užsakymą." },
@@ -388,6 +404,7 @@ export const details: Record<ServiceKind, Detail> = {
   security: {
     id: "security",
     service: "Kibernetinis saugumas",
+    plain: { what: "Patikriname, ar svetimam žmogui būtų lengva patekti į jūsų svetainę arba siųsti laiškus jūsų vardu. Gaunate trumpą ataskaitą paprastais žodžiais: kas gerai, kas pavojinga ir ką tvarkyti pirmiausia.", example: "Buvęs darbuotojas vis dar gali prisijungti prie svetainės, o jūs to nežinote. Patikros metu peržiūrime, kas turi prieigą." },
     gets: [["Ką gaunate", "Svetainės ir el. pašto saugumo patikrą ir trumpą ataskaitą paprastais žodžiais: kas gerai, kas pavojinga ir ką daryti pirmiausia."], ["Ką darote jūs", "Pasakote svetainės adresą ir el. pašto domeną, o patikros metu atsakote į kelis klausimus apie prieigas."], ["Ko kainoje nėra", "Sutvarkymo darbų: juos įvertiname po patikros ir kainą pasakome iš anksto. Tai nėra Kibernetinio saugumo įstatymo reikalaujamas auditas."]],
     packages: [
       { name: "Saugumo patikra", price: "€200", text: "Vienkartinė svetainės, el. pašto ir prieigų patikra su ataskaita." },

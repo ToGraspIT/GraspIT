@@ -29,8 +29,8 @@ const needQuestion: Question = {
     { value: "security", label: "Patikrinti svetainės ir pašto saugumą", detail: "Kai nežinote, ar svetainę ir el. paštą lengva užpulti." },
   ],
 }
-// First screen: three areas, as on /paslaugos/. The second screen shows only the choices of that area.
-const areaNeeds: Record<string, string[]> = { websites: ["website", "shop", "redesign", "geo", "security"], apps: ["automation", "chatbot", "apps", "integrations", "analytics", "bots", "seo"], ads: ["motion", "ads3d", "social"] }
+// First screen: four areas, as on /paslaugos/. The second screen shows only the choices of that area.
+const areaNeeds: Record<string, string[]> = { websites: ["website", "shop", "redesign"], care: ["seo", "security", "geo"], apps: ["automation", "chatbot", "apps", "integrations", "analytics", "bots"], ads: ["motion", "ads3d", "social"] }
 const areaQuestion: Question = {
   title: "Kokia sritis jums artimiausia?",
   help: "Pasirinkite sritį, o tada tikslesnį poreikį. Techninių žinių nereikia.",

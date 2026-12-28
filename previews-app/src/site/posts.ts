@@ -29,7 +29,8 @@ export const posts: Post[] = [
       "Kas lemia svetainės kainą, kokios išlaidos yra vienkartinės, o kokios kartojasi kasmet, ir kaip palyginti kelis pasiūlymus.",
     label: "Kainos",
     date: "2026-11-05",
-    minutes: 6,
+    updated: "2026-12-28",
+    minutes: 7,
     summary: [
       `Paprasta verslo svetainė ToGraspIT kainuoja nuo ${prices.website}, verslo svetainė su turinio valdymu – nuo ${prices.business}, el. parduotuvė – nuo ${prices.shop}.`,
       "Kainą labiausiai lemia puslapių skaičius, funkcijos, turinio paruošimas ir integracijos.",
@@ -85,6 +86,21 @@ export const posts: Post[] = [
         body: [
           `Pradinė iki 4 puslapių svetainė kainuoja nuo ${prices.website}, orientacinis terminas – 7 dienos. Verslo svetainė su turinio valdymu – nuo ${prices.business}, el. parduotuvė – nuo ${prices.shop}, orientacinis terminas – 14 dienų. Galutinę kainą fiksuojame pasiūlyme prieš pradėdami darbą. Daugiau – [kainų puslapyje](/kainos/).`,
           "Į kainą įeina pritaikymas telefonams, kodo ir turinio perdavimas bei 30 dienų pagalba po paleidimo. Domenas, talpinimas ir mokamos integracijos aptariami atskirai.",
+        ],
+      },
+      {
+        h: "Kiek kainuoja el. parduotuvė?",
+        body: [
+          `El. parduotuvė ToGraspIT kainuoja nuo ${prices.shop}. Tai kaina parduotuvei iki maždaug 20 prekių, su vienu mokėjimo ir vienu pristatymo būdu.`,
+          "Kainą didina:",
+          {
+            list: [
+              "didesnis prekių katalogas ir prekių variantai (dydžiai, spalvos);",
+              "daugiau mokėjimo ir pristatymo būdų;",
+              "integracijos, pavyzdžiui, su buhalterine apskaita.",
+            ],
+          },
+          "Atskirai nuo kūrimo kainos mokami domenas, talpinimas ir mokėjimų bei siuntų operatorių mokesčiai. Ką apgalvoti prieš užsakant, rasite [el. parduotuvės kontroliniame sąraše](/blogas/kaip-pradeti-el-parduotuve/).",
         ],
       },
       {
@@ -548,6 +564,7 @@ export const posts: Post[] = [
     ],
     related: [
       { href: "/paslaugos/el-parduotuves/", text: "El. parduotuvių kūrimas" },
+      { href: "/blogas/kiek-kainuoja-svetaine/", text: "Kiek kainuoja el. parduotuvė ir svetainė" },
       { href: "/darbai/colorlisse/", text: "Colorlisse el. parduotuvė" },
       { href: "/duk/#parduotuve", text: "DUK apie el. parduotuves" },
     ],

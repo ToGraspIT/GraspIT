@@ -17,7 +17,7 @@
     "test:services": "node --test server/services.test.ts",
     "test:copy": "node --test server/copy.test.ts",
     "build:cloudflare": "SITE_URL=https://tograspit.lt npm run build",
-    "deploy:cloudflare": "npm run build:cloudflare && npm run check:pages && wrangler deploy"
+    "deploy:cloudflare": "npm run build:cloudflare && npm run check:pages && node scripts/indexnow.mjs changed && wrangler deploy && node scripts/indexnow.mjs send"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

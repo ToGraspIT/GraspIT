@@ -8,9 +8,10 @@ const eyebrow = "text-xs font-bold uppercase tracking-[.16em]"
 
 // Why clients come to us, and the services that answer each need.
 const needs: [title: string, text: string, hrefs: string[]][] = [
+  ["Noriu greičiau atsakyti klientams.", "Pokalbių botas atsako pagal jūsų informaciją, paima numerį ir praneša, kam paskambinti.", ["ai-asistentas", "telegram-discord-botai"]],
   ["Noriu naujos svetainės.", "Sudėliojame puslapius ir meniu, parašome kodą, paleidžiame. Svetainės ir el. parduotuvės gerai atrodo ir telefone.", ["svetaines", "el-parduotuves"]],
   ["Noriu atnaujinti seną.", "Atnaujiname dizainą ir struktūrą, taip pat WordPress svetainių. Kas veikia, tą paliekame.", ["svetainiu-atnaujinimas", "seo-prieziura", "kibernetinis-saugumas", "ai-matomumas"]],
-  ["Noriu, kad būtų mažiau rankinio darbo.", "Pasikartojančius darbus atiduodame programai. Pradedame nuo vieno konkretaus poreikio.", ["programos", "ai-agentai", "integracijos", "ai-asistentas", "duomenu-analitika", "telegram-discord-botai"]],
+  ["Noriu, kad būtų mažiau rankinio darbo.", "Pasikartojančius darbus atiduodame programai. Pradedame nuo vieno konkretaus poreikio.", ["programos", "ai-agentai", "integracijos", "duomenu-analitika"]],
   ["Noriu, kad mane pastebėtų.", "Sukuriame trumpus video ir 3D vaizdus, kurie parodo jūsų produktą ar paslaugą socialiniuose tinkluose.", ["judesio-reklamos", "3d-reklamos", "socialiniu-tinklu-paketas"]],
 ]
 
@@ -19,13 +20,13 @@ export function About() {
     <section className="bg-background py-12 md:py-20" aria-labelledby="team-heading">
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12 lg:gap-16`}>
         <figure className="lg:col-span-5">
-          <img src="/img/team/team-professional.webp" alt="Abu ToGraspIT komandos nariai su kostiumais prie šviesios sienos" width={1086} height={1448} fetchPriority="high" className="mx-auto aspect-[3/4] w-full max-w-[420px] rounded-lg object-cover" />
+          <img src="/img/team/team-professional.webp" alt="Abu GetIT komandos nariai su kostiumais prie šviesios sienos" width={1086} height={1448} fetchPriority="high" className="mx-auto aspect-[3/4] w-full max-w-[420px] rounded-lg object-cover" />
           <figcaption className="mt-4 text-sm text-muted-foreground">Du žmonės. Viena komanda.</figcaption>
         </figure>
         <div className="lg:col-span-7">
           <p className={eyebrow}>01 / Susipažinkime</p>
-          <h2 id="team-heading" className="mt-6 max-w-[18ch] text-[clamp(2.2rem,4.5vw,3.8rem)] font-bold leading-[1.06] tracking-tight">Už ToGraspIT — mes dviese.</h2>
-          <p className="mt-7 max-w-[48ch] text-xl leading-relaxed">Kuriame svetaines ir el. parduotuves, atnaujiname senas ir padedame žmonėms jus rasti.</p>
+          <h2 id="team-heading" className="mt-6 max-w-[18ch] text-[clamp(2.2rem,4.5vw,3.8rem)] font-bold leading-[1.06] tracking-tight">Už GetIT — mes dviese.</h2>
+          <p className="mt-7 max-w-[48ch] text-xl leading-relaxed">Kuriame svetaines, el. parduotuves ir pokalbių botus. Atnaujiname senas svetaines ir padedame žmonėms jus rasti.</p>
           <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-muted-foreground">Dirbame dviese, todėl nieko nereikia aiškinti du kartus.</p>
           <a href="/darbai/" className="mt-7 inline-flex min-h-12 items-center gap-3 border-b border-current py-2 font-semibold">Pažiūrėti, prie ko dirbome<ArrowRight className="size-4" /></a>
         </div>

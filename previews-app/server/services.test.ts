@@ -42,7 +42,7 @@ test("each questionnaire choice drafts a first message about its own service", (
   const about: Record<string, RegExp> = {
     website: /svetain/i, shop: /parduotuv/i, redesign: /atnaujinti/i, automation: /automatiz|rankin/i,
     apps: /program/i, integrations: /integracij/i, seo: /SEO/, motion: /judes/i, ads3d: /3D/, social: /socialin/i,
-    geo: /ChatGPT|AI asistent/, chatbot: /asistent/i, analytics: /analitik/i, bots: /bot/i, security: /saugum/i,
+    geo: /ChatGPT|AI asistent/, chatbot: /bot/i, analytics: /analitik/i, bots: /bot/i, security: /saugum/i,
   }
   assert.deepEqual(Object.keys(inquiryServices).sort(), Object.keys(about).sort())
   for (const need of Object.keys(about)) {

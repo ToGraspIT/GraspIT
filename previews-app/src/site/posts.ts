@@ -18,13 +18,13 @@ export type Post = {
   related: { href: string; text: string }[]
 }
 
-export const blogAuthor = "ToGraspIT komanda"
+export const blogAuthor = "GetIT komanda"
 
 export const posts: Post[] = [
   {
     slug: "kiek-kainuoja-svetaine",
     title: "Kiek kainuoja svetainė verslui 2026 metais?",
-    metaTitle: "Kiek kainuoja svetainė verslui 2026 m.? | ToGraspIT",
+    metaTitle: "Kiek kainuoja svetainė verslui 2026 m.? | GetIT",
     description:
       "Kas lemia svetainės kainą, kokios išlaidos yra vienkartinės, o kokios kartojasi kasmet, ir kaip palyginti kelis pasiūlymus.",
     label: "Kainos",
@@ -32,7 +32,7 @@ export const posts: Post[] = [
     updated: "2026-12-28",
     minutes: 7,
     summary: [
-      `Paprasta verslo svetainė ToGraspIT kainuoja nuo ${prices.website}, verslo svetainė su turinio valdymu – nuo ${prices.business}, el. parduotuvė – nuo ${prices.shop}.`,
+      `Paprasta verslo svetainė GetIT kainuoja nuo ${prices.website}, verslo svetainė su turinio valdymu – nuo ${prices.business}, el. parduotuvė – nuo ${prices.shop}.`,
       "Kainą labiausiai lemia puslapių skaičius, funkcijos, turinio paruošimas ir integracijos.",
       "Domenas, talpinimas ir priežiūra – periodinės išlaidos, jas verta atskirti nuo vienkartinės kūrimo kainos.",
       "Lygindami pasiūlymus žiūrėkite, kas tiksliai įeina į kainą.",
@@ -82,7 +82,7 @@ export const posts: Post[] = [
         ],
       },
       {
-        h: "Kiek kainuoja svetainė ToGraspIT",
+        h: "Kiek kainuoja svetainė GetIT",
         body: [
           `Pradinė iki 4 puslapių svetainė kainuoja nuo ${prices.website}, orientacinis terminas – 7 dienos. Verslo svetainė su turinio valdymu – nuo ${prices.business}, el. parduotuvė – nuo ${prices.shop}, orientacinis terminas – 14 dienų. Galutinę kainą fiksuojame pasiūlyme prieš pradėdami darbą. Daugiau – [kainų puslapyje](/kainos/).`,
           "Į kainą įeina pritaikymas telefonams, kodo ir turinio perdavimas bei 30 dienų pagalba po paleidimo. Domenas, talpinimas ir mokamos integracijos aptariami atskirai.",
@@ -91,7 +91,7 @@ export const posts: Post[] = [
       {
         h: "Kiek kainuoja el. parduotuvė?",
         body: [
-          `El. parduotuvė ToGraspIT kainuoja nuo ${prices.shop}. Tai kaina parduotuvei iki maždaug 20 prekių, su vienu mokėjimo ir vienu pristatymo būdu.`,
+          `El. parduotuvė GetIT kainuoja nuo ${prices.shop}. Tai kaina parduotuvei iki maždaug 20 prekių, su vienu mokėjimo ir vienu pristatymo būdu.`,
           "Kainą didina:",
           {
             list: [
@@ -138,7 +138,7 @@ export const posts: Post[] = [
   {
     slug: "svetaine-ar-socialiniai-tinklai",
     title: "Ar verslui reikia svetainės, jei turite Facebook ir Instagram?",
-    metaTitle: "Svetainė ar tik Facebook? Ko reikia mažam verslui | ToGraspIT",
+    metaTitle: "Svetainė ar tik Facebook? Ko reikia mažam verslui | GetIT",
     description:
       "Socialiniai tinklai padeda bendrauti, svetainė – būti randamam. Kuo skiriasi jų vaidmuo ir kada verslui verta turėti abu.",
     label: "Strategija",
@@ -195,7 +195,7 @@ export const posts: Post[] = [
   {
     slug: "techninis-seo-sarasas",
     title: "Techninis SEO mažo verslo svetainei: 12 punktų sąrašas",
-    metaTitle: "Techninis SEO: 12 punktų sąrašas verslo svetainei | ToGraspIT",
+    metaTitle: "Techninis SEO: 12 punktų sąrašas verslo svetainei | GetIT",
     description:
       "Praktinis techninio SEO sąrašas: indeksavimas, antraštės, sitemap, greitis, mobilioji versija, struktūriniai duomenys ir Search Console.",
     label: "SEO",
@@ -253,7 +253,7 @@ export const posts: Post[] = [
         h: "Ką daryti toliau",
         body: [
           "Techninis SEO yra pamatas, o ne visas namas. Kai jis tvarkingas, verta investuoti į naudingą turinį – paslaugų aprašymus, atsakymus į klientų klausimus, straipsnius. Taip pat verta pasirūpinti, kad jus suprastų ir [AI paieškos sistemos](/blogas/geo-ai-paieska/).",
-          "Visas ToGraspIT kuriamas svetaines paruošiame pagal šį sąrašą. Jei turite svetainę, kuri neatitinka daugumos punktų, verta pagalvoti apie [svetainės atnaujinimą](/paslaugos/svetainiu-atnaujinimas/).",
+          "Visas GetIT kuriamas svetaines paruošiame pagal šį sąrašą. Jei turite svetainę, kuri neatitinka daugumos punktų, verta pagalvoti apie [svetainės atnaujinimą](/paslaugos/svetainiu-atnaujinimas/).",
         ],
       },
     ],
@@ -276,7 +276,7 @@ export const posts: Post[] = [
   {
     slug: "geo-ai-paieska",
     title: "Kaip verslui atsirasti ChatGPT, Perplexity ir Google AI atsakymuose",
-    metaTitle: "GEO: kaip atsirasti ChatGPT ir AI paieškos atsakymuose | ToGraspIT",
+    metaTitle: "GEO: kaip atsirasti ChatGPT ir AI paieškos atsakymuose | GetIT",
     description:
       "Kas yra GEO (generatyvinių paieškos sistemų optimizavimas) ir ką vietinis verslas gali padaryti, kad AI asistentai jį rastų ir paminėtų.",
     label: "GEO",
@@ -332,7 +332,7 @@ export const posts: Post[] = [
         ],
       },
       {
-        h: "Kaip tai daroma ToGraspIT svetainėse",
+        h: "Kaip tai daroma GetIT svetainėse",
         body: [
           "Kurdami svetaines generuojame visą tekstą statiniame HTML, žymime struktūrinius duomenis, ruošiame DUK, robots.txt su AI robotų leidimais ir llms.txt failą. Tai dalis mūsų [techninio SEO](/blogas/techninis-seo-sarasas/) pagrindo. Plačiau – [svetainių kūrimo puslapyje](/paslaugos/svetaines/).",
           "Kad rezultatą būtų galima pamatuoti, kuriame savo įrankį [AIScan](/biblioteka/#aiscan): jis tikrina, ar AI asistentai mini verslą atsakymuose į pirkėjų klausimus ir kokius konkurentus siūlo vietoje jo.",
@@ -358,7 +358,7 @@ export const posts: Post[] = [
   {
     slug: "kada-atnaujinti-svetaine",
     title: "7 ženklai, kad laikas atnaujinti verslo svetainę",
-    metaTitle: "Kada atnaujinti svetainę? 7 ženklai ir patarimai | ToGraspIT",
+    metaTitle: "Kada atnaujinti svetainę? 7 ženklai ir patarimai | GetIT",
     description:
       "Kaip suprasti, kad svetainė pasenusi, ir kaip ją atnaujinti neprarandant paieškos pozicijų bei lankytojų.",
     label: "Atnaujinimas",
@@ -422,7 +422,7 @@ export const posts: Post[] = [
   {
     slug: "google-verslo-profilis",
     title: "Google verslo profilis: kaip vietiniam verslui atsirasti Google Maps",
-    metaTitle: "Google verslo profilis: vietinis SEO ir Google Maps | ToGraspIT",
+    metaTitle: "Google verslo profilis: vietinis SEO ir Google Maps | GetIT",
     description:
       "Kaip susikurti ir sutvarkyti Google verslo profilį, kad vietiniai klientai jus rastų Google paieškoje ir žemėlapiuose.",
     label: "Vietinis SEO",
@@ -503,7 +503,7 @@ export const posts: Post[] = [
   {
     slug: "kaip-pradeti-el-parduotuve",
     title: "Ko reikia norint pradėti el. parduotuvę Lietuvoje",
-    metaTitle: "Kaip pradėti el. parduotuvę Lietuvoje: kontrolinis sąrašas | ToGraspIT",
+    metaTitle: "Kaip pradėti el. parduotuvę Lietuvoje: kontrolinis sąrašas | GetIT",
     description:
       "Prekės, mokėjimai, pristatymas, pirkimo taisyklės ir parduotuvės sistema: ką apgalvoti prieš kuriant el. parduotuvę.",
     label: "El. prekyba",
@@ -513,7 +513,7 @@ export const posts: Post[] = [
       "Prieš kuriant parduotuvę verta apgalvoti asortimentą, mokėjimų ir pristatymo būdus bei pirkimo taisykles.",
       "Lietuvoje pirkėjai įpratę prie elektroninės bankininkystės mokėjimų ir siuntų į paštomatus.",
       "Pirkimo taisyklės, privatumo politika ir informacija apie grąžinimą yra privalomos dalys, ne formalumas.",
-      `El. parduotuvę ToGraspIT kuriame nuo ${prices.shop}.`,
+      `El. parduotuvę GetIT kuriame nuo ${prices.shop}.`,
     ],
     sections: [
       {

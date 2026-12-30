@@ -1,5 +1,5 @@
 import type { MediaId } from "./mediaSlots.js"
-import { prices } from "./pricing.js"
+import { botOffer, prices } from "./pricing.js"
 import { posts } from "./posts.js"
 export const navigation = [
   ["/paslaugos", "Paslaugos"],
@@ -17,203 +17,203 @@ export const pages: Record<
   { title: string; heading: string; intro: string; label: string }
 > = {
   "/": {
-    title: "Programos, svetainės, automatizacija verslui | ToGraspIT",
-    heading: "Kuriame ir atnaujiname svetaines verslui.",
+    title: "Svetainės ir pokalbių botai verslui | GetIT",
+    heading: "Svetainės ir pokalbių botai verslui.",
     intro:
-      `Dviejų žmonių studija: programos, svetainės, automatizacija. Pradedame nuo pokalbio, kainą pasakome prieš darbą. Svetainės nuo ${prices.website}.`,
+      `Dviejų žmonių studija: svetainės, pokalbių botai ir programos. Kainą pasakome prieš darbą. Svetainės nuo ${prices.website}, pokalbių botas – ${prices.chatbot} ir ${prices.chatbotMonthly} per mėnesį.`,
     label: "Svetainių studija Lietuvoje",
   },
   "/paslaugos": {
-    title: "Svetainės, programos, automatizacija ir video | ToGraspIT",
+    title: "Pokalbių botai, svetainės, programos ir video | GetIT",
     heading: "Pasakykite problemą, parinksime paslaugą",
     intro:
-      "Svetainės, programos, automatizacija ir trumpi reklaminiai video. Raskite situaciją, panašią į jūsų, ir pamatysite, ką gausite ir kaip pradedame.",
+      "Pokalbių botai, svetainės, programos ir trumpi reklaminiai video. Raskite situaciją, panašią į jūsų, ir pamatysite, ką gausite ir kaip pradedame.",
     label: "Paslaugos",
   },
   "/paslaugos/svetaines": {
-    title: `Interneto svetainių kūrimas nuo ${prices.website} | ToGraspIT`,
+    title: `Interneto svetainių kūrimas nuo ${prices.website} | GetIT`,
     heading: "Svetainė jūsų verslui",
     intro:
       `Kuriame verslo svetaines nuo ${prices.website}. Pradinę iki 4 puslapių svetainę paruošiame per 7 dienas pagal sutartą apimtį ir gavę reikalingą turinį.`,
     label: "Svetainių kūrimas",
   },
   "/paslaugos/el-parduotuves": {
-    title: `Elektroninių parduotuvių kūrimas nuo ${prices.shop} | ToGraspIT`,
+    title: `Elektroninių parduotuvių kūrimas nuo ${prices.shop} | GetIT`,
     heading: "El. parduotuvių kūrimas",
     intro:
       `Kuriame el. parduotuves su turinio valdymu nuo ${prices.shop}. Katalogą, mokėjimus, pristatymą ir integracijas aptariame prieš fiksuodami kainą.`,
     label: "El. parduotuvių kūrimas",
   },
   "/paslaugos/ai-agentai": {
-    title: "AI automatizacija verslui | ToGraspIT",
+    title: "AI automatizacija verslui | GetIT",
     heading: "Darbo procesų automatizavimas",
     intro:
       "Automatizuojame laiškų ir darbo procesus pasitelkdami dirbtinį intelektą. Pradedame nuo vienos aiškios užduoties: pirmas automatizuotas procesas kainuoja €490.",
     label: "AI automatizacija",
   },
   "/paslaugos/programos": {
-    title: "Programos ir vidaus sistemos verslui | ToGraspIT",
+    title: "Programos ir vidaus sistemos verslui | GetIT",
     heading: "Programos ir vidaus sistemos",
     intro:
       "Kuriame programas kasdieniam darbui: užsakymų valdymą, rezervacijas, klientų portalą ar ataskaitas. Analizė ir prototipas – €300, pirma veikianti versija – nuo €2 500.",
     label: "Programos",
   },
   "/paslaugos/svetainiu-atnaujinimas": {
-    title: "Svetainių dizaino atnaujinimas | ToGraspIT",
+    title: "Svetainių dizaino atnaujinimas | GetIT",
     heading: "Svetainių atnaujinimas",
     intro: "Atnaujiname esamų svetainių dizainą, struktūrą ir pritaikymą telefonams. Kaina nuo €250: pirmiausia įvertiname dabartinę svetainę, tada suderiname darbų apimtį ir galutinę kainą.",
     label: "Svetainės dizaino atnaujinimas",
   },
   "/paslaugos/seo-prieziura": {
-    title: "Svetainės SEO ir priežiūra | ToGraspIT",
+    title: "Svetainės SEO ir priežiūra | GetIT",
     heading: "SEO ir svetainės priežiūra",
     intro:
       "Po paleidimo svetainę verta prižiūrėti: stebėti indeksavimą, atnaujinti informaciją ir tvarkyti smulkius pakeitimus. Priežiūra – €25 per mėnesį, SEO ir priežiūra – €149 per mėnesį.",
     label: "SEO ir priežiūra",
   },
   "/paslaugos/integracijos": {
-    title: "Integracijos ir dokumentų automatizavimas | ToGraspIT",
+    title: "Integracijos ir dokumentų automatizavimas | GetIT",
     heading: "Integracijos ir dokumentų automatizavimas",
     intro:
       "Sujungiame jūsų naudojamas sistemas, kad duomenys ir dokumentai nereikalautų perrašymo ranka. Pradedame nuo vienos grandinės: viena integracija ar dokumento šablonas – nuo €490.",
     label: "Integracijos",
   },
   "/paslaugos/judesio-reklamos": {
-    title: "Judesio reklamos socialiniams tinklams | ToGraspIT",
+    title: "Judesio reklamos socialiniams tinklams | GetIT",
     heading: "Judesio reklamos",
     intro:
       "Kuriame trumpus reklaminius video socialiniams tinklams: apie 15–30 sekundžių, 9:16 formatu, paruoštus skelbti. Vienas video – €100.",
     label: "Judesio reklamos",
   },
   "/paslaugos/3d-reklamos": {
-    title: "3D reklamos ir produktų vaizdai | ToGraspIT",
+    title: "3D reklamos ir produktų vaizdai | GetIT",
     heading: "3D reklamos",
     intro:
       "Sukuriame jūsų produkto 3D vaizdą arba trumpą video, kai paprastų nuotraukų nepakanka. 3D produkto vaizdas – nuo €150, trumpas 3D video – nuo €300.",
     label: "3D reklamos",
   },
   "/paslaugos/socialiniu-tinklu-paketas": {
-    title: "Socialinių tinklų paketas: 4 trumpi video per savaitę | ToGraspIT",
+    title: "Socialinių tinklų paketas: 4 trumpi video per savaitę | GetIT",
     heading: "Socialinių tinklų paketas",
     intro:
       "Keturi trumpi video per savaitę TikTok, Reels ar Facebook: paprastesni už €200 arba sudėtingesni už €300 per savaitę. Reklamos biudžetas mokamas atskirai.",
     label: "Socialinių tinklų paketas",
   },
   "/paslaugos/ai-matomumas": {
-    title: "AI matomumas: ar ChatGPT mini jūsų verslą | ToGraspIT",
+    title: "AI matomumas: ar ChatGPT mini jūsų verslą | GetIT",
     heading: "AI matomumas",
     intro:
       "Patikriname, ar ChatGPT, Perplexity ir kiti AI asistentai mini jūsų verslą, kai pirkėjas klausia apie jūsų sritį, ką jie siūlo vietoj jūsų ir ką verta pakeisti. Vienkartinė patikra – €150.",
     label: "AI matomumas",
   },
   "/paslaugos/ai-asistentas": {
-    title: "AI pokalbių asistentas svetainei ir Messenger | ToGraspIT",
-    heading: "AI pokalbių asistentas",
+    title: `Pokalbių botas verslui: ${prices.chatbot} + ${prices.chatbotMonthly}/mėn. | GetIT`,
+    heading: "Pokalbių botas jūsų klientams",
     intro:
-      "Asistentas svetainėje ar Messenger'yje atsako į dažnus klientų klausimus pagal jūsų pateiktą informaciją, o sudėtingesnius perduoda jums. Įdiegimas – €250, AI naudojimo kaštai skaičiuojami atskirai.",
-    label: "AI pokalbių asistentas",
+      `Botas atsako į klientų žinutes, kai jūs dirbate ar ilsitės: paaiškina, ką darote ir kiek tai kainuoja, paima telefono numerį ir praneša, kam paskambinti. Paruošimas – ${prices.chatbot}, priežiūra – ${prices.chatbotMonthly} per mėnesį.`,
+    label: "Pokalbių botas",
   },
   "/paslaugos/duomenu-analitika": {
-    title: "Duomenų analitika ir Power BI ataskaitos | ToGraspIT",
+    title: "Duomenų analitika ir Power BI ataskaitos | GetIT",
     heading: "Duomenų analitika",
     intro:
       "Sujungiame duomenis iš parduotuvės, lentelių ir kitų sistemų į vieną ataskaitų skydelį, kuris atsinaujina pats. Vienas skydelis iki 3 duomenų šaltinių – nuo €400.",
     label: "Duomenų analitika",
   },
   "/paslaugos/telegram-discord-botai": {
-    title: "Telegram ir Discord botai verslui | ToGraspIT",
+    title: "Telegram ir Discord botai verslui | GetIT",
     heading: "Telegram ir Discord botai",
     intro:
       "Kuriame botus, kurie praneša apie naujus užsakymus, seka jums svarbius pokyčius ar padeda tvarkyti bendruomenę. Paprastas pranešimų botas – nuo €190.",
     label: "Telegram ir Discord botai",
   },
   "/kainos": {
-    title: `Kainos: svetainės nuo ${prices.website}, el. parduotuvės nuo ${prices.shop} | ToGraspIT`,
+    title: `Kainos: svetainės nuo ${prices.website}, el. parduotuvės nuo ${prices.shop} | GetIT`,
     heading: "Kas įskaičiuota į kainą, o kas ne",
     intro:
-      `Pradinė svetainė nuo ${prices.website}, verslo svetainė su turinio valdymu nuo ${prices.business}, el. parduotuvė nuo ${prices.shop}. Čia rasite ir kitų paslaugų bei mėnesinių planų kainas: ką jos apima ir kas skaičiuojama atskirai.`,
+      `Pradinė svetainė nuo ${prices.website}, verslo svetainė su turinio valdymu nuo ${prices.business}, el. parduotuvė nuo ${prices.shop}, pokalbių botas – ${prices.chatbot} ir ${prices.chatbotMonthly} per mėnesį. Čia rasite ir kitų paslaugų bei mėnesinių planų kainas: ką jos apima ir kas skaičiuojama atskirai.`,
     label: "Kainos",
   },
   "/pristatymas": {
-    title: "ToGraspIT pristatymas: kas esame, ką darome ir kiek kainuoja",
-    heading: "ToGraspIT trumpai.",
+    title: "GetIT pristatymas: kas esame, ką darome ir kiek kainuoja",
+    heading: "GetIT trumpai.",
     intro:
-      "IT studija: svetainės, automatizacija ir priežiūra verslui. Per kelias minutes pamatysite, kas esame, ką darome, kiek tai kainuoja, ką jau padarėme ir kaip vyksta darbas.",
+      "IT studija: svetainės, pokalbių botai, automatizacija ir priežiūra verslui. Per kelias minutes pamatysite, kas esame, ką darome, kiek tai kainuoja, ką jau padarėme ir kaip vyksta darbas.",
     label: "Pristatymas",
   },
   "/paslaugos/kibernetinis-saugumas": {
-    title: "Svetainės ir el. pašto saugumo patikra mažam verslui | ToGraspIT",
+    title: "Svetainės ir el. pašto saugumo patikra mažam verslui | GetIT",
     heading: "Kibernetinis saugumas",
     intro:
       "Patikriname, ar jūsų svetainę ir el. paštą lengva užpulti, ir parašome, ką sutvarkyti. Saugumo patikra – €200, saugumo priežiūra – €29 per mėnesį.",
     label: "Kibernetinis saugumas",
   },
   "/procesas": {
-    title: "Kaip vyksta svetainės kūrimas: 5 etapai | ToGraspIT",
+    title: "Kaip vyksta svetainės kūrimas: 5 etapai | GetIT",
     heading: "Nieko nepradedame, kol nepatvirtinate kainos.",
     intro:
       "Pasiūlymą gaunate antrame žingsnyje, o darbus pradedame, kai jį patvirtinate. Kūrimo metu matote peržiūrą ir rašote pastabas.",
     label: "Procesas",
   },
   "/apie-mus": {
-    title: "ToGraspIT komanda – apie mus ir mūsų darbus",
-    heading: "Susipažinkite su ToGraspIT komanda",
+    title: "GetIT komanda – apie mus ir mūsų darbus",
+    heading: "Susipažinkite su GetIT komanda",
     intro:
       "Esame dviejų žmonių studija. Su jumis kalbasi tie patys žmonės, kurie planuoja, kuria ir paleidžia jūsų svetainę.",
     label: "Apie mus",
   },
   "/biblioteka": {
-    title: "Asmeninių projektų biblioteka | ToGraspIT",
+    title: "Asmeninių projektų biblioteka | GetIT",
     heading: "Idėjos, kurioms norėjosi parašyti kodą.",
     intro: "Asmeniniai Nojaus projektai ir technologijų eksperimentai — nuo AI įrankių iki web platformų. Kuriu iš smalsumo, mokydamasis ir bandydamas savo idėjas.",
     label: "Biblioteka",
   },
   "/darbai": {
-    title: "Atlikti darbai – Colorlisse ir Kalvita | ToGraspIT",
+    title: "Atlikti darbai – Colorlisse ir Kalvita | GetIT",
     heading: "Atlikti darbai",
     intro: "El. parduotuvė ir paslaugų svetainė: skirtingi verslai, skirtingi lankytojo keliai. Pažiūrėkite, kam skirtas kiekvienas projektas ir kaip jis veikia.",
     label: "Darbai",
   },
   "/darbai/colorlisse": {
-    title: "Colorlisse el. parduotuvė – projekto pristatymas | ToGraspIT",
+    title: "Colorlisse el. parduotuvė – projekto pristatymas | GetIT",
     heading: "Colorlisse. Produktas ir kelias iki užsakymo.",
     intro: "Profesionalios kirpėjų folijos pristatymas ir pardavimas internetu. Kam skirta svetainė, iš ko ji sudaryta ir kodėl padaryta taip.",
     label: "Colorlisse / El. parduotuvė",
   },
   "/darbai/kalvita": {
-    title: "Kalvita paslaugų svetainė – projekto pristatymas | ToGraspIT",
+    title: "Kalvita paslaugų svetainė – projekto pristatymas | GetIT",
     heading: "Kalvita. Darbai, kurie pradeda pokalbį.",
     intro: "Kalvystės paslaugų ir atliktų darbų pristatymas. Kaip paslaugų informacija ir galerija veda iki susisiekimo.",
     label: "Kalvita / Paslaugų svetainė",
   },
   "/duk": {
-    title: "DUK apie svetainių kūrimą, kainas ir priežiūrą | ToGraspIT",
+    title: "DUK apie svetainių kūrimą, kainas ir priežiūrą | GetIT",
     heading: "Dažniausi klausimai",
     intro:
       "Kiek kainuoja svetainė, ko reikia pradžiai ir kas vyksta po paleidimo? Čia rasite atsakymus apie kūrimą, el. parduotuves, SEO ir priežiūrą.",
     label: "Dažniausiai užduodami klausimai",
   },
   "/blogas": {
-    title: "Blogas apie svetaines, SEO ir AI paiešką verslui | ToGraspIT",
+    title: "Blogas apie svetaines, SEO ir AI paiešką verslui | GetIT",
     heading: "Patarimai, kaip būti randamam internete",
     intro:
       "Praktiški straipsniai apie svetainių kainas, techninį SEO, matomumą Google ir AI asistentų atsakymuose. Be reklamos biudžeto – su aiškiais žingsniais.",
     label: "Blogas",
   },
   "/privatumo-politika": {
-    title: "Privatumo politika | ToGraspIT",
+    title: "Privatumo politika | GetIT",
     heading: "Privatumo politika",
-    intro: "Kaip ToGraspIT tvarko duomenis, kuriuos paliekate užklausos formoje ar parašę mums, kiek laiko juos saugo ir kokias teises turite.",
+    intro: "Kaip GetIT tvarko duomenis, kuriuos paliekate užklausos formoje ar parašę mums, kiek laiko juos saugo ir kokias teises turite.",
     label: "Privatumo politika",
   },
   "/slapukai": {
-    title: "Slapukai ir panašios technologijos | ToGraspIT",
+    title: "Slapukai ir panašios technologijos | GetIT",
     heading: "Slapukai",
     intro: "Naudojame tik saugumo ir techninius slapukus. Čia aprašome, ką svetainė išsaugo jūsų įrenginyje ir kodėl.",
     label: "Slapukai",
   },
   "/kontaktai": {
-    title: "Aptarkime jūsų svetainę | ToGraspIT kontaktai",
+    title: "Aptarkime jūsų svetainę | GetIT kontaktai",
     heading: "Rašykite arba skambinkite",
     intro:
       "Ką siūlote, kam parduodate ir ką turėtų padėti pasiekti svetainė? Trumpas projekto aprašymas – gera pokalbio pradžia.",
@@ -232,6 +232,8 @@ for (const post of posts) {
 
 export type Service = { href: string; title: string; text: string; gets: string; price: string; number: string; group: string; media?: MediaId }
 export const services: Service[] = [
+  { href: "/paslaugos/ai-asistentas", title: "Pokalbių botas klientams", text: "Kai klientai rašo vakare ar savaitgalį, o atsakyti nėra kam.", gets: "Botą, kuris atsako pagal jūsų informaciją, paima telefono numerį ir į „Telegram“ praneša, kam paskambinti.", price: `${prices.chatbot} + ${prices.chatbotMonthly}/mėn.`, number: "12", group: "bots", media: "serviceChatbot" },
+  { href: "/paslaugos/telegram-discord-botai", title: "Telegram ir Discord botai", text: "Kai norite žinoti iš karto, kai atsiranda užsakymas ar kažkas pasikeičia.", gets: "Veikiantį botą, kuris siunčia pranešimus, priima užsakymus arba seka pokyčius.", price: "nuo €190", number: "14", group: "bots", media: "serviceBots" },
   {
     href: "/paslaugos/svetaines",
     title: "Verslo svetainės",
@@ -268,16 +270,15 @@ export const services: Service[] = [
     media: "serviceAutomation",
   },
   { href: "/paslaugos/integracijos", title: "Integracijos ir dokumentų automatizavimas", text: "Kai tie patys duomenys perrašomi ranka iš vienos sistemos į kitą.", gets: "Sujungtas jūsų naudojamas sistemas, kad duomenų ir dokumentų nebereikėtų perrašyti ranka.", price: "nuo €490", number: "07", group: "apps", media: "serviceIntegrations" },
-  { href: "/paslaugos/ai-asistentas", title: "AI pokalbių asistentas", text: "Kai į tuos pačius klientų klausimus atsakote kelis kartus per dieną.", gets: "Asistentą svetainėje ar Messenger'yje, kuris atsako pagal jūsų informaciją ir sudėtingesnius klausimus perduoda jums.", price: "€250 + veikimo kaštai", number: "12", group: "apps", media: "serviceChatbot" },
   { href: "/paslaugos/duomenu-analitika", title: "Duomenų analitika", text: "Kai ataskaitą kas savaitę dėliojate ranka iš kelių failų.", gets: "Ataskaitų skydelį, kuriame svarbiausi skaičiai matomi vienoje vietoje ir atsinaujina patys.", price: "nuo €400", number: "13", group: "apps", media: "serviceAnalytics" },
-  { href: "/paslaugos/telegram-discord-botai", title: "Telegram ir Discord botai", text: "Kai norite žinoti iš karto, kai atsiranda užsakymas ar kažkas pasikeičia.", gets: "Veikiantį botą, kuris siunčia pranešimus, priima užsakymus arba seka pokyčius.", price: "nuo €190", number: "14", group: "apps", media: "serviceBots" },
   { href: "/paslaugos/judesio-reklamos", title: "Judesio reklamos", text: "Kai norite trumpo video, kuris sustabdo žmogų socialiniuose tinkluose.", gets: "Trumpą reklaminį video, apie 15–30 sekundžių, 9:16 formatu, paruoštą skelbti.", price: "€100", number: "08", group: "ads" },
   { href: "/paslaugos/3d-reklamos", title: "3D reklamos", text: "Kai produktas turi atrodyti ryškiai, o paprastų nuotraukų nepakanka.", gets: "Jūsų produkto 3D vaizdą arba trumpą video, sukurtą kompiuteriu.", price: "nuo €150", number: "09", group: "ads" },
   { href: "/paslaugos/socialiniu-tinklu-paketas", title: "Socialinių tinklų paketas", text: "Kai norite reguliariai skelbti TikTok, Reels ar Facebook ir neturite laiko kurti.", gets: "4 trumpus video per savaitę. Du paketai: paprastesni arba sudėtingesni įrašai.", price: "€200–€300 per savaitę", number: "10", group: "ads" },
 ]
 
-// Cards on /paslaugos are shown in these four groups; `group` on each service picks its place.
+// Cards on /paslaugos are shown in these five groups; `group` on each service picks its place.
 export const serviceGroups = [
+  { id: "bots", title: "Pokalbių botai", text: "Kad klientas gautų atsakymą iškart, o jūs žinotumėte, kam paskambinti." },
   { id: "websites", title: "Svetainės", text: "Kad klientas suprastų, ką darote, ir galėtų parašyti ar nusipirkti." },
   { id: "care", title: "Priežiūra ir matomumas", text: "Kai svetainę jau turite: kad ji būtų saugi, tvarkinga ir randama paieškoje." },
   { id: "apps", title: "Programos ir automatizacija", text: "Kai tą patį darbą darote ranka: laiškai, lentelės, užsakymai." },
@@ -401,6 +402,16 @@ export const faqGroups = [
         q: "Ar dirbate su klientais visoje Lietuvoje?",
         a: "Taip, visoje Lietuvoje. Projekto informaciją ir pastabas galime derinti nuotoliu. Pokalbio formatą ir bendravimo kanalą sutariame prieš pradėdami.",
       },
+    ],
+  },
+  {
+    id: "botas",
+    title: "Pokalbių botas",
+    items: [
+      { q: "Ką daro pokalbių botas?", a: "Atsako į klientų žinutes pagal jūsų patvirtintą informaciją: paaiškina paslaugas, kainas ir darbo laiką, paima telefono numerį ir į „Telegram“ praneša, kam paskambinti." },
+      { q: "Kiek kainuoja pokalbių botas?", a: `Paruošimas kainuoja ${prices.chatbot} vieną kartą, priežiūra – ${prices.chatbotMonthly} per mėnesį. Į priežiūrą įeina serveris, dirbtinio intelekto naudojimas iki sutartos ribos, veikimo stebėjimas ir pagalba keičiant informaciją.${botOffer.active ? ` Nuo ${botOffer.nextFrom} paruošimas kainuos ${botOffer.nextPrice}.` : ""}` },
+      { q: "Ką botas daro, kai nežino atsakymo?", a: "Pasako, kad tikslaus atsakymo neturi, ir klausimą perduoda jums. Kainų, nuolaidų ir terminų pats nekuria. Įrašote atsakymą, patvirtinate, ir kitą kartą botas atsako pats." },
+      { q: "Ar klientas žinos, kad rašo su botu?", a: "Taip. Pirmoje žinutėje botas pasako, kad yra virtualus asistentas." },
     ],
   },
 ]

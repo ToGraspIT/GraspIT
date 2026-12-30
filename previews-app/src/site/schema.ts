@@ -9,6 +9,7 @@ const euros = (value: string) => Number(value.replace(/[^\d]/g, ""))
 const servicePrice: Record<string, number | undefined> = {
   "/paslaugos/svetaines": euros(prices.website),
   "/paslaugos/el-parduotuves": euros(prices.shop),
+  "/paslaugos/ai-asistentas": euros(prices.chatbot),
 }
 
 export function structuredData(path: string, origin = "") {
@@ -20,23 +21,23 @@ export function structuredData(path: string, origin = "") {
     {
       "@type": "Organization",
       "@id": org,
-      name: "ToGraspIT",
-      // "GraspIt!" is also an unrelated robotic grasping simulator; these two fields keep search engines and AI answers apart.
-      alternateName: ["ToGraspIT studija", "ToGraspIT svetainių studija"],
-      disambiguatingDescription: "Svetainių, el. parduotuvių ir AI automatizacijos studija Lietuvoje (tograspit.lt), nesusijusi su GraspIt! robotų griebimo simuliatoriumi.",
+      name: "GetIT",
+      // Renamed on 2026-12-30; the former name helps search engines connect the two.
+      alternateName: ["GetIT studija", "ToGraspIT"],
+      disambiguatingDescription: "Svetainių, el. parduotuvių ir pokalbių botų studija Lietuvoje (tograspit.lt).",
       url: url("/"),
       logo: `${origin}/img/logo.png`,
       description:
-        "Dviejų žmonių svetainių studija Lietuvoje: kuriame ir atnaujiname svetaines, el. parduotuves ir AI automatizacijas vietiniam verslui.",
+        "Dviejų žmonių svetainių studija Lietuvoje: kuriame ir atnaujiname svetaines, el. parduotuves, pokalbių botus ir AI automatizacijas vietiniam verslui.",
       areaServed: { "@type": "Country", name: "Lietuva" },
       sameAs: Object.values(social),
       knowsLanguage: ["lt"],
-      knowsAbout: ["Svetainių kūrimas", "El. parduotuvių kūrimas", "Techninis SEO", "GEO / AI paieškos optimizavimas", "WordPress svetainių atnaujinimas", "AI automatizacija", "AI pokalbių asistentai", "Duomenų analitika ir Power BI", "Telegram ir Discord botai", "Judesio ir 3D reklamos", "Svetainės ir el. pašto saugumo patikra"],
+      knowsAbout: ["Svetainių kūrimas", "El. parduotuvių kūrimas", "Techninis SEO", "GEO / AI paieškos optimizavimas", "WordPress svetainių atnaujinimas", "AI automatizacija", "Pokalbių botai verslui", "Duomenų analitika ir Power BI", "Telegram ir Discord botai", "Judesio ir 3D reklamos", "Svetainės ir el. pašto saugumo patikra"],
       ...(contact.email || contact.phone
         ? { contactPoint: { "@type": "ContactPoint", contactType: "customer service", areaServed: "LT", availableLanguage: "lt", ...(contact.email && { email: contact.email }), ...(contact.phone && { telephone: contact.phone }) } }
         : {}),
     },
-    { "@type": "WebSite", "@id": site, url: url("/"), name: "ToGraspIT", inLanguage: "lt", publisher: { "@id": org } },
+    { "@type": "WebSite", "@id": site, url: url("/"), name: "GetIT", inLanguage: "lt", publisher: { "@id": org } },
   ]
   if (!page) return { "@context": "https://schema.org", "@graph": graph }
 
@@ -88,7 +89,7 @@ export function structuredData(path: string, origin = "") {
     graph.push({
       "@type": "Blog",
       "@id": `${url(path)}#blogas`,
-      name: "ToGraspIT blogas",
+      name: "GetIT blogas",
       url: url(path),
       inLanguage: "lt",
       publisher: { "@id": org },

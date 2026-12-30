@@ -1,5 +1,5 @@
 import { allFaq } from "./content"
-import { prices, pricingPackages } from "./pricing"
+import { botOffer, prices, pricingPackages } from "./pricing"
 
 export type ServiceKind = "websites" | "shop" | "redesign" | "ai" | "apps" | "seo" | "motion" | "ads3d" | "social" | "integrations" | "geo" | "chatbot" | "analytics" | "bots" | "security"
 
@@ -12,7 +12,7 @@ export type Detail = {
   gets: [label: string, text: string][]
   packages?: { name: string; price: string; text: string }[]
   fit: { eyebrow: string; heading: string; items: { title: string; text: string; example: string }[] }
-  included: { items: string[]; note: string }
+  included: { items: string[]; note: string; heading?: string }
   faq: { heading: string; items: { q: string; a: string }[] }
   questions: { label: string; line: string; placeholder?: string; options?: string[]; long?: boolean }[]
 }
@@ -320,29 +320,34 @@ export const details: Record<ServiceKind, Detail> = {
   },
   chatbot: {
     id: "chatbot",
-    service: "AI pokalbių asistentas",
-    plain: { what: "Tai pokalbių langelis jūsų svetainėje arba „Messenger“. Klientas parašo klausimą ir iš karto gauna atsakymą pagal jūsų pateiktą informaciją. Sudėtingesnius klausimus asistentas perduoda jums.", example: "Vakare klientas klausia, ar dirbate šeštadienį. Asistentas atsako iš karto, nors jūs jau nebedirbate." },
-    gets: [["Ką gaunate", "Pokalbių asistentą svetainėje arba Messenger'yje, kuris atsako į klientų klausimus pagal jūsų pateiktą informaciją."], ["Ką darote jūs", "Atsiunčiate kainas, paslaugų aprašymus ir dažniausius klausimus, o paskui peržiūrite asistento atsakymus."], ["Ko kainoje nėra", "AI paslaugų tiekėjų mokesčių už naudojimą: jie priklauso nuo pokalbių kiekio ir vertinami atskirai."]],
-    fit: { eyebrow: "Kam tinka", heading: "„Į tuos pačius klausimus atsakome kelis kartus per dieną.“", items: [
-      { title: "Tie patys klausimai", text: "Darbo laikas, kainos, pristatymas, ar turite prekę. Asistentas atsako iš karto, net vakare.", example: "Pavyzdys: „ar dirbate šeštadienį?“" },
-      { title: "Klientas nelaukia atsakymo", text: "Jei atsakymas ateina rytoj, žmogus jau parašė kitiems. Asistentas atsako tuoj pat ir surenka kontaktą.", example: "Sudėtingesnį klausimą perduoda jums." },
-      { title: "Atsakymai turi būti tikslūs", text: "Asistentas remiasi tik jūsų pateikta informacija. Ko nežino, to nesugalvoja, o pasiūlo susisiekti su jumis.", example: "Prieš paleidimą kartu patikriname atsakymus." },
+    service: "AI pokalbių botas",
+    plain: { what: "Tai pagalbininkas, kuris atsako į jūsų klientų žinutes. Jis paaiškina, ką darote ir kiek tai kainuoja, paklausia, ko žmogui reikia, paima telefono numerį ir praneša jums. Informaciją jam duodate ir tvirtinate jūs.", example: "Šeštadienio vakaras. Klientas klausia, ar atvažiuojate į jo miestą. Botas atsako iškart ir paima numerį, o jūs ryte jau žinote, kam skambinti." },
+    gets: [["Ką gaunate", "Veikiantį botą, kuris atsako klientams, renka numerius ir praneša, kam paskambinti."], ["Ką darote jūs", "Atsakote į klausimus apie paslaugas, kainas ir darbo laiką, o prieš įjungiant peržiūrite boto atsakymus."], ["Kiek užtrunka", "Priklauso nuo „Meta“ leidimo jūsų puslapiui: jis peržiūrimas iki kelių savaičių. Botą per tą laiką paruošiame ir išbandome."], ["Ko kainoje nėra", "Papildomų kanalų: „Instagram“, „WhatsApp“ ar svetainės pokalbių langelio. Jų kainą pasakome iš anksto."]],
+    fit: { eyebrow: "Kam tinka", heading: "Kai klausimai kartojasi, o atsakyti ne visada yra kam.", items: [
+      { title: "Montavimas ir remontas", text: "Kiek maždaug kainuoja, ar atvažiuojate į mano miestą, kada galite pamatuoti. Kol esate ant kopėčių, atsako botas.", example: "Toks botas jau atsako žaliuzių ir roletų įmonės klientams." },
+      { title: "Autoservisai ir grožis", text: "Ar taisote tokį gedimą, kada priimate, kaip pasiruošti procedūrai, kur esate.", example: "Botas paima numerį, laiką suderinate jūs." },
+      { title: "Prekyba ir nuoma", text: "Ar pristatote, kokios sąlygos, kiek kainuoja savaitgalis.", example: "Atsako tik tai, ką esate patvirtinę." },
     ] },
-    included: { note: "Įdiegimas – €250. AI naudojimo kaštai priklauso nuo pokalbių kiekio ir skaičiuojami atskirai.", items: [
-      "Surenkame informaciją, kuria remsis asistentas",
-      "Sutariame, į ką jis atsako pats, o ką perduoda jums",
-      "Įdiegiame svetainėje arba Messenger'yje",
-      "Prieš paleidimą patikriname atsakymus su jūsų klausimais",
-      "Paaiškiname, kaip atnaujinti informaciją",
+    included: { heading: "Kaina iš dviejų dalių.", note: "Kainą žinote prieš pradėdami. Dirbtiniam intelektui nustatote mėnesio ribą, todėl netikėtos sąskaitos nebus.", items: [
+      "Surenkame jūsų informaciją ir paruošiame botą",
+      "Išbandome jį jūsų klientų klausimais ir taisome kartu su jumis",
+      "Prijungiame prie „Messenger“ ir „Telegram“",
+      "Padedame gauti „Meta“ leidimą jūsų puslapiui",
+      "Įjungiame skydelį: laukiantys skambučio, pokalbiai ir nauji klausimai",
+      "Informaciją keičiate paprasta žinute, o pakeitimas įsigalioja tik jums patvirtinus",
     ] },
-    faq: { heading: "Apie AI pokalbių asistentą.", items: [
-      { q: "Ar asistentas gali pasakyti netiesą?", a: "Riziką mažiname: asistentas remiasi tik jūsų pateikta informacija, o ko nežino, pasiūlo susisiekti su jumis. Prieš paleidimą atsakymus patikriname kartu." },
-      { q: "Ar matysiu, ką klientai klausia?", a: "Taip, jei taip sutariame. Pokalbių istorija padeda pamatyti, ko klientams trūksta svetainėje." },
-      { q: "Kiek tai kainuos?", a: "Įdiegimas kainuoja €250. AI tiekėjų mokesčiai už naudojimą skaičiuojami atskirai." },
+    packages: [
+      { name: "Paruošimas, vieną kartą", price: prices.chatbot, text: `Informacijos surinkimas, bandymai, prijungimas ir skydelis.${botOffer.active ? ` Kaina galioja iki ${botOffer.until}, nuo ${botOffer.nextFrom} – ${botOffer.nextPrice}.` : ""}` },
+      { name: "Priežiūra", price: `${prices.chatbotMonthly} per mėnesį`, text: "Serveris, dirbtinio intelekto naudojimas iki sutartos ribos, veikimo stebėjimas ir pagalba keičiant informaciją." },
+    ],
+    faq: { heading: "Apie pokalbių botą.", items: [
+      ...fromFaq("Kiek kainuoja pokalbių botas?", "Ką botas daro, kai nežino atsakymo?", "Ar klientas žinos, kad rašo su botu?"),
+      { q: "O jei noriu atsakyti pats?", a: "Tiesiog parašykite klientui. Kai į pokalbį įsitraukiate, botas nutyla. Skydelyje jį galite ir visai pristabdyti." },
+      { q: "Kaip pakeisti kainą ar darbo laiką?", a: "Parašote botui „Telegram“ paprasta žinute. Jis parodo, kas buvo ir kas bus, pasitikrina bandomaisiais klausimais ir laukia jūsų patvirtinimo." },
     ] },
     questions: [
-      { label: "Kokius klausimus klientai užduoda dažniausiai?", line: "Dažniausi klientų klausimai:", long: true, placeholder: "Pvz., kainos, darbo laikas, pristatymo terminai" },
-      { label: "Kur asistentas turėtų veikti?", line: "Kur veiktų asistentas:", options: ["Svetainėje", "Messenger", "Abiejose vietose", "Nežinau"] },
+      { label: "Kokius klausimus klientai užduoda dažniausiai?", line: "Dažniausi klientų klausimai:", long: true, placeholder: "Pvz., kainos, darbo laikas, ar atvažiuojate" },
+      { label: "Kur klientai jums rašo?", line: "Kur rašo klientai:", options: ["Messenger", "Instagram", "WhatsApp", "Svetainėje", "Keliose vietose", "Nežinau"] },
       { label: "Kiek užklausų gaunate per savaitę?", line: "Užklausų per savaitę:", options: ["Iki 20", "20–100", "Daugiau nei 100", "Nežinau"] },
     ],
   },

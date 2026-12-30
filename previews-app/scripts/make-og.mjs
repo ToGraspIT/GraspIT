@@ -42,11 +42,11 @@ await mkdir("public/og", { recursive: true })
 
 for (const [path, page] of Object.entries(pages)) {
   const home = path === "/"
-  const heading = home ? "Programos, svetainės ir automatizacija verslui." : page.heading
+  const heading = home ? "Svetainės ir pokalbių botai verslui." : page.heading
   const html = `<!doctype html><meta charset="utf-8"><style>${css}</style>
-<div class="brand"><img src="${logo}" alt="">ToGraspIT</div>
-<div><p class="eyebrow">${escape(home ? "Programos, svetainės, automatizacija" : page.label)}</p><h1>${escape(heading)}</h1></div>
-<p class="foot">Svetainės ir el. parduotuvės verslui</p>`
+<div class="brand"><img src="${logo}" alt="">GetIT</div>
+<div><p class="eyebrow">${escape(home ? "Svetainės, pokalbių botai, programos" : page.label)}</p><h1>${escape(heading)}</h1></div>
+<p class="foot">Svetainės, el. parduotuvės ir pokalbių botai</p>`
   const file = join(work, `${slug(path)}.html`)
   await writeFile(file, html)
   const out = resolve(`public/og/${slug(path)}.png`)

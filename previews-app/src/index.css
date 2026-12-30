@@ -522,3 +522,7 @@ html[data-cookie-notice] button[aria-label="Grįžti į puslapio viršų"] { dis
 
 /* Lithuanian headings: tighter than -0.01em runs the comma into the ogonek of a, e, i and u. Unlayered, so it also beats the tracking-* utilities. */
 [data-theme="bento-swiss"] :is(h1, h2, h3) { letter-spacing: -.01em; }
+
+/* Chat lines in the chatbot example appear one after another. */
+@media (prefers-reduced-motion: no-preference) { .bot-line { animation: bot-line-in .35s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) backwards; } }
+@keyframes bot-line-in { from { opacity: 0; transform: translateY(10px); } }

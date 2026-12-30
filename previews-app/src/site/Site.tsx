@@ -20,6 +20,7 @@ import { ServiceIndex } from "./ServiceIndex"
 import { PackageFinder } from "./PackageFinder"
 import { PhoneCollapse } from "./PhoneCollapse"
 import { prices } from "./pricing"
+import { BotBanner, BotPriceCard, BotShowcase, OfferBar } from "./BotOffer"
 import { PriceAnatomy } from "./PriceAnatomy"
 import { ContactBrief } from "./ContactBrief"
 import { BlogIndex, BlogPost, RelatedArticles } from "./Blog"
@@ -42,7 +43,7 @@ const linkStyle =
 function Brand() {
   return (
     <span className="font-display inline-flex items-center gap-2 text-2xl font-extrabold tracking-tight"><img src="/img/logo-96.png" alt="" width="36" height="36" className="size-9 rounded bg-background p-0.5 object-contain" />
-      <span>ToGrasp<span className="text-[var(--brand-it)]">IT</span></span>
+      <span>Get<span className="text-[var(--brand-it)]">IT</span></span>
     </span>
   )
 }
@@ -118,19 +119,24 @@ function Home() {
       <HeroBackdrop />
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
         <div className="hero-copy lg:col-span-12">
-          <p className={eyebrow}>ToGraspIT · Programos, svetainės, automatizacija</p>
-          <h1 className="mt-8 max-w-[22ch] text-[clamp(2.4rem,4.8vw,4.6rem)] font-bold leading-[1.05] tracking-[-.045em]">Kuriame programas verslams</h1>
-          <p className="mt-7 max-w-[43ch] text-lg leading-relaxed md:text-xl">Pradedame nuo pokalbio apie tai, ką šiandien darote rankomis. Kainą sakome po jo, prieš pradėdami darbą.</p>
+          <p className={eyebrow}>GetIT · Svetainės, pokalbių botai, programos</p>
+          <h1 className="mt-8 max-w-[22ch] text-[clamp(2.4rem,4.8vw,4.6rem)] font-bold leading-[1.05] tracking-[-.045em]">Svetainės ir pokalbių botai, kurie dirba už jus</h1>
+          <p className="mt-7 max-w-[43ch] text-lg leading-relaxed md:text-xl">Svetainė parodo, ką darote. Botas atsako klientams ir paima jų numerius. Kainą žinote prieš pradėdami darbą.</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href="/kontaktai/" className="hero-primary cta-glow inline-flex min-h-[52px] items-center justify-center gap-3 rounded-md px-6 py-3 font-semibold">{siteCopy.cta}<ArrowRight className="size-4" /></a>
-            <Link href="/darbai/">Peržiūrėti darbus</Link>
+            <Link href="/paslaugos/ai-asistentas/">Pamatyti botą</Link>
           </div>
           <p className="hero-price mt-6 max-w-[48ch] text-sm leading-relaxed">{siteCopy.note}</p>
-          <a href="/kainos/" className="hero-price mt-3 inline-flex min-h-11 items-center gap-3 text-sm"><span>Svetainės nuo <strong>{prices.website}</strong></span><span aria-hidden="true">·</span><span>Kainos ir sąlygos</span><ArrowRight className="size-4" /></a>
+          <a href="/kainos/" className="hero-price mt-3 inline-flex min-h-11 items-center gap-3 text-sm"><span>Svetainės nuo <strong>{prices.website}</strong></span><span aria-hidden="true">·</span><span>Pokalbių botas <strong>{prices.chatbot}</strong></span><span aria-hidden="true" className="max-sm:hidden">·</span><span className="max-sm:hidden">Visos kainos</span><ArrowRight className="size-4" /></a>
         </div>
       </div>
     </section>
     <TrustStrip />
+    <BotShowcase home />
+    <section className="bg-foreground py-16 text-white md:py-20" aria-labelledby="bot-price-heading"><div className={`${wrap} grid items-center gap-10 lg:grid-cols-2`}>
+      <div><p className={eyebrow}>Kiek tai kainuoja</p><h2 id="bot-price-heading" className={`${heading} mt-5 max-w-[16ch]`}>Botas, kurio kaina aiški iš karto.</h2><p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/85">Vieną kartą sumokate už paruošimą, tada už priežiūrą kas mėnesį. Prieš įjungiant kartu patikriname, kaip botas atsako jūsų klientų klausimais.</p></div>
+      <BotPriceCard link />
+    </div></section>
     <Section number="01" label="Paslaugos" title="Pradėkite nuo tos paslaugos, kurios labiausiai trūksta." sand>
       <div className="grid gap-6 md:grid-cols-2">
         {cards.map((item, i) => <article key={item.title} className="lift flex flex-col overflow-hidden rounded-lg border border-foreground/20 bg-background">
@@ -156,9 +162,9 @@ function Home() {
     <Testimonials />
     <PhoneCollapse title="Nuo pirmo įspūdžio iki užklausos."><StructureExplorer /></PhoneCollapse>
     <StudioScene />
-    <Section number="04" label="Apie mus" title="Kas kuria ToGraspIT?">
+    <Section number="04" label="Apie mus" title="Kas kuria GetIT?">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-        <img src="/img/team/team-professional.webp" alt="Abu ToGraspIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
+        <img src="/img/team/team-professional.webp" alt="Abu GetIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
         <div className="lg:col-span-8">
           <p className="max-w-[30ch] text-3xl leading-snug font-semibold tracking-tight">Esame dviejų žmonių komanda. Su jumis kalbasi tie, kurie ir kuria.</p>
           <div className="mt-7"><Link href="/apie-mus/">Susipažinkite su mumis</Link></div>
@@ -185,6 +191,7 @@ function PriceAnatomySection({ number, sand = true }: { number: string; sand?: b
 function Pricing() {
   return (
     <>
+    <BotBanner />
     <PriceAnatomySection number="01" />
     <section className="pt-16 md:pt-24">
       <div className={`${wrap} grid gap-8 md:grid-cols-2`}>
@@ -258,7 +265,7 @@ const serviceTitles: Record<ServiceKind, string> = {
   social: "Reguliarus turinys be jūsų kūrimo darbo.",
   integrations: "Duomenys keliauja patys.",
   geo: "Sužinokite, ką AI sako apie jūsų verslą.",
-  chatbot: "Atsakymas klientui iš karto, net vakare.",
+  chatbot: "Ne tik atsako. Dar ir praneša, kam skambinti.",
   analytics: "Svarbiausi skaičiai vienoje vietoje.",
   bots: "Pranešimai ir užduotys ten, kur jau bendraujate.",
   security: "Sumažiname dažniausias rizikas.",
@@ -320,9 +327,12 @@ const serviceRows: Record<ServiceKind, string[][]> = {
     ["Ką keisti", "Pateikiame darbų sąrašą svetainei ir šaltiniams, kuriais remiasi AI."],
   ],
   chatbot: [
-    ["Jūsų informacija", "Asistentas remiasi tik jūsų kainomis, paslaugomis ir atsakymais."],
-    ["Perdavimas žmogui", "Ko nežino, nesugalvoja: pasiūlo susisiekti ir surenka kontaktą."],
-    ["Patikra prieš paleidimą", "Kartu peržiūrime atsakymus į tikrus klientų klausimus."],
+    ["Atsako klientams", "Remiasi tik jūsų patvirtinta informacija. Atsako į žinutes ir klausimus komentaruose."],
+    ["Paima numerį", "Į „Telegram“ gaunate numerį, miestą ir ko žmogui reikia. Kas rytą botas primena, kas dar laukia skambučio."],
+    ["Mokosi iš klientų", "Naujus klausimus surašo skydelyje. Įrašote atsakymą, patvirtinate, ir nuo tada atsako pats."],
+    ["Perduoda jums", "Skundus ir tai, ko nežino, iškart perduoda žmogui. Kai parašote patys, botas nutyla."],
+    ["Klauso jūsų", "Pasikeitė kaina ar darbo laikas? Parašote žinutę, ir botas laukia jūsų patvirtinimo."],
+    ["Turi ribas", "Nustatote toną ir kiek daugiausia per mėnesį išleisti dirbtiniam intelektui. Bet kada galite pristabdyti."],
   ],
   analytics: [
     ["Duomenys iš kelių vietų", "Sujungiame parduotuvę, lenteles ir kitas sistemas."],
@@ -379,7 +389,7 @@ function Services({ path }: { path: string }) {
     : "websites"
   const current = services.find((service) => service.href === path)
   const slot = current?.media
-  const related = services.filter((service) => service.group === current?.group && service !== current)
+  const related = services.filter((service) => service !== current && (service.group === current?.group || (current?.group === "bots" && ["/paslaugos/svetaines", "/paslaugos/ai-agentai", "/paslaugos/integracijos"].includes(service.href))))
   const rows = serviceRows[kind]
   return (
     <>
@@ -392,6 +402,7 @@ function Services({ path }: { path: string }) {
           </div>
         </div>
       </Section>
+      {kind === "chatbot" && <><BotShowcase /><section className="py-16 md:py-20" aria-labelledby="bot-price-heading"><div className={`${wrap} grid items-center gap-10 lg:grid-cols-2`}><div><h2 id="bot-price-heading" className={`${heading} max-w-[16ch]`}>Pradžia ir priežiūra. Daugiau dalių nėra.</h2><p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">Prijungimas prie „Messenger“ ir „Telegram“ įskaičiuotas. Papildomų kanalų kainą pasakome iš anksto.</p></div><BotPriceCard /></div></section></>}
       <Section number="02" label="Sprendimo dalys" title={serviceTitles[kind]} sand>
         {slot && hasMedia(slot) && <Media id={slot} className="mb-10" />}
         <div className="grid gap-8 md:grid-cols-3">
@@ -466,10 +477,10 @@ function Pitch() {
   return <>
     <Section number="01" label="Kas esame" title="Dviejų žmonių IT studija.">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-        <img src="/img/team/team-professional.webp" alt="Abu ToGraspIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
+        <img src="/img/team/team-professional.webp" alt="Abu GetIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
         <div className="lg:col-span-8">
           <p className="max-w-[30ch] text-3xl leading-snug font-semibold tracking-tight">Esame dviejų žmonių komanda. Su jumis kalbasi tie, kurie ir kuria.</p>
-          <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-muted-foreground">Kuriame svetaines, automatizuojame pasikartojantį darbą ir prižiūrime tai, kas jau veikia. Kainą pasakome prieš darbą, o paleidę perduodame jums kodą ir turinį.</p>
+          <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-muted-foreground">Kuriame svetaines ir pokalbių botus, automatizuojame pasikartojantį darbą ir prižiūrime tai, kas jau veikia. Kainą pasakome prieš darbą, o paleidę perduodame jums kodą ir turinį.</p>
           <div className="mt-7"><Link href="/apie-mus/">Susipažinkite su mumis</Link></div>
         </div>
       </div>
@@ -586,11 +597,11 @@ export function Site({ path = "/" }: { path?: string }) {
   const photo = pageBackdrops[path]
   useEffect(() => {
     document.documentElement.lang = "lt"
-    document.title = page?.title ?? "Puslapis nerastas | ToGraspIT"
+    document.title = page?.title ?? "Puslapis nerastas | GetIT"
     const description = document.querySelector('meta[name="description"]')
     description?.setAttribute(
       "content",
-      page?.intro ?? "Šis puslapis nerastas. Grįžkite į ToGraspIT pradžią."
+      page?.intro ?? "Šis puslapis nerastas. Grįžkite į GetIT pradžią."
     )
   }, [page])
   return (
@@ -603,15 +614,15 @@ export function Site({ path = "/" }: { path?: string }) {
       </a>
       <div className="bg-foreground text-background">
         <div
-          className={`${wrap} flex min-h-9 items-center justify-between gap-4 py-2 text-xs`}
+          className={`${wrap} flex items-center justify-between gap-4 text-sm`}
         >
-          <span>Svetainės ir el. parduotuvės verslui</span>
-          <span>Nepriklausoma studija · LT</span>
+          <OfferBar />
+          <span className="max-md:hidden">Svetainės, el. parduotuvės ir pokalbių botai</span>
         </div>
       </div>
       <header data-hidden={navHidden && !menu ? "true" : undefined} className="site-header sticky top-0 z-40 border-b border-foreground bg-background/95 backdrop-blur">
         <div className={`${wrap} flex h-20 items-center justify-between gap-4 whitespace-nowrap`}>
-          <a href="/" aria-label="ToGraspIT – pradžia">
+          <a href="/" aria-label="GetIT – pradžia">
             <Brand />
           </a>
           <nav
@@ -783,6 +794,7 @@ export function Site({ path = "/" }: { path?: string }) {
             )}
           </>
         )}
+        {(["/duk", "/procesas", "/darbai", "/blogas", "/paslaugos", "/apie-mus"].includes(path) || path.startsWith("/blogas/") || (path.startsWith("/paslaugos/") && path !== "/paslaugos/ai-asistentas")) && <BotBanner />}
         {page && ["/paslaugos", "/kainos", "/duk", "/procesas", "/darbai"].some((p) => path === p || path.startsWith(p + "/")) && !path.startsWith("/darbai/") && <RelatedArticles path={path} />}
         {path !== "/kontaktai" && path !== "/pristatymas" && (
           <section className={`${band} bg-[var(--signal)] text-white`}>

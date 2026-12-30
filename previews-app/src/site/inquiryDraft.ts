@@ -1,4 +1,4 @@
-export const inquiryServices: Record<string, string> = { website: "Svetainė", shop: "El. parduotuvė", redesign: "Svetainės atnaujinimas", automation: "AI automatizacija", apps: "Programa", integrations: "Integracijos", seo: "SEO ir priežiūra", motion: "Judesio reklama", ads3d: "3D reklama", social: "Socialinių tinklų paketas", geo: "AI matomumas", chatbot: "AI pokalbių asistentas", analytics: "Duomenų analitika", bots: "Telegram ir Discord botai", security: "Kibernetinis saugumas" }
+export const inquiryServices: Record<string, string> = { website: "Svetainė", shop: "El. parduotuvė", redesign: "Svetainės atnaujinimas", automation: "AI automatizacija", apps: "Programa", integrations: "Integracijos", seo: "SEO ir priežiūra", motion: "Judesio reklama", ads3d: "3D reklama", social: "Socialinių tinklų paketas", geo: "AI matomumas", chatbot: "AI pokalbių botas", analytics: "Duomenų analitika", bots: "Telegram ir Discord botai", security: "Kibernetinis saugumas" }
 // Websites ask about content; every other service asks whether the task is already clear.
 export const contentNeeds = ["website", "shop", "redesign"]
 const preparationLabels: Record<string, string> = { all: "Turiu tekstus ir nuotraukas", some: "Turiu dalį turinio", none: "Turinio dar neturiu", clear: "Žinau konkrečią užduotį", several: "Turiu kelias idėjas", explore: "Noriu išsiaiškinti galimybes" }
@@ -8,7 +8,8 @@ export function completeInquiry(answers: string[]) {
   return Boolean(Object.hasOwn(inquiryServices, need) && (!contentNeeds.includes(need) ? ["clear", "several", "explore"] : ["all", "some", "none"]).includes(preparation) && Object.hasOwn(timingLabels, timing))
 }
 export function inquirySummary(answers: string[]) {
-  return [inquiryServices[answers[0]], preparationLabels[answers[1]], timingLabels[answers[2]]].filter(Boolean)
+  const chatbotLabels: Record<string, string> = { clear: "Klientai rašo per „Messenger“", several: "Klientai rašo keliose vietose", explore: "Dar nežinau, kur reikia boto" }
+  return [inquiryServices[answers[0]], (answers[0] === "chatbot" ? chatbotLabels : preparationLabels)[answers[1]], timingLabels[answers[2]]].filter(Boolean)
 }
 export function draftInquiry(answers: string[], context: { example?: string; package?: string } = {}) {
   if (!completeInquiry(answers)) return ""
@@ -25,7 +26,7 @@ export function draftInquiry(answers: string[], context: { example?: string; pac
     ads3d: "Sveiki, norėčiau aptarti 3D reklamą savo produktui.",
     social: "Sveiki, norėčiau aptarti socialinių tinklų paketą: trumpus video, kuriuos galėtume skelbti reguliariai.",
     geo: "Sveiki, norėčiau sužinoti, ar ChatGPT ir kiti AI asistentai mini mūsų verslą, ir ką verta pakeisti, kad būtume matomi.",
-    chatbot: "Sveiki, norėčiau aptarti AI pokalbių asistentą, kuris atsakytų į dažnus klientų klausimus.",
+    chatbot: "Sveiki, norėčiau aptarti pokalbių botą, kuris atsakytų mano klientams ir paimtų jų telefono numerius.",
     analytics: "Sveiki, norėčiau aptarti duomenų analitiką: ataskaitų skydelį, kuriame svarbiausi skaičiai būtų vienoje vietoje.",
     bots: "Sveiki, norėčiau aptarti Telegram ar Discord botą savo darbui.",
     security: "Sveiki, norėčiau, kad patikrintumėte mūsų svetainės ir el. pašto saugumą ir pasakytumėte, ką sutvarkyti.",
@@ -38,6 +39,8 @@ export function draftInquiry(answers: string[], context: { example?: string; pac
     several: "Turiu kelias idėjas. Norėčiau pagalbos pasirenkant vieną užduotį, nuo kurios verta pradėti.",
     explore: "Konkretaus sprendimo dar nežinau. Norėčiau išsiaiškinti galimybes ir pradėti nuo aiškiai apibrėžtos užduoties.",
   }
+  // The chatbot question asks where clients write, so its three answers read differently.
+  if (need === "chatbot") Object.assign(prep, { clear: "Klientai dažniausiai rašo per „Messenger“.", several: "Klientai rašo keliose vietose, todėl norėčiau aptarti, nuo ko pradėti.", explore: "Dar nežinau, kur botas būtų naudingiausias. Norėčiau pasitarti." })
   const time: Record<string, string> = { soon: "Darbus norėčiau pradėti per artimiausias kelias savaites, jei turėtumėte galimybę.", later: "Darbus norėčiau pradėti per artimiausius kelis mėnesius.", unsure: "Konkrečios pradžios datos dar neturiu — kol kas noriu geriau suprasti galimybes." }
   return [opening[need], prep[preparation] + " " + time[timing], context.example ? `Dominantis darbų pavyzdys: ${context.example}.` : "", context.package ? `Dominantis paketas: ${context.package}.` : "", "Norėčiau sužinoti siūlomą darbų apimtį, preliminarią kainą ir terminą. Dėl detalių galime susitarti per pirmą pokalbį."].filter(Boolean).join("\n\n")
 }
@@ -67,7 +70,7 @@ const briefOpenings: Record<string, string> = {
   "3D reklama": "Sveiki, norėčiau aptarti 3D reklamos kūrimą.",
   "Socialinių tinklų paketas": "Sveiki, norėčiau aptarti socialinių tinklų paketą.",
   "AI matomumas": "Sveiki, norėčiau aptarti savo verslo matomumą AI asistentų atsakymuose.",
-  "AI pokalbių asistentas": "Sveiki, norėčiau aptarti AI pokalbių asistentą.",
+  "AI pokalbių botas": "Sveiki, norėčiau aptarti pokalbių botą savo klientams.",
   "Duomenų analitika": "Sveiki, norėčiau aptarti duomenų analitiką ir ataskaitas.",
   "Telegram ir Discord botai": "Sveiki, norėčiau aptarti boto kūrimą.",
   "Kibernetinis saugumas": "Sveiki, norėčiau aptarti svetainės ir el. pašto saugumo patikrą.",

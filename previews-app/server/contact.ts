@@ -64,7 +64,7 @@ export function createContactHandler(rawConfig: ContactConfig, send?: (mail: Con
     if (name.length < 2 || name.length > 100 || [name, email, budget].some(value => hidden.test(value)) || !emailPattern.test(email) || email.length > 200 || !(serviceNames as readonly string[]).includes(service) || budget.length > 100 || message.length < 10 || message.length > 3000) return json(400, { error: "Patikrinkite vardą, el. paštą ir projekto aprašymą (10–3000 simbolių)." })
     if (!await isHuman(field("token"), address)) return json(403, { error: "Nepavyko patvirtinti, kad užklausą siunčia žmogus. Jūsų įrašai liko formoje. Bandykite dar kartą." })
     try {
-      await send({ from: { email: from, name: "ToGraspIT" }, to, replyTo: email, subject: `ToGraspIT užklausa: ${service}`, text: `Vardas: ${name}\nEl. paštas: ${email}\nPaslauga: ${service}\nBiudžetas: ${budget || "Nenurodytas"}\n\n${message}` })
+      await send({ from: { email: from, name: "GetIT" }, to, replyTo: email, subject: `GetIT užklausa: ${service}`, text: `Vardas: ${name}\nEl. paštas: ${email}\nPaslauga: ${service}\nBiudžetas: ${budget || "Nenurodytas"}\n\n${message}` })
       return json(200, { sent: true })
     } catch (error) {
       console.error("Contact form mail failed:", (error as { code?: string }).code ?? (error as Error).name)

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react"
-import { prices } from "./pricing"
+import { botOffer, prices } from "./pricing"
 import { serviceGroups } from "./content"
 import { contentNeeds, inquiryServices } from "./inquiryDraft"
 
@@ -23,14 +23,14 @@ const needQuestion: Question = {
     { value: "ads3d", label: "3D reklama", detail: "Kai produktas turi atrodyti ryškiai, o paprastų nuotraukų nepakanka." },
     { value: "social", label: "Socialinių tinklų paketas", detail: "Kai norite reguliariai skelbti TikTok, Reels ar Facebook ir neturite laiko kurti." },
     { value: "geo", label: "Būti matomam AI atsakymuose", detail: "Kai klientai klausia ChatGPT, o jis jūsų nemini." },
-    { value: "chatbot", label: "Atsakyti klientams iš karto", detail: "Kai į tuos pačius klausimus atsakote kelis kartus per dieną." },
+    { value: "chatbot", label: "Atsakyti klientams iškart", detail: "Kai klientai rašo vakare ar savaitgalį, o atsakyti nėra kam." },
     { value: "analytics", label: "Matyti skaičius vienoje vietoje", detail: "Kai ataskaitą kas savaitę dėliojate ranka iš kelių failų." },
-    { value: "bots", label: "Telegram ar Discord botas", detail: "Kai norite pranešimų apie užsakymus ar pokyčius iš karto." },
+    { value: "bots", label: "Gauti pranešimus į Telegram ar Discord", detail: "Kai norite pranešimų apie užsakymus ar pokyčius iš karto." },
     { value: "security", label: "Patikrinti svetainės ir pašto saugumą", detail: "Kai nežinote, ar svetainę ir el. paštą lengva užpulti." },
   ],
 }
-// First screen: four areas, as on /paslaugos/. The second screen shows only the choices of that area.
-const areaNeeds: Record<string, string[]> = { websites: ["website", "shop", "redesign"], care: ["seo", "security", "geo"], apps: ["automation", "chatbot", "apps", "integrations", "analytics", "bots"], ads: ["motion", "ads3d", "social"] }
+// First screen: five areas, as on /paslaugos/. The second screen shows only the choices of that area.
+const areaNeeds: Record<string, string[]> = { bots: ["chatbot", "bots"], websites: ["website", "shop", "redesign"], care: ["seo", "security", "geo"], apps: ["automation", "apps", "integrations", "analytics"], ads: ["motion", "ads3d", "social"] }
 const areaQuestion: Question = {
   title: "Kokia sritis jums artimiausia?",
   help: "Pasirinkite sritį, o tada tikslesnį poreikį. Techninių žinių nereikia.",
@@ -63,6 +63,15 @@ const taskQuestion: Question = {
     { value: "explore", label: "Dar noriu išsiaiškinti galimybes", detail: "Dar nežinau, kas man tiktų." },
   ],
 }
+const chatbotQuestion: Question = {
+  title: "Kur jums dažniausiai rašo klientai?",
+  help: "Nuo to priklauso, prie ko pirmiausia prijungsime botą.",
+  options: [
+    { value: "clear", label: "Per „Messenger“", detail: "Prijungimas įskaičiuotas į paruošimo kainą." },
+    { value: "several", label: "Keliose vietose", detail: "„Messenger“, „Instagram“, „WhatsApp“ ar svetainėje. Papildomų kanalų kainą pasakome iš anksto." },
+    { value: "explore", label: "Dar nežinau", detail: "Pokalbyje išsiaiškinsime, kur botas būtų naudingiausias." },
+  ],
+}
 const timingQuestion: Question = {
   title: "Kada norėtumėte pradėti darbus?",
   help: "Klausiame apie darbų pradžią, o ne paleidimo datą. Tikslų grafiką suderinsime aptarę projektą.",
@@ -84,7 +93,7 @@ const results: Record<Need, { title: string; price: string; detail: string; href
   ads3d: { title: "3D reklama", price: "Nuo €150", detail: "Aptarsime, kurį produktą reikia parodyti ir kur vaizdas bus naudojamas. Pažiūrėsime, ar pakanka esamų nuotraukų, ar reikia 3D modelio.", href: "/paslaugos/3d-reklamos/" },
   social: { title: "Socialinių tinklų paketas", price: "€200–€300 per savaitę", detail: "Aptarsime, kuriuose tinkluose skelbiate ir kaip dažnai. Paketų apimtį ir kainas rasite paslaugos puslapyje.", href: "/paslaugos/socialiniu-tinklu-paketas/" },
   geo: { title: "AI matomumo patikra", price: "€150", detail: "Sudarysime klausimų, kuriuos užduotų jūsų pirkėjai, sąrašą ir patikrinsime, ar AI asistentai jus mini. Pažiūrėsime, ką jie siūlo vietoj jūsų.", href: "/paslaugos/ai-matomumas/" },
-  chatbot: { title: "AI pokalbių asistentas", price: "€250 + veikimo kaštai", detail: "Aptarsime dažniausius klientų klausimus ir kur asistentas turi veikti: svetainėje ar Messenger'yje. Sutarsime, ką jis perduoda jums.", href: "/paslaugos/ai-asistentas/" },
+  chatbot: { title: "Pokalbių botas klientams", price: `${prices.chatbot} + ${prices.chatbotMonthly} per mėnesį`, detail: `Botas atsakys klientams pagal jūsų informaciją, paims telefono numerį ir praneš jums į „Telegram“. Ko nežino, perduos jums.${botOffer.active ? ` Paruošimo kaina galioja iki ${botOffer.until}, nuo ${botOffer.nextFrom} – ${botOffer.nextPrice}.` : ""}`, href: "/paslaugos/ai-asistentas/" },
   analytics: { title: "Duomenų analitika", price: "Nuo €400", detail: "Aptarsime, kokius skaičius norite matyti ir kur dabar laikomi duomenys. Pradėsime nuo vienos ataskaitos.", href: "/paslaugos/duomenu-analitika/" },
   bots: { title: "Telegram ar Discord botas", price: "Nuo €190", detail: "Aptarsime, ką botas turi daryti, kas juo naudosis ir prie kokių sistemų jį reikia prijungti.", href: "/paslaugos/telegram-discord-botai/" },
   security: { title: "Saugumo patikra", price: "€200", detail: "Patikrinsime svetainę, el. paštą ir prieigas, o ataskaitoje parašysime, ką sutvarkyti pirmiausia. Tai nėra Kibernetinio saugumo įstatymo reikalaujamas auditas.", href: "/paslaugos/kibernetinis-saugumas/" },
@@ -96,6 +105,11 @@ const preparationNotes: Record<string, string> = {
   clear: "Pokalbiui pravers vienas užduoties pavyzdys: kaip ją atliekate dabar ir ko norėtumėte atsisakyti.",
   several: "Kartu palyginsime idėjas ir išsirinksime vieną aiškų darbą, nuo kurio verta pradėti.",
   explore: "Pokalbio metu pereisime per jūsų darbo eigą ir pažiūrėsime, ar yra tinkama užduotis automatizavimui.",
+}
+const chatbotNotes: Record<string, string> = {
+  clear: "Pradėsime nuo „Messenger“. Pravers 5–10 klausimų, kuriuos klientai užduoda dažniausiai.",
+  several: "Išsirinksime pirmą kanalą, o kitus prijungsime vėliau. Jų kainą žinosite iš anksto.",
+  explore: "Pažiūrėsime, kur klientai jums rašo dabar, ir pasakysime, ar botas jums apskritai verta.",
 }
 const timingNotes: Record<string, string> = {
   soon: "Aptarę projektą patvirtinsime, kada galime pradėti. Šis pasirinkimas datos nerezervuoja.",
@@ -109,7 +123,7 @@ export function PackageFinder({ initialAnswers = [], onComplete }: { initialAnsw
   const [group, setGroup] = useState<string | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const id = useId()
-  const questions = [needQuestion, contentNeeds.includes(answers[0]) ? contentQuestion : answers[0] === "automation" ? workflowQuestion : taskQuestion, timingQuestion]
+  const questions = [needQuestion, contentNeeds.includes(answers[0]) ? contentQuestion : answers[0] === "chatbot" ? chatbotQuestion : answers[0] === "automation" ? workflowQuestion : taskQuestion, timingQuestion]
   const done = step === questions.length
   const [need, preparation, timing] = answers
   const result = done ? results[need as Need] : null
@@ -161,11 +175,11 @@ export function PackageFinder({ initialAnswers = [], onComplete }: { initialAnsw
       <p className="mt-5 max-w-[65ch] text-lg leading-relaxed">{result.detail}</p>
       <div className="mt-6 rounded-md bg-secondary p-4 sm:p-5">
         <h4 className="font-semibold">Jūsų pasirinkimai</h4>
-        <dl className="mt-3 grid gap-3 text-sm">{["Tikslas", taskLike ? "Užduotis" : "Turinys", "Norima darbų pradžia"].map((label, index) => <div key={label} className="grid gap-1 sm:grid-cols-[10rem_1fr]"><dt className="text-muted-foreground">{label}</dt><dd className="font-medium">{labels[index]}</dd></div>)}</dl>
+        <dl className="mt-3 grid gap-3 text-sm">{["Tikslas", need === "chatbot" ? "Kur rašo klientai" : taskLike ? "Užduotis" : "Turinys", "Norima darbų pradžia"].map((label, index) => <div key={label} className="grid gap-1 sm:grid-cols-[10rem_1fr]"><dt className="text-muted-foreground">{label}</dt><dd className="font-medium">{labels[index]}</dd></div>)}</dl>
         <button type="button" onClick={() => setStep(0)} className="mt-4 min-h-11 text-sm font-semibold underline underline-offset-4">Pakeisti atsakymus</button>
       </div>
       <h4 className="mt-6 font-semibold">Ką aptarsime toliau?</h4>
-      <ul className="mt-3 max-w-[65ch] space-y-3 text-muted-foreground">{[preparationNotes[preparation], timingNotes[timing]].map(note => <li key={note} className="flex gap-3"><Check className="mt-1 size-4 shrink-0" aria-hidden="true" /><span>{note}</span></li>)}</ul>
+      <ul className="mt-3 max-w-[65ch] space-y-3 text-muted-foreground">{[(need === "chatbot" ? chatbotNotes : preparationNotes)[preparation], timingNotes[timing]].map(note => <li key={note} className="flex gap-3"><Check className="mt-1 size-4 shrink-0" aria-hidden="true" /><span>{note}</span></li>)}</ul>
       <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a href={inquiry} style={{ color: "#fff" }} className={primary}>Pereiti į projekto formą<ArrowRight className="size-4" aria-hidden="true" /></a>
         <a href={result.href} className="inline-flex min-h-12 items-center gap-2 border-b border-current py-2 font-semibold">Apie šią paslaugą<ArrowRight className="size-4" aria-hidden="true" /></a>

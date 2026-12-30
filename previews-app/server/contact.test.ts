@@ -32,7 +32,7 @@ test("valid request goes only to the configured inbox, with the visitor as reply
   })
   assert.equal(sent.length, 1)
   assert.deepEqual(Object.keys(sent[0]).sort(), ["from", "replyTo", "subject", "text", "to"])
-  assert.deepEqual(sent[0].from, { email: config.from, name: "ToGraspIT" })
+  assert.deepEqual(sent[0].from, { email: config.from, name: "GetIT" })
   assert.equal(sent[0].to, config.to); assert.equal(sent[0].replyTo, valid.email)
   assert.ok(sent[0].text.includes(valid.message))
 })

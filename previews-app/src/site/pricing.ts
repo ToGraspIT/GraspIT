@@ -1,13 +1,31 @@
 // Final price list: ~/Projects/foreman/plans/graspit-pricing.md (2026-12-06). Change prices there first, then here.
 // Chatbot launch price. It is a real offer: after the last day the site itself shows the next price.
 // To prolong or end it, change the dates here; never show a "former" price that was not charged.
-const botOfferActive = Date.now() < Date.parse("2027-02-01T00:00:00+02:00")
-export const botOffer = { active: botOfferActive, until: "sausio 31 d.", nextFrom: "vasario 1 d.", nextPrice: "€450" } as const
-export const prices = { website: "€350", business: "€450", shop: "€700", chatbot: botOfferActive ? "€250" : botOffer.nextPrice, chatbotMonthly: "€50" } as const
+const botOfferEnds = Date.parse("2027-02-01T00:00:00+02:00")
+const botOfferActive = Date.now() < botOfferEnds
+export const botOffer = { active: botOfferActive, ends: botOfferEnds, until: "sausio 31 d.", nextFrom: "vasario 1 d.", nextPrice: "€350", saving: "€100" } as const
+export const prices = { website: "€350", business: "€450", shop: "€700", chatbot: botOfferActive ? "€250" : botOffer.nextPrice, chatbotMonthly: "€50", ads: "€300" } as const
+
+// Packs: the discount is taken from the sum of the same services at today's prices, so it is always a real one.
+const parts = {
+  website: { id: "website", label: "Svetainė iki 4 puslapių", price: prices.website },
+  chatbot: { id: "chatbot", label: "Pokalbių botas", price: prices.chatbot },
+  ads: { id: "ads", label: "3 reklamos ir paleidimas", price: prices.ads },
+} as const
+export const packs = [
+  { name: "Svetainė + botas", off: 10, items: [parts.website, parts.chatbot] },
+  { name: "Reklama + botas", off: 10, items: [parts.ads, parts.chatbot] },
+  { name: "Svetainė + botas + reklama", off: 15, items: [parts.website, parts.chatbot, parts.ads] },
+] as const
+export function packTotals(pack: (typeof packs)[number]) {
+  const before = pack.items.reduce((sum, item) => sum + Number(item.price.slice(1)), 0)
+  const price = Math.round(before * (100 - pack.off) / 100)
+  return { before: `€${before}`, price: `€${price}`, saving: `€${before - price}` }
+}
 
 // Monthly plans, from the same price list. Shown on service pages and on /pristatymas.
 export const monthlyPlans = [
-  { name: "Pokalbių boto priežiūra", price: "€50 per mėnesį", text: "Serveris, DI naudojimas iki sutartos ribos, veikimo stebėjimas ir pagalba keičiant informaciją.", href: "/paslaugos/ai-asistentas" },
+  { name: "Pokalbių boto priežiūra", price: "€50 per mėnesį", text: "Viskas įskaičiuota: boto atsakymai pagal sutartą kiekį, serveris, stebėjimas, pakeitimai ir pagalba.", href: "/paslaugos/ai-asistentas" },
   { name: "Svetainės priežiūra", price: "€25 per mėnesį", text: "Atnaujinimai, atsarginės kopijos, veikimo stebėjimas ir iki 30 min. smulkių darbų.", href: "/paslaugos/seo-prieziura" },
   { name: "SEO ir priežiūra", price: "€149 per mėnesį", text: "Priežiūra ir nuolatinis SEO darbas. Ne trumpiau kaip 3 mėnesius.", href: "/paslaugos/seo-prieziura" },
   { name: "Saugumo priežiūra", price: "€29 per mėnesį", text: "Atnaujinimai, kasdienės atsarginės kopijos, veikimo stebėjimas ir pranešimas, jei kas nors negerai.", href: "/paslaugos/kibernetinis-saugumas" },

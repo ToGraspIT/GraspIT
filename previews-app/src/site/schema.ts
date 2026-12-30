@@ -10,6 +10,7 @@ const servicePrice: Record<string, number | undefined> = {
   "/paslaugos/svetaines": euros(prices.website),
   "/paslaugos/el-parduotuves": euros(prices.shop),
   "/paslaugos/ai-asistentas": euros(prices.chatbot),
+  "/paslaugos/facebook-reklamos": euros(prices.ads),
 }
 
 export function structuredData(path: string, origin = "") {
@@ -32,7 +33,7 @@ export function structuredData(path: string, origin = "") {
       areaServed: { "@type": "Country", name: "Lietuva" },
       sameAs: Object.values(social),
       knowsLanguage: ["lt"],
-      knowsAbout: ["Svetainių kūrimas", "El. parduotuvių kūrimas", "Techninis SEO", "GEO / AI paieškos optimizavimas", "WordPress svetainių atnaujinimas", "AI automatizacija", "Pokalbių botai verslui", "Duomenų analitika ir Power BI", "Telegram ir Discord botai", "Judesio ir 3D reklamos", "Svetainės ir el. pašto saugumo patikra"],
+      knowsAbout: ["Svetainių kūrimas", "El. parduotuvių kūrimas", "Techninis SEO", "GEO / AI paieškos optimizavimas", "WordPress svetainių atnaujinimas", "AI automatizacija", "Pokalbių botai verslui", "Duomenų analitika ir Power BI", "Telegram ir Discord botai", "Facebook ir Instagram reklama", "Judesio ir 3D reklamos", "Svetainės ir el. pašto saugumo patikra"],
       ...(contact.email || contact.phone
         ? { contactPoint: { "@type": "ContactPoint", contactType: "customer service", areaServed: "LT", availableLanguage: "lt", ...(contact.email && { email: contact.email }), ...(contact.phone && { telephone: contact.phone }) } }
         : {}),

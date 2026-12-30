@@ -1,4 +1,4 @@
-export const inquiryServices: Record<string, string> = { website: "Svetainė", shop: "El. parduotuvė", redesign: "Svetainės atnaujinimas", automation: "AI automatizacija", apps: "Programa", integrations: "Integracijos", seo: "SEO ir priežiūra", motion: "Judesio reklama", ads3d: "3D reklama", social: "Socialinių tinklų paketas", geo: "AI matomumas", chatbot: "AI pokalbių botas", analytics: "Duomenų analitika", bots: "Telegram ir Discord botai", security: "Kibernetinis saugumas" }
+export const inquiryServices: Record<string, string> = { website: "Svetainė", shop: "El. parduotuvė", redesign: "Svetainės atnaujinimas", automation: "AI automatizacija", apps: "Programa", integrations: "Integracijos", seo: "SEO ir priežiūra", meta: "Facebook ir Instagram reklama", motion: "Judesio reklama", ads3d: "3D reklama", social: "Socialinių tinklų paketas", geo: "AI matomumas", chatbot: "AI pokalbių botas", analytics: "Duomenų analitika", bots: "Telegram ir Discord botai", security: "Kibernetinis saugumas" }
 // Websites ask about content; every other service asks whether the task is already clear.
 export const contentNeeds = ["website", "shop", "redesign"]
 const preparationLabels: Record<string, string> = { all: "Turiu tekstus ir nuotraukas", some: "Turiu dalį turinio", none: "Turinio dar neturiu", clear: "Žinau konkrečią užduotį", several: "Turiu kelias idėjas", explore: "Noriu išsiaiškinti galimybes" }
@@ -22,6 +22,7 @@ export function draftInquiry(answers: string[], context: { example?: string; pac
     apps: "Sveiki, norėčiau aptarti programą savo darbui. Dabar naudojame lenteles, laiškus ar užrašus ir norėčiau, kad viskas būtų vienoje vietoje.",
     integrations: "Sveiki, norėčiau aptarti integraciją tarp mūsų naudojamų sistemų, kad duomenų nereikėtų perrašyti ranka.",
     seo: "Sveiki, norėčiau aptarti svetainės SEO ir priežiūrą. Norėčiau sužinoti, ką verta pagerinti ir kaip tai prižiūrėti.",
+    meta: "Sveiki, norėčiau aptarti „Facebook“ ir „Instagram“ reklamą savo verslui.",
     motion: "Sveiki, norėčiau aptarti judesio reklamos video savo verslui.",
     ads3d: "Sveiki, norėčiau aptarti 3D reklamą savo produktui.",
     social: "Sveiki, norėčiau aptarti socialinių tinklų paketą: trumpus video, kuriuos galėtume skelbti reguliariai.",
@@ -66,6 +67,7 @@ const briefOpenings: Record<string, string> = {
   Programa: "Sveiki, norėčiau aptarti programos kūrimą.",
   "SEO ir priežiūra": "Sveiki, norėčiau aptarti svetainės SEO ir priežiūrą.",
   Integracijos: "Sveiki, norėčiau aptarti sistemų integraciją.",
+  "Facebook ir Instagram reklama": "Sveiki, norėčiau aptarti „Facebook“ ir „Instagram“ reklamą.",
   "Judesio reklama": "Sveiki, norėčiau aptarti judesio reklamos kūrimą.",
   "3D reklama": "Sveiki, norėčiau aptarti 3D reklamos kūrimą.",
   "Socialinių tinklų paketas": "Sveiki, norėčiau aptarti socialinių tinklų paketą.",

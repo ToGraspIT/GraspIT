@@ -8,13 +8,14 @@ import { details, type ServiceKind } from "./serviceDetails"
 const wrap = "mx-auto max-w-[1280px] px-5 md:px-8"
 const scenarios = [
   { title: "Klientai rašo vakare, o atsakote rytoj.", text: "Pokalbių botas atsako iškart, paima numerį ir praneša, kam paskambinti.", link: "Kaip veikia botas", href: "/paslaugos/ai-asistentas/", example: "Pavyzdys: montavimas, remontas, autoservisas." },
-  { title: "Klientai vis klausia to paties telefonu.", text: "Paslaugos, darbo eiga ir svarbiausi atsakymai — vienoje vietoje, kurią galima tiesiog nusiųsti klientui.", link: "Pristatyti paslaugas", href: "/paslaugos/svetaines/", example: "Pavyzdys: meistras, specialistas, paslaugų įmonė." },
-  { title: "Darbus rodote tik socialiniuose tinkluose.", text: "Sutvarkyta darbų galerija ir aiškus susisiekimas padeda žmogui peržiūrėti tai, kas jam aktualu.", link: "Pamatyti paslaugų svetainės pavyzdį", href: "/darbai/kalvita/", example: "Pavyzdys: individualūs gaminiai, remontas, kūrybinės paslaugos." },
-  { title: "Prekes užsako per žinutes.", text: "Prekės informacija, pasirinkimas ir užsakymo kelias padeda pirkėjui suprasti, ką ir kaip įsigyti.", link: "Aptarti el. parduotuvę", href: "/paslaugos/el-parduotuves/", example: "Pavyzdys: nedidelis prekių ženklas ar specializuotas katalogas." },
+  { title: "Apie jus žino tik pažįstami.", text: "Reklama parodo jus žmonėms jūsų mieste.", link: "Kiek kainavo tikra reklama", href: "/paslaugos/facebook-reklamos/", example: "Pavyzdys: langai, remontas, grožis." },
+  { title: "Klientai vis klausia to paties telefonu.", text: "Atsakymai vienoje vietoje, kurią galima nusiųsti klientui.", link: "Pristatyti paslaugas", href: "/paslaugos/svetaines/", example: "Pavyzdys: meistras, specialistas, paslaugų įmonė." },
+  { title: "Darbus rodote tik socialiniuose tinkluose.", text: "Darbų galerija padeda žmogui greitai rasti, kas jam aktualu.", link: "Pamatyti paslaugų svetainės pavyzdį", href: "/darbai/kalvita/", example: "Pavyzdys: individualūs gaminiai, remontas, kūrybinės paslaugos." },
+  { title: "Prekes užsako per žinutes.", text: "Pirkėjas išsirenka ir užsako pats.", link: "Aptarti el. parduotuvę", href: "/paslaugos/el-parduotuves/", example: "Pavyzdys: nedidelis prekių ženklas ar specializuotas katalogas." },
 ]
 
 export function ServiceScenarios() {
-  return <section className="py-16 md:py-24" aria-labelledby="situations-heading"><div className={wrap}><p className="ux-eyebrow">Jūsų situacija</p><div className="mt-5 grid gap-5 lg:grid-cols-2"><h2 id="situations-heading" className="max-w-[22ch] text-3xl font-bold leading-tight tracking-tight md:text-5xl">Atpažįstate savo kasdienybę?</h2><p className="max-w-[45ch] text-lg leading-relaxed text-muted-foreground">Pradėti galima nuo to, kas šiandien nepatogu jums ar jūsų klientams. Iš to ir atsiranda sprendimas.</p></div><div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">{scenarios.map((item, index) => <article key={item.title} className="ux-panel flex flex-col bg-secondary p-6 md:p-8"><p className="ux-eyebrow text-muted-foreground">0{index + 1}</p><h3 className="mt-6 text-2xl font-semibold leading-tight tracking-tight">{item.title}</h3><p className="mt-5 leading-relaxed">{item.text}</p><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.example}</p><a href={item.href} className="ux-text-link mt-auto pt-7">{item.link}<ArrowRight className="size-4 shrink-0" /></a></article>)}</div></div></section>
+  return <section className="py-16 md:py-24" aria-labelledby="situations-heading"><div className={wrap}><p className="ux-eyebrow">Jūsų situacija</p><div className="mt-5 grid gap-5 lg:grid-cols-2"><h2 id="situations-heading" className="max-w-[22ch] text-3xl font-bold leading-tight tracking-tight md:text-5xl">Atpažįstate savo kasdienybę?</h2><p className="max-w-[45ch] text-lg leading-relaxed text-muted-foreground">Pradėti galima nuo to, kas šiandien nepatogu jums ar jūsų klientams. Iš to ir atsiranda sprendimas.</p></div><div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-6 lg:[&>*]:col-span-2 lg:[&>*:nth-child(-n+2)]:col-span-3">{scenarios.map((item, index) => <article key={item.title} className="ux-panel flex flex-col bg-secondary p-6 md:p-8"><p className="ux-eyebrow text-muted-foreground">0{index + 1}</p><h3 className="mt-6 text-2xl font-semibold leading-tight tracking-tight">{item.title}</h3><p className="mt-5 leading-relaxed">{item.text}</p><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.example}</p><a href={item.href} className="ux-text-link mt-auto pt-7">{item.link}<ArrowRight className="size-4 shrink-0" /></a></article>)}</div></div></section>
 }
 
 const structure = [
@@ -107,15 +108,16 @@ export function ServiceDetails({ kind }: { kind: ServiceKind }) {
       <h2 id={`${d.id}-fit-heading`} className="mt-5 max-w-[22ch] text-3xl font-bold leading-tight tracking-tight md:text-5xl">{d.fit.heading}</h2>
       <div className="mt-10 grid gap-4 lg:grid-cols-3">{d.fit.items.map((item, index) => <article key={item.title} className="ux-panel bg-secondary p-6 md:p-8"><p className="ux-eyebrow text-muted-foreground">0{index + 1}</p><h3 className="mt-6 text-2xl font-semibold leading-tight tracking-tight">{item.title}</h3><p className="mt-5 leading-relaxed">{item.text}</p><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.example}</p></article>)}</div>
     </div></section>
-    <section className="py-16 md:py-24" aria-labelledby={`${d.id}-included-heading`}><div className={`${wrap} grid gap-10 lg:grid-cols-2`}>
+    {/* The bot page shows its price and what is in it on the ticket above. */}
+    {kind !== "chatbot" && <section className="py-16 md:py-24" aria-labelledby={`${d.id}-included-heading`}><div className={`${wrap} grid gap-10 lg:grid-cols-2`}>
       <div>
         <p className="ux-eyebrow">Kas įeina</p>
-        <h2 id={`${d.id}-included-heading`} className="mt-5 max-w-[16ch] text-3xl font-bold leading-tight tracking-tight md:text-5xl">{d.included.heading ? d.included.heading : d.packages ? (d.packages.length === 2 ? "Du paketai." : "Trys paketai.") : "Kas įskaičiuota."}</h2>
+        <h2 id={`${d.id}-included-heading`} className="mt-5 max-w-[16ch] text-3xl font-bold leading-tight tracking-tight md:text-5xl">{d.packages ? (d.packages.length === 2 ? "Du paketai." : "Trys paketai.") : "Kas įskaičiuota."}</h2>
         <p className="mt-5 max-w-[45ch] text-lg leading-relaxed text-muted-foreground">{d.included.note}</p>
         {d.packages && <div className="mt-8 grid gap-4">{d.packages.map(pack => <article key={pack.name} className="ux-panel p-6"><p className="ux-eyebrow text-muted-foreground">{pack.name}</p><p className="mt-3 text-3xl font-bold">{pack.price}</p><p className="mt-3 leading-relaxed">{pack.text}</p></article>)}</div>}
       </div>
       <ul className="space-y-3">{d.included.items.map(text => <li key={text} className="ux-panel flex gap-3 bg-secondary p-4"><Check className="mt-1 size-4 shrink-0" aria-hidden="true" />{text}</li>)}</ul>
-    </div></section>
+    </div></section>}
     <section className="bg-secondary py-16 md:py-24" aria-labelledby={`${d.id}-faq-heading`}><div className={wrap}>
       <p className="ux-eyebrow">Dažni klausimai</p>
       <h2 id={`${d.id}-faq-heading`} className="mt-5 max-w-[22ch] text-3xl font-bold leading-tight tracking-tight md:text-5xl">{d.faq.heading}</h2>

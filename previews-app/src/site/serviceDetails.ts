@@ -1,7 +1,7 @@
 import { allFaq } from "./content"
-import { botOffer, prices, pricingPackages } from "./pricing"
+import { prices, pricingPackages } from "./pricing"
 
-export type ServiceKind = "websites" | "shop" | "redesign" | "ai" | "apps" | "seo" | "motion" | "ads3d" | "social" | "integrations" | "geo" | "chatbot" | "analytics" | "bots" | "security"
+export type ServiceKind = "websites" | "shop" | "redesign" | "ai" | "apps" | "seo" | "meta" | "motion" | "ads3d" | "social" | "integrations" | "geo" | "chatbot" | "analytics" | "bots" | "security"
 
 export type Detail = {
   id: string
@@ -12,7 +12,7 @@ export type Detail = {
   gets: [label: string, text: string][]
   packages?: { name: string; price: string; text: string }[]
   fit: { eyebrow: string; heading: string; items: { title: string; text: string; example: string }[] }
-  included: { items: string[]; note: string; heading?: string }
+  included: { items: string[]; note: string }
   faq: { heading: string; items: { q: string; a: string }[] }
   questions: { label: string; line: string; placeholder?: string; options?: string[]; long?: boolean }[]
 }
@@ -201,6 +201,33 @@ export const details: Record<ServiceKind, Detail> = {
       { label: "Kiek kartų per savaitę?", line: "Kiek kartų per savaitę:", options: ["Iki 10", "10–30", "Daugiau nei 30", "Nežinau"] },
     ],
   },
+  meta: {
+    id: "meta",
+    service: "Facebook ir Instagram reklama",
+    plain: { what: "Sukuriame reklamas ir paleidžiame jas „Facebook“ ir „Instagram“. Žiūrime, kuri atveda žmones pigiau, ir jai skiriame daugiau biudžeto.", example: "Gruodį žaliuzių įmonei paleidome tris reklamas. Brangiausią išjungėme, o pigiausią rodėme toliau." },
+    gets: [["Ką gaunate", "Sukurtas ir paleistas reklamas, jų priežiūrą ir trumpą ataskaitą: kiek išleista, kiek žmonių pamatė ir kiek parašė."], ["Ką darote jūs", "Atsiunčiate nuotraukų ar video ir patvirtinate reklamas bei biudžetą. Be jūsų „taip“ nieko nepaleidžiame."], ["Ko kainoje nėra", "Reklamos biudžeto. Jį mokate tiesiai „Meta“ ir patys nustatote sumą. Klientų skaičiaus nežadame."]],
+    fit: { eyebrow: "Kam tinka", heading: "Kai norite, kad žmonės parašytų.", items: [
+      { title: "Paslaugos savo mieste", text: "Reklamą mato žmonės ten, kur dirbate.", example: "Pavyzdys: langai, remontas, grožis." },
+      { title: "Akcija ar sezonas", text: "Paleidžiame laikui ir sustabdome, kai baigiasi.", example: "Pavyzdys: gruodžio nuolaida žaliuzėms." },
+      { title: "Įrašų niekas nemato", text: "Reklama pasiekia ir tuos, kurie jūsų neseka.", example: "Pradėti galima nuo mažo biudžeto." },
+    ] },
+    included: { note: `Trys reklamos ir jų paleidimas – ${prices.ads}. Nuolatinės priežiūros kainą pasakome iš anksto.`, items: [
+      "Trys skirtingos reklamos: video arba paveikslėliai ir tekstai",
+      "Kampanijos paleidimas jūsų „Meta“ paskyroje",
+      "Miestai, amžius ir biudžetas pagal jūsų verslą",
+      "Brangių reklamų išjungimas ir ataskaita paprastais žodžiais",
+    ] },
+    faq: { heading: "Apie reklamas.", items: [
+      { q: "Kiek skirti biudžetui?", a: "Gruodžio pavyzdyje visam mėnesiui buvo skirta €100. Sumą nustatote jūs ir bet kada galite ją keisti." },
+      { q: "Ar garantuojate klientų?", a: "Ne. Galime parodyti, kiek kainavo kiekviena reklama ir kiek žmonių parašė, ir pagal tai keisti toliau." },
+      { q: "Kam priklauso reklamos paskyra?", a: "Jums. Dirbame jūsų paskyroje, todėl visi duomenys lieka pas jus." },
+    ] },
+    questions: [
+      { label: "Ką reklamuosime?", line: "Ką reklamuoti:", long: true, placeholder: "Pvz., roletų montavimą Klaipėdoje" },
+      { label: "Ar jau leidote reklamų?", line: "Reklamos anksčiau:", options: ["Taip, leidžiame dabar", "Esame bandę", "Dar ne"] },
+      { label: "Kiek galėtumėte skirti „Meta“ per mėnesį?", line: "Biudžetas per mėnesį:", options: ["Iki 100 eurų", "100–300 eurų", "Daugiau nei 300 eurų", "Nežinau"] },
+    ],
+  },
   motion: {
     id: "motion",
     service: "Judesio reklama",
@@ -328,7 +355,7 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Autoservisai ir grožis", text: "Ar taisote tokį gedimą, kada priimate, kaip pasiruošti procedūrai, kur esate.", example: "Botas paima numerį, laiką suderinate jūs." },
       { title: "Prekyba ir nuoma", text: "Ar pristatote, kokios sąlygos, kiek kainuoja savaitgalis.", example: "Atsako tik tai, ką esate patvirtinę." },
     ] },
-    included: { heading: "Kaina iš dviejų dalių.", note: "Kainą žinote prieš pradėdami. Dirbtiniam intelektui nustatote mėnesio ribą, todėl netikėtos sąskaitos nebus.", items: [
+    included: { note: `Paruošimas ${prices.chatbot}, tada ${prices.chatbotMonthly} per mėnesį.`, items: [
       "Surenkame jūsų informaciją ir paruošiame botą",
       "Išbandome jį jūsų klientų klausimais ir taisome kartu su jumis",
       "Prijungiame prie „Messenger“ ir „Telegram“",
@@ -336,10 +363,6 @@ export const details: Record<ServiceKind, Detail> = {
       "Įjungiame skydelį: laukiantys skambučio, pokalbiai ir nauji klausimai",
       "Informaciją keičiate paprasta žinute, o pakeitimas įsigalioja tik jums patvirtinus",
     ] },
-    packages: [
-      { name: "Paruošimas, vieną kartą", price: prices.chatbot, text: `Informacijos surinkimas, bandymai, prijungimas ir skydelis.${botOffer.active ? ` Kaina galioja iki ${botOffer.until}, nuo ${botOffer.nextFrom} – ${botOffer.nextPrice}.` : ""}` },
-      { name: "Priežiūra", price: `${prices.chatbotMonthly} per mėnesį`, text: "Serveris, dirbtinio intelekto naudojimas iki sutartos ribos, veikimo stebėjimas ir pagalba keičiant informaciją." },
-    ],
     faq: { heading: "Apie pokalbių botą.", items: [
       ...fromFaq("Kiek kainuoja pokalbių botas?", "Ką botas daro, kai nežino atsakymo?", "Ar klientas žinos, kad rašo su botu?"),
       { q: "O jei noriu atsakyti pats?", a: "Tiesiog parašykite klientui. Kai į pokalbį įsitraukiate, botas nutyla. Skydelyje jį galite ir visai pristabdyti." },

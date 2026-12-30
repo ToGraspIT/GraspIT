@@ -526,3 +526,62 @@ html[data-cookie-notice] button[aria-label="Grįžti į puslapio viršų"] { dis
 /* Chat lines in the chatbot example appear one after another. */
 @media (prefers-reduced-motion: no-preference) { .bot-line { animation: bot-line-in .35s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms) backwards; } }
 @keyframes bot-line-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* Bot section: the light follows the chosen time. */
+.clock-band { background: var(--band); color: var(--ink); transition: background-color .5s, color .5s; }
+.clock-night { --band: #10372b; --ink: #fff; }
+.clock-late { --band: #0a211a; --ink: #fff; }
+.clock-dawn { --band: #1f6b4f; --ink: #fff; }
+.clock-day { --band: #f3efe6; --ink: #10372b; }
+.clock-time { font-weight: 700; line-height: .82; letter-spacing: -.07em; font-variant-numeric: tabular-nums; margin-left: -.04em; }
+.clock-line { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.clock-stop { position: relative; display: grid; align-content: start; gap: .25rem; min-height: 56px; padding: 1.5rem .25rem .25rem 0; border-top: 2px solid color-mix(in srgb, var(--ink) 40%, transparent); text-align: left; cursor: pointer; }
+.clock-stop i { position: absolute; left: 0; top: -9px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink); background: var(--band); transition: background-color .5s, transform .2s; }
+.clock-stop[aria-pressed="true"] i { background: var(--ink); transform: scale(1.35); }
+.clock-stop:hover i { transform: scale(1.35); }
+.clock-stop b { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.clock-stop span { font-size: .9375rem; line-height: 1.35; }
+.clock-stop[aria-pressed="true"] span { font-weight: 700; }
+[data-theme="bento-swiss"] .clock-stop:focus-visible { outline-color: var(--ink); }
+.clock-client { align-self: flex-start; background: color-mix(in srgb, var(--ink) 15%, var(--band)); }
+.clock-bot { align-self: flex-end; background: #fff; color: #10372b; }
+.clock-owner { align-self: flex-end; background: var(--ink); color: var(--band); }
+@media (max-width: 767px) { .clock-stop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .clock-stop b { font-size: 1rem; } }
+/* Price ticket with a punched edge between the setup price and the monthly price. */
+.ticket { display: grid; }
+.ticket-main, .ticket-stub { padding: 1.75rem; }
+.ticket-main { background: var(--raise); border-radius: 14px 14px 0 0; -webkit-mask: radial-gradient(circle 12px at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 12px at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 12px at 0 100%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 12px at 100% 100%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.ticket-stub { background: #fff; border-radius: 0 0 14px 14px; border-top: 3px dotted color-mix(in srgb, var(--foreground) 45%, transparent); }
+.ticket-price { font-size: clamp(6rem, 15vw, 12.5rem); font-weight: 700; line-height: .8; letter-spacing: -.07em; margin-left: -.03em; }
+@media (min-width: 1024px) {
+  .ticket { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .ticket-main, .ticket-stub { padding: 2.5rem; }
+  .ticket-main { border-radius: 14px 0 0 14px; -webkit-mask: radial-gradient(circle 14px at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; mask: radial-gradient(circle 14px at 100% 0, #0000 98%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) 0 100% / 100% 51% no-repeat; }
+  .ticket-stub { border-radius: 0 14px 14px 0; border-top: 0; border-left: 3px dotted color-mix(in srgb, var(--foreground) 45%, transparent); }
+}
+/* Real ads: the chosen one is full strength and a little larger. */
+.ad-poster { position: relative; overflow: hidden; border-radius: 10px; cursor: pointer; transform: scale(.92); opacity: .6; transition: transform .25s, opacity .25s; }
+.ad-poster:hover { opacity: 1; }
+.ad-poster[aria-pressed="true"] { transform: none; opacity: 1; }
+.ad-poster video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.ad-poster > span { position: absolute; left: .625rem; bottom: .625rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #10372b; }
+.ad-bar { position: relative; display: block; min-height: 44px; }
+.ad-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 4px; background: #cfdcd4; transition: background-color .25s; }
+.ad-bar > span { position: relative; display: block; padding: .625rem .75rem; font-weight: 600; white-space: nowrap; }
+.ad-bar-on::before { background: var(--raise-border); }
+/* Working miniature of the bot dashboard. */
+.dash { display: grid; overflow: hidden; border-radius: 14px; }
+.dash > div { padding: 1.5rem; }
+.dash-call { background: var(--raise); }
+.dash-switches { background: var(--secondary); }
+.dash-tone { background: var(--foreground); color: #fff; }
+.dash-switch { display: flex; width: 100%; min-height: 56px; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.0625rem; font-weight: 600; text-align: left; cursor: pointer; }
+.dash-switch i { position: relative; flex-shrink: 0; width: 56px; height: 32px; border-radius: 16px; background: #7b8a83; transition: background-color .2s; }
+.dash-switch i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.dash-switch[aria-checked="true"] i { background: var(--signal); }
+.dash-switch[aria-checked="true"] i::after { transform: translateX(24px); }
+@media (min-width: 900px) { .dash { grid-template-columns: 1fr 1fr; } .dash > div { padding: 2.25rem; } .dash-call { grid-row: span 2; } }
+.pack-row { display: flex; width: 100%; min-height: 84px; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem .25rem; border-top: 1px solid color-mix(in srgb, var(--foreground) 30%, transparent); text-align: left; cursor: pointer; opacity: .72; transition: opacity .2s, padding .2s; }
+.pack-row:hover, .pack-row[aria-pressed="true"] { opacity: 1; }
+.pack-row[aria-pressed="true"] { padding-left: 1rem; box-shadow: inset 5px 0 0 var(--signal); }
+.pack-off { flex-shrink: 0; padding: .375rem .75rem; border-radius: 4px; background: var(--raise); font-weight: 700; white-space: nowrap; }

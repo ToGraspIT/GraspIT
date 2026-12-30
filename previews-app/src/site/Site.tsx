@@ -20,7 +20,10 @@ import { ServiceIndex } from "./ServiceIndex"
 import { PackageFinder } from "./PackageFinder"
 import { PhoneCollapse } from "./PhoneCollapse"
 import { prices } from "./pricing"
-import { BotBanner, BotPriceCard, BotShowcase, OfferBar } from "./BotOffer"
+import { BotDashboard } from "./BotDashboard"
+import { Packs } from "./Packs"
+import { AdsAndBot, AdsResults } from "./AdsResults"
+import { BotBanner, BotPrice, BotShowcase, OfferBar } from "./BotOffer"
 import { PriceAnatomy } from "./PriceAnatomy"
 import { ContactBrief } from "./ContactBrief"
 import { BlogIndex, BlogPost, RelatedArticles } from "./Blog"
@@ -119,7 +122,7 @@ function Home() {
       <HeroBackdrop />
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
         <div className="hero-copy lg:col-span-12">
-          <p className={eyebrow}>GetIT · Svetainės, pokalbių botai, programos</p>
+          <p className={eyebrow}>GetIT · Svetainės, pokalbių botai, reklama</p>
           <h1 className="mt-8 max-w-[22ch] text-[clamp(2.4rem,4.8vw,4.6rem)] font-bold leading-[1.05] tracking-[-.045em]">Svetainės ir pokalbių botai, kurie dirba už jus</h1>
           <p className="mt-7 max-w-[43ch] text-lg leading-relaxed md:text-xl">Svetainė parodo, ką darote. Botas atsako klientams ir paima jų numerius. Kainą žinote prieš pradėdami darbą.</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
@@ -133,10 +136,9 @@ function Home() {
     </section>
     <TrustStrip />
     <BotShowcase home />
-    <section className="bg-foreground py-16 text-white md:py-20" aria-labelledby="bot-price-heading"><div className={`${wrap} grid items-center gap-10 lg:grid-cols-2`}>
-      <div><p className={eyebrow}>Kiek tai kainuoja</p><h2 id="bot-price-heading" className={`${heading} mt-5 max-w-[16ch]`}>Botas, kurio kaina aiški iš karto.</h2><p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/85">Vieną kartą sumokate už paruošimą, tada už priežiūrą kas mėnesį. Prieš įjungiant kartu patikriname, kaip botas atsako jūsų klientų klausimais.</p></div>
-      <BotPriceCard link />
-    </div></section>
+    <BotPrice link />
+    <AdsResults home />
+    <div className="bg-secondary"><Packs /></div>
     <Section number="01" label="Paslaugos" title="Pradėkite nuo tos paslaugos, kurios labiausiai trūksta." sand>
       <div className="grid gap-6 md:grid-cols-2">
         {cards.map((item, i) => <article key={item.title} className="lift flex flex-col overflow-hidden rounded-lg border border-foreground/20 bg-background">
@@ -191,8 +193,9 @@ function PriceAnatomySection({ number, sand = true }: { number: string; sand?: b
 function Pricing() {
   return (
     <>
-    <BotBanner />
+    <Packs />
     <PriceAnatomySection number="01" />
+    <BotBanner />
     <section className="pt-16 md:pt-24">
       <div className={`${wrap} grid gap-8 md:grid-cols-2`}>
         <div>
@@ -260,6 +263,7 @@ const serviceTitles: Record<ServiceKind, string> = {
   ai: "Automatizuojame tai, ką galima apibrėžti.",
   apps: "Programa pagal jūsų darbo būdą.",
   seo: "Svetainė, kuria rūpinamasi ir po paleidimo.",
+  meta: "Sukuriame, paleidžiame, žiūrime į skaičius.",
   motion: "Vienas aiškus video, kuris pasako visą žinutę.",
   ads3d: "Produktas, kuris atrodo geriau nei nuotraukoje.",
   social: "Reguliarus turinys be jūsų kūrimo darbo.",
@@ -301,6 +305,11 @@ const serviceRows: Record<ServiceKind, string[][]> = {
     ["Matomumas paieškoje", "Stebime indeksavimą ir paieškos užklausas, atnaujiname pasenusią informaciją."],
     ["Priežiūra", "Atnaujinimai, atsarginės kopijos ir smulkūs pakeitimai pagal sutartą planą."],
   ],
+  meta: [
+    ["Kelios skirtingos reklamos", "Ne viena. Tik palyginus matyti, kuri veikia."],
+    ["Jūsų miestai ir žmonės", "Rodome ten, kur iš tikrųjų dirbate."],
+    ["Brangias išjungiame", "Biudžetas lieka toms, kurios pigiau atveda žmones."],
+  ],
   motion: [
     ["Trumpas video", "Apie 15–30 sekundžių, kad žinutė pasakyta, kol žmogus neperslinko toliau."],
     ["Pritaikytas telefonui", "9:16 formatas tinka TikTok, Reels ir Facebook."],
@@ -327,12 +336,9 @@ const serviceRows: Record<ServiceKind, string[][]> = {
     ["Ką keisti", "Pateikiame darbų sąrašą svetainei ir šaltiniams, kuriais remiasi AI."],
   ],
   chatbot: [
-    ["Atsako klientams", "Remiasi tik jūsų patvirtinta informacija. Atsako į žinutes ir klausimus komentaruose."],
-    ["Paima numerį", "Į „Telegram“ gaunate numerį, miestą ir ko žmogui reikia. Kas rytą botas primena, kas dar laukia skambučio."],
-    ["Mokosi iš klientų", "Naujus klausimus surašo skydelyje. Įrašote atsakymą, patvirtinate, ir nuo tada atsako pats."],
-    ["Perduoda jums", "Skundus ir tai, ko nežino, iškart perduoda žmogui. Kai parašote patys, botas nutyla."],
-    ["Klauso jūsų", "Pasikeitė kaina ar darbo laikas? Parašote žinutę, ir botas laukia jūsų patvirtinimo."],
-    ["Turi ribas", "Nustatote toną ir kiek daugiausia per mėnesį išleisti dirbtiniam intelektui. Bet kada galite pristabdyti."],
+    ["Primena rytais", "„Telegram“ žinutėje matote, kas dar laukia jūsų skambučio."],
+    ["Mokosi", "Atsakote į naują klausimą vieną kartą. Kitam klientui botas atsako pats."],
+    ["Klauso jūsų", "Pasikeitė kaina? Parašote botui žinutę ir patvirtinate."],
   ],
   analytics: [
     ["Duomenys iš kelių vietų", "Sujungiame parduotuvę, lenteles ir kitas sistemas."],
@@ -378,6 +384,7 @@ function Services({ path }: { path: string }) {
     : path.endsWith("seo-prieziura") ? "seo"
     : path.endsWith("svetainiu-atnaujinimas") ? "redesign"
     : path.endsWith("judesio-reklamos") ? "motion"
+    : path.endsWith("facebook-reklamos") ? "meta"
     : path.endsWith("3d-reklamos") ? "ads3d"
     : path.endsWith("socialiniu-tinklu-paketas") ? "social"
     : path.endsWith("integracijos") ? "integrations"
@@ -393,7 +400,7 @@ function Services({ path }: { path: string }) {
   const rows = serviceRows[kind]
   return (
     <>
-      <Section number="01" label="Paprastai tariant" title="Kas tai yra?">
+      {kind === "chatbot" ? <><BotShowcase /><BotDashboard /><BotPrice /></> : <Section number="01" label="Paprastai tariant" title="Kas tai yra?">
         <div className="grid gap-8 lg:grid-cols-12">
           <p className="max-w-[46ch] text-xl leading-relaxed md:text-2xl lg:col-span-7 lg:leading-relaxed">{details[kind].plain.what}</p>
           <div className="rounded-lg bg-secondary p-6 md:p-8 lg:col-span-5">
@@ -401,8 +408,8 @@ function Services({ path }: { path: string }) {
             <p className="mt-4 text-lg leading-relaxed">{details[kind].plain.example}</p>
           </div>
         </div>
-      </Section>
-      {kind === "chatbot" && <><BotShowcase /><section className="py-16 md:py-20" aria-labelledby="bot-price-heading"><div className={`${wrap} grid items-center gap-10 lg:grid-cols-2`}><div><h2 id="bot-price-heading" className={`${heading} max-w-[16ch]`}>Pradžia ir priežiūra. Daugiau dalių nėra.</h2><p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">Prijungimas prie „Messenger“ ir „Telegram“ įskaičiuotas. Papildomų kanalų kainą pasakome iš anksto.</p></div><BotPriceCard /></div></section></>}
+      </Section>}
+      {kind === "meta" && <><AdsResults /><AdsAndBot from="ads" /><Packs /></>}
       <Section number="02" label="Sprendimo dalys" title={serviceTitles[kind]} sand>
         {slot && hasMedia(slot) && <Media id={slot} className="mb-10" />}
         <div className="grid gap-8 md:grid-cols-3">
@@ -415,6 +422,7 @@ function Services({ path }: { path: string }) {
           ))}
         </div>
       </Section>
+      {kind === "chatbot" && <><AdsAndBot from="bot" /><Packs /></>}
       <ServiceDetails kind={kind} />
       <Section label="Kitos paslaugos" title="Ką dar galime padaryti." sand>
         <ul className="grid gap-x-10 md:grid-cols-2">
@@ -617,7 +625,7 @@ export function Site({ path = "/" }: { path?: string }) {
           className={`${wrap} flex items-center justify-between gap-4 text-sm`}
         >
           <OfferBar />
-          <span className="max-md:hidden">Svetainės, el. parduotuvės ir pokalbių botai</span>
+          <span className="max-md:hidden">Svetainės, pokalbių botai ir reklama</span>
         </div>
       </div>
       <header data-hidden={navHidden && !menu ? "true" : undefined} className="site-header sticky top-0 z-40 border-b border-foreground bg-background/95 backdrop-blur">

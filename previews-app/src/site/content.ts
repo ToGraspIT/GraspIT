@@ -20,14 +20,14 @@ export const pages: Record<
     title: "Svetainės ir pokalbių botai verslui | GetIT",
     heading: "Svetainės ir pokalbių botai verslui.",
     intro:
-      `Dviejų žmonių studija: svetainės, pokalbių botai ir programos. Kainą pasakome prieš darbą. Svetainės nuo ${prices.website}, pokalbių botas – ${prices.chatbot} ir ${prices.chatbotMonthly} per mėnesį.`,
+      `Dviejų žmonių studija: svetainės, pokalbių botai ir reklama. Kainą pasakome prieš darbą. Svetainės nuo ${prices.website}, pokalbių botas – ${prices.chatbot} ir ${prices.chatbotMonthly} per mėnesį.`,
     label: "Svetainių studija Lietuvoje",
   },
   "/paslaugos": {
-    title: "Pokalbių botai, svetainės, programos ir video | GetIT",
+    title: "Pokalbių botai, svetainės, reklama ir programos | GetIT",
     heading: "Pasakykite problemą, parinksime paslaugą",
     intro:
-      "Pokalbių botai, svetainės, programos ir trumpi reklaminiai video. Raskite situaciją, panašią į jūsų, ir pamatysite, ką gausite ir kaip pradedame.",
+      "Pokalbių botai, svetainės, reklama ir programos. Raskite situaciją, panašią į jūsų, ir pamatysite, ką gausite ir kaip pradedame.",
     label: "Paslaugos",
   },
   "/paslaugos/svetaines": {
@@ -77,6 +77,13 @@ export const pages: Record<
     intro:
       "Sujungiame jūsų naudojamas sistemas, kad duomenys ir dokumentai nereikalautų perrašymo ranka. Pradedame nuo vienos grandinės: viena integracija ar dokumento šablonas – nuo €490.",
     label: "Integracijos",
+  },
+  "/paslaugos/facebook-reklamos": {
+    title: "Facebook ir Instagram reklama verslui | GetIT",
+    heading: "Facebook ir Instagram reklama",
+    intro:
+      `Sukuriame reklamas, paleidžiame jas ir parodome, kiek kainavo kiekviena. Trys reklamos su paleidimu – ${prices.ads}.`,
+    label: "Facebook ir Instagram reklama",
   },
   "/paslaugos/judesio-reklamos": {
     title: "Judesio reklamos socialiniams tinklams | GetIT",
@@ -138,7 +145,7 @@ export const pages: Record<
     title: "GetIT pristatymas: kas esame, ką darome ir kiek kainuoja",
     heading: "GetIT trumpai.",
     intro:
-      "IT studija: svetainės, pokalbių botai, automatizacija ir priežiūra verslui. Per kelias minutes pamatysite, kas esame, ką darome, kiek tai kainuoja, ką jau padarėme ir kaip vyksta darbas.",
+      "IT studija: svetainės, pokalbių botai, reklama ir automatizacija verslui. Per kelias minutes pamatysite, kas esame, ką darome, kiek tai kainuoja, ką jau padarėme ir kaip vyksta darbas.",
     label: "Pristatymas",
   },
   "/paslaugos/kibernetinis-saugumas": {
@@ -271,6 +278,7 @@ export const services: Service[] = [
   },
   { href: "/paslaugos/integracijos", title: "Integracijos ir dokumentų automatizavimas", text: "Kai tie patys duomenys perrašomi ranka iš vienos sistemos į kitą.", gets: "Sujungtas jūsų naudojamas sistemas, kad duomenų ir dokumentų nebereikėtų perrašyti ranka.", price: "nuo €490", number: "07", group: "apps", media: "serviceIntegrations" },
   { href: "/paslaugos/duomenu-analitika", title: "Duomenų analitika", text: "Kai ataskaitą kas savaitę dėliojate ranka iš kelių failų.", gets: "Ataskaitų skydelį, kuriame svarbiausi skaičiai matomi vienoje vietoje ir atsinaujina patys.", price: "nuo €400", number: "13", group: "apps", media: "serviceAnalytics" },
+  { href: "/paslaugos/facebook-reklamos", title: "Facebook ir Instagram reklama", text: "Kai norite, kad žmonės parašytų, o ne tik pamatytų.", gets: "Sukurtas, paleistas ir prižiūrimas reklamas bei aiškią ataskaitą, kiek kainavo kiekviena.", price: `nuo ${prices.ads}`, number: "16", group: "ads" },
   { href: "/paslaugos/judesio-reklamos", title: "Judesio reklamos", text: "Kai norite trumpo video, kuris sustabdo žmogų socialiniuose tinkluose.", gets: "Trumpą reklaminį video, apie 15–30 sekundžių, 9:16 formatu, paruoštą skelbti.", price: "€100", number: "08", group: "ads" },
   { href: "/paslaugos/3d-reklamos", title: "3D reklamos", text: "Kai produktas turi atrodyti ryškiai, o paprastų nuotraukų nepakanka.", gets: "Jūsų produkto 3D vaizdą arba trumpą video, sukurtą kompiuteriu.", price: "nuo €150", number: "09", group: "ads" },
   { href: "/paslaugos/socialiniu-tinklu-paketas", title: "Socialinių tinklų paketas", text: "Kai norite reguliariai skelbti TikTok, Reels ar Facebook ir neturite laiko kurti.", gets: "4 trumpus video per savaitę. Du paketai: paprastesni arba sudėtingesni įrašai.", price: "€200–€300 per savaitę", number: "10", group: "ads" },
@@ -282,7 +290,7 @@ export const serviceGroups = [
   { id: "websites", title: "Svetainės", text: "Kad klientas suprastų, ką darote, ir galėtų parašyti ar nusipirkti." },
   { id: "care", title: "Priežiūra ir matomumas", text: "Kai svetainę jau turite: kad ji būtų saugi, tvarkinga ir randama paieškoje." },
   { id: "apps", title: "Programos ir automatizacija", text: "Kai tą patį darbą darote ranka: laiškai, lentelės, užsakymai." },
-  { id: "ads", title: "Reklama ir video", text: "Trumpi video, kurie parodo jūsų veiklą socialiniuose tinkluose." },
+  { id: "ads", title: "Reklama ir video", text: "Kad žmonės jus pamatytų socialiniuose tinkluose ir parašytų." },
 ] as const
 
 export const faqGroups = [
@@ -409,7 +417,7 @@ export const faqGroups = [
     title: "Pokalbių botas",
     items: [
       { q: "Ką daro pokalbių botas?", a: "Atsako į klientų žinutes pagal jūsų patvirtintą informaciją: paaiškina paslaugas, kainas ir darbo laiką, paima telefono numerį ir į „Telegram“ praneša, kam paskambinti." },
-      { q: "Kiek kainuoja pokalbių botas?", a: `Paruošimas kainuoja ${prices.chatbot} vieną kartą, priežiūra – ${prices.chatbotMonthly} per mėnesį. Į priežiūrą įeina serveris, dirbtinio intelekto naudojimas iki sutartos ribos, veikimo stebėjimas ir pagalba keičiant informaciją.${botOffer.active ? ` Nuo ${botOffer.nextFrom} paruošimas kainuos ${botOffer.nextPrice}.` : ""}` },
+      { q: "Kiek kainuoja pokalbių botas?", a: `Paruošimas kainuoja ${prices.chatbot} vieną kartą, priežiūra – ${prices.chatbotMonthly} per mėnesį. Į mėnesio kainą viskas jau įskaičiuota: boto atsakymai pagal sutartą kiekį, serveris, stebėjimas, pakeitimai ir pagalba.${botOffer.active ? ` Nuo ${botOffer.nextFrom} paruošimas kainuos ${botOffer.nextPrice}.` : ""}` },
       { q: "Ką botas daro, kai nežino atsakymo?", a: "Pasako, kad tikslaus atsakymo neturi, ir klausimą perduoda jums. Kainų, nuolaidų ir terminų pats nekuria. Įrašote atsakymą, patvirtinate, ir kitą kartą botas atsako pats." },
       { q: "Ar klientas žinos, kad rašo su botu?", a: "Taip. Pirmoje žinutėje botas pasako, kad yra virtualus asistentas." },
     ],

@@ -20,6 +20,7 @@ const priced: Record<string, [kind: ServiceKind, raises: string[]]> = {
   "/paslaugos/ai-asistentas": ["chatbot", ["Papildomi kanalai: „Instagram“, „WhatsApp“, svetainė"]],
   "/paslaugos/duomenu-analitika": ["analytics", ["Daugiau duomenų šaltinių", "Daugiau ataskaitų"]],
   "/paslaugos/telegram-discord-botai": ["bots", ["Daugiau boto užduočių", "Integracijos"]],
+  "/paslaugos/facebook-reklamos": ["meta", ["Daugiau reklamų", "Priežiūra kas mėnesį"]],
   "/paslaugos/judesio-reklamos": ["motion", ["Ilgesnis video", "Didesnis sudėtingumas"]],
   "/paslaugos/3d-reklamos": ["ads3d", ["Sudėtingesnis produktas", "Ilgesnis video"]],
   "/paslaugos/socialiniu-tinklu-paketas": ["social", ["Daugiau judesio", "Sudėtingesni efektai"]],

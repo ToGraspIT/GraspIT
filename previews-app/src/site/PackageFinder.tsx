@@ -6,7 +6,7 @@ import { contentNeeds, inquiryServices } from "./inquiryDraft"
 
 type Option = { value: string; label: string; detail: string }
 type Question = { title: string; help: string; options: Option[] }
-type Need = "website" | "shop" | "redesign" | "automation" | "apps" | "integrations" | "seo" | "motion" | "ads3d" | "social" | "geo" | "chatbot" | "analytics" | "bots" | "security"
+type Need = "website" | "shop" | "redesign" | "automation" | "apps" | "integrations" | "seo" | "meta" | "motion" | "ads3d" | "social" | "geo" | "chatbot" | "analytics" | "bots" | "security"
 
 const needQuestion: Question = {
   title: "Ką norite padaryti?",
@@ -19,6 +19,7 @@ const needQuestion: Question = {
     { value: "apps", label: "Sukurti programą savo darbui", detail: "Kai Excel, laiškai ir užrašai nebeužtenka kasdieniam darbui." },
     { value: "integrations", label: "Sujungti sistemas", detail: "Kai tie patys duomenys perrašomi ranka iš vienos sistemos į kitą." },
     { value: "seo", label: "SEO ir svetainės priežiūra", detail: "Kai paleistos svetainės niekas neprižiūri ir nežinote, ką pagerinti." },
+    { value: "meta", label: "Gauti daugiau žinučių iš reklamos", detail: "Kai norite reklamų „Facebook“ ir „Instagram“, kurias kas nors prižiūri." },
     { value: "motion", label: "Judesio reklama", detail: "Kai norite trumpo video, kuris sustabdo žmogų socialiniuose tinkluose." },
     { value: "ads3d", label: "3D reklama", detail: "Kai produktas turi atrodyti ryškiai, o paprastų nuotraukų nepakanka." },
     { value: "social", label: "Socialinių tinklų paketas", detail: "Kai norite reguliariai skelbti TikTok, Reels ar Facebook ir neturite laiko kurti." },
@@ -29,8 +30,8 @@ const needQuestion: Question = {
     { value: "security", label: "Patikrinti svetainės ir pašto saugumą", detail: "Kai nežinote, ar svetainę ir el. paštą lengva užpulti." },
   ],
 }
-// First screen: five areas, as on /paslaugos/. The second screen shows only the choices of that area.
-const areaNeeds: Record<string, string[]> = { bots: ["chatbot", "bots"], websites: ["website", "shop", "redesign"], care: ["seo", "security", "geo"], apps: ["automation", "apps", "integrations", "analytics"], ads: ["motion", "ads3d", "social"] }
+// First screen: the areas, as on /paslaugos/. The second screen shows only the choices of that area.
+const areaNeeds: Record<string, string[]> = { bots: ["chatbot", "bots"], websites: ["website", "shop", "redesign"], care: ["seo", "security", "geo"], apps: ["automation", "apps", "integrations", "analytics"], ads: ["meta", "motion", "ads3d", "social"] }
 const areaQuestion: Question = {
   title: "Kokia sritis jums artimiausia?",
   help: "Pasirinkite sritį, o tada tikslesnį poreikį. Techninių žinių nereikia.",
@@ -89,6 +90,7 @@ const results: Record<Need, { title: string; price: string; detail: string; href
   apps: { title: "Programos kūrimas", price: "Nuo €2 500", detail: "Pradėsime nuo vienos darbo eigos, kurią dabar atliekate lentelėse, laiškuose ar užrašuose. Aptarsime, kas ja naudosis ir ką programa turi parodyti.", href: "/paslaugos/programos/" },
   integrations: { title: "Sistemų integracija", price: "Nuo €490", detail: "Aptarsime, kurias sistemas naudojate ir kurie duomenys dabar perrašomi ranka. Pradėsime nuo vieno ryšio tarp dviejų sistemų.", href: "/paslaugos/integracijos/" },
   seo: { title: "SEO ir svetainės priežiūra", price: "Nuo €25 per mėnesį", detail: "Peržiūrėsime techninę svetainės būklę ir smulkius trūkumus. Aptarsime, ar reikia vienkartinės patikros, ar nuolatinės priežiūros.", href: "/paslaugos/seo-prieziura/" },
+  meta: { title: "Facebook ir Instagram reklama", price: `Nuo ${prices.ads}`, detail: "Sukursime kelias skirtingas reklamas, paleisime ir palyginsime, kuri veikia pigiau. Biudžetą mokate tiesiai „Meta“.", href: "/paslaugos/facebook-reklamos/" },
   motion: { title: "Judesio reklama", price: "€100 už video", detail: "Aptarsime, ką norite parodyti ir kur video bus rodomas: socialiniuose tinkluose ar svetainėje.", href: "/paslaugos/judesio-reklamos/" },
   ads3d: { title: "3D reklama", price: "Nuo €150", detail: "Aptarsime, kurį produktą reikia parodyti ir kur vaizdas bus naudojamas. Pažiūrėsime, ar pakanka esamų nuotraukų, ar reikia 3D modelio.", href: "/paslaugos/3d-reklamos/" },
   social: { title: "Socialinių tinklų paketas", price: "€200–€300 per savaitę", detail: "Aptarsime, kuriuose tinkluose skelbiate ir kaip dažnai. Paketų apimtį ir kainas rasite paslaugos puslapyje.", href: "/paslaugos/socialiniu-tinklu-paketas/" },

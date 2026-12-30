@@ -9,9 +9,9 @@ import { briefText, completeInquiry, contentNeeds, draftInquiry, inquiryFromPara
 // so a new service cannot be added without the server and the questionnaire knowing it.
 const pageServiceNames = [...readFileSync(new URL("../src/site/serviceDetails.ts", import.meta.url), "utf8").matchAll(/^\s{4}service: "([^"]+)"/gm)].map(match => match[1])
 
-test("the service pages send fifteen different service names", () => {
-  assert.equal(pageServiceNames.length, 15)
-  assert.equal(new Set(pageServiceNames).size, 15)
+test("the service pages send sixteen different service names", () => {
+  assert.equal(pageServiceNames.length, 16)
+  assert.equal(new Set(pageServiceNames).size, 16)
 })
 
 test("the server accepts every service name a service page sends", async () => {
@@ -41,7 +41,7 @@ test("the questionnaire reaches every service the pages send", () => {
 test("each questionnaire choice drafts a first message about its own service", () => {
   const about: Record<string, RegExp> = {
     website: /svetain/i, shop: /parduotuv/i, redesign: /atnaujinti/i, automation: /automatiz|rankin/i,
-    apps: /program/i, integrations: /integracij/i, seo: /SEO/, motion: /judes/i, ads3d: /3D/, social: /socialin/i,
+    apps: /program/i, integrations: /integracij/i, seo: /SEO/, meta: /Facebook/, motion: /judes/i, ads3d: /3D/, social: /socialin/i,
     geo: /ChatGPT|AI asistent/, chatbot: /bot/i, analytics: /analitik/i, bots: /bot/i, security: /saugum/i,
   }
   assert.deepEqual(Object.keys(inquiryServices).sort(), Object.keys(about).sort())

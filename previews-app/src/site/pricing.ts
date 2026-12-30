@@ -10,7 +10,7 @@ export const prices = { website: "€350", business: "€450", shop: "€700", c
 const parts = {
   website: { id: "website", label: "Svetainė iki 4 puslapių", price: prices.website },
   chatbot: { id: "chatbot", label: "Pokalbių botas", price: prices.chatbot },
-  ads: { id: "ads", label: "3 reklamos ir paleidimas", price: prices.ads },
+  ads: { id: "ads", label: "20 reklamų ir pirmas mėnuo", price: prices.ads },
 } as const
 export const packs = [
   { name: "Svetainė + botas", off: 10, items: [parts.website, parts.chatbot] },

@@ -1,24 +1,31 @@
-import { useEffect, useRef, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react"
 import { ArrowRight, Check, Download } from "lucide-react"
 import { PackageFinder } from "./PackageFinder"
 import { serviceNames } from "./serviceNames"
 import { loadTurnstile } from "./turnstile"
 import { briefKey, briefText, completeInquiry, draftInquiry, inquiryFromParams, inquiryServices, inquirySummary } from "./inquiryDraft"
 
-function initialBrief() {
-  const params = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search)
+// search is null while the prerendered page is taken over, so the first render matches the saved HTML.
+function initialBrief(search: string | null) {
+  const params = new URLSearchParams(search ?? "")
   const initial = inquiryFromParams(params)
   const service = params.get("paslauga") ?? ""
   let brief = ""
-  if (typeof window !== "undefined") try { brief = briefText(sessionStorage.getItem(briefKey), service) } catch { /* storage blocked: the form opens empty */ }
+  if (search !== null) try { brief = briefText(sessionStorage.getItem(briefKey), service) } catch { /* storage blocked: the form opens empty */ }
   return { ...initial, service: brief ? service : initial.service, brief }
 }
 
+const noSubscription = () => () => {}
 export function ContactBrief() {
-  const [initial] = useState(initialBrief)
+  const search = useSyncExternalStore<string | null>(noSubscription, () => window.location.search, () => null)
+  return <BriefForm key={search ?? "prerendered"} search={search} />
+}
+
+function BriefForm({ search }: { search: string | null }) {
+  const [initial] = useState(() => initialBrief(search))
   const [service, setService] = useState(initial.service)
   const [answers, setAnswers] = useState(initial.answers)
-  const [message, setMessage] = useState(() => draftInquiry(initial.answers, initial.context) || initial.brief)
+  const [message, setMessage] = useState(() => draftInquiry(initial.answers, initial.context) || initial.brief || (initial.context.package ? `Dominantis paketas: ${initial.context.package}.` : ""))
   const [wizard, setWizard] = useState(!completeInquiry(initial.answers) && !initial.brief)
   const [editing, setEditing] = useState(!completeInquiry(initial.answers))
   const [dirty, setDirty] = useState(false)
@@ -87,6 +94,7 @@ export function ContactBrief() {
   const field = "mt-2 min-h-12 w-full rounded-md border border-foreground/30 bg-background px-3 py-3 text-base"
   if (sent) return <div className="ux-panel mt-8 bg-secondary p-6" role="status"><Check className="size-6" /><h3 className="mt-4 text-2xl font-semibold">Užklausa išsiųsta.</h3><p className="mt-3 leading-relaxed">Gavome. Perskaitysime ir parašysime el. paštu, kad sutartume pokalbį.</p><a href="/procesas/" className="ux-text-link mt-5">Kas bus toliau<ArrowRight className="size-4" /></a></div>
   return <div>
+    {initial.context.package && <p className="mb-6 rounded-md border border-[var(--raise-border)] bg-[var(--raise)] px-4 py-3 text-foreground">Pasirinkote paketą: <strong>{initial.context.package}</strong></p>}
     <section hidden={!wizard} aria-labelledby="contact-finder-heading">
       <p className="ux-eyebrow max-md:hidden">Lengvesnė užklausos pradžia</p>
       <h2 id="contact-finder-heading" className="mt-4 text-3xl max-md:sr-only font-bold tracking-tight md:text-4xl">Nereikia galvoti, ką parašyti.</h2>

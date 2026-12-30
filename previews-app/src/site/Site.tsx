@@ -306,7 +306,7 @@ const serviceRows: Record<ServiceKind, string[][]> = {
     ["Priežiūra", "Atnaujinimai, atsarginės kopijos ir smulkūs pakeitimai pagal sutartą planą."],
   ],
   meta: [
-    ["Kelios skirtingos reklamos", "Ne viena. Tik palyginus matyti, kuri veikia."],
+    ["20 skirtingų reklamų", "Ne viena. Tik palyginus matyti, kuri veikia."],
     ["Jūsų miestai ir žmonės", "Rodome ten, kur iš tikrųjų dirbate."],
     ["Brangias išjungiame", "Biudžetas lieka toms, kurios pigiau atveda žmones."],
   ],

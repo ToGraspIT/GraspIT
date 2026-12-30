@@ -211,11 +211,11 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Akcija ar sezonas", text: "Paleidžiame laikui ir sustabdome, kai baigiasi.", example: "Pavyzdys: gruodžio nuolaida žaliuzėms." },
       { title: "Įrašų niekas nemato", text: "Reklama pasiekia ir tuos, kurie jūsų neseka.", example: "Pradėti galima nuo mažo biudžeto." },
     ] },
-    included: { note: `Trys reklamos ir jų paleidimas – ${prices.ads}. Nuolatinės priežiūros kainą pasakome iš anksto.`, items: [
-      "Trys skirtingos reklamos: video arba paveikslėliai ir tekstai",
+    included: { note: `Kaina pirmiems klientams – ${prices.ads}, vėliau ji kils. Priežiūros nuo antro mėnesio kainą pasakome iš anksto.`, items: [
+      "20 reklamų iš jūsų nuotraukų ir video: paveikslėliai, trumpi video ir tekstai",
       "Kampanijos paleidimas jūsų „Meta“ paskyroje",
       "Miestai, amžius ir biudžetas pagal jūsų verslą",
-      "Brangių reklamų išjungimas ir ataskaita paprastais žodžiais",
+      "Pirmas priežiūros mėnuo: išjungiame brangias reklamas ir parodome skaičius",
     ] },
     faq: { heading: "Apie reklamas.", items: [
       { q: "Kiek skirti biudžetui?", a: "Gruodžio pavyzdyje visam mėnesiui buvo skirta €100. Sumą nustatote jūs ir bet kada galite ją keisti." },

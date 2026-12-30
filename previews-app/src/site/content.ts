@@ -82,7 +82,7 @@ export const pages: Record<
     title: "Facebook ir Instagram reklama verslui | GetIT",
     heading: "Facebook ir Instagram reklama",
     intro:
-      `Sukuriame reklamas, paleidžiame jas ir parodome, kiek kainavo kiekviena. Trys reklamos su paleidimu – ${prices.ads}.`,
+      `Pirmiems klientams: 20 reklamų, paleidimas ir pirmas priežiūros mėnuo – ${prices.ads}. Parodome, kiek kainavo kiekviena.`,
     label: "Facebook ir Instagram reklama",
   },
   "/paslaugos/judesio-reklamos": {
@@ -278,7 +278,7 @@ export const services: Service[] = [
   },
   { href: "/paslaugos/integracijos", title: "Integracijos ir dokumentų automatizavimas", text: "Kai tie patys duomenys perrašomi ranka iš vienos sistemos į kitą.", gets: "Sujungtas jūsų naudojamas sistemas, kad duomenų ir dokumentų nebereikėtų perrašyti ranka.", price: "nuo €490", number: "07", group: "apps", media: "serviceIntegrations" },
   { href: "/paslaugos/duomenu-analitika", title: "Duomenų analitika", text: "Kai ataskaitą kas savaitę dėliojate ranka iš kelių failų.", gets: "Ataskaitų skydelį, kuriame svarbiausi skaičiai matomi vienoje vietoje ir atsinaujina patys.", price: "nuo €400", number: "13", group: "apps", media: "serviceAnalytics" },
-  { href: "/paslaugos/facebook-reklamos", title: "Facebook ir Instagram reklama", text: "Kai norite, kad žmonės parašytų, o ne tik pamatytų.", gets: "Sukurtas, paleistas ir prižiūrimas reklamas bei aiškią ataskaitą, kiek kainavo kiekviena.", price: `nuo ${prices.ads}`, number: "16", group: "ads" },
+  { href: "/paslaugos/facebook-reklamos", title: "Facebook ir Instagram reklama", text: "Kai norite, kad žmonės parašytų, o ne tik pamatytų.", gets: "Sukurtas, paleistas ir prižiūrimas reklamas bei aiškią ataskaitą, kiek kainavo kiekviena.", price: `${prices.ads} už 20 reklamų`, number: "16", group: "ads" },
   { href: "/paslaugos/judesio-reklamos", title: "Judesio reklamos", text: "Kai norite trumpo video, kuris sustabdo žmogų socialiniuose tinkluose.", gets: "Trumpą reklaminį video, apie 15–30 sekundžių, 9:16 formatu, paruoštą skelbti.", price: "€100", number: "08", group: "ads" },
   { href: "/paslaugos/3d-reklamos", title: "3D reklamos", text: "Kai produktas turi atrodyti ryškiai, o paprastų nuotraukų nepakanka.", gets: "Jūsų produkto 3D vaizdą arba trumpą video, sukurtą kompiuteriu.", price: "nuo €150", number: "09", group: "ads" },
   { href: "/paslaugos/socialiniu-tinklu-paketas", title: "Socialinių tinklų paketas", text: "Kai norite reguliariai skelbti TikTok, Reels ar Facebook ir neturite laiko kurti.", gets: "4 trumpus video per savaitę. Du paketai: paprastesni arba sudėtingesni įrašai.", price: "€200–€300 per savaitę", number: "10", group: "ads" },

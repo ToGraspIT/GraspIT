@@ -565,10 +565,6 @@ html[data-cookie-notice] button[aria-label="Grįžti į puslapio viršų"] { dis
 .ad-poster[aria-pressed="true"] { transform: none; opacity: 1; }
 .ad-poster video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
 .ad-poster > span { position: absolute; left: .625rem; bottom: .625rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #10372b; }
-.ad-bar { position: relative; display: block; min-height: 44px; }
-.ad-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 4px; background: #cfdcd4; transition: background-color .25s; }
-.ad-bar > span { position: relative; display: block; padding: .625rem .75rem; font-weight: 600; white-space: nowrap; }
-.ad-bar-on::before { background: var(--raise-border); }
 /* Working miniature of the bot dashboard. */
 .dash { display: grid; overflow: hidden; border-radius: 14px; }
 .dash > div { padding: 1.5rem; }

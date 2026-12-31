@@ -204,7 +204,7 @@ export const details: Record<ServiceKind, Detail> = {
   meta: {
     id: "meta",
     service: "Facebook ir Instagram reklama",
-    plain: { what: "Sukuriame reklamas ir paleidžiame jas „Facebook“ ir „Instagram“. Žiūrime, kuri atveda žmones pigiau, ir jai skiriame daugiau biudžeto.", example: "Gruodį žaliuzių įmonei paleidome tris reklamas. Brangiausią išjungėme, o pigiausią rodėme toliau." },
+    plain: { what: "Sukuriame reklamas ir paleidžiame jas „Facebook“ ir „Instagram“. Žiūrime, kuri atveda žmones pigiau, ir jai skiriame daugiau biudžeto.", example: "Žaliuzių įmonei paleidome tris reklamas. Silpniausią išjungėme, o geriausią rodėme toliau." },
     gets: [["Ką gaunate", "Sukurtas ir paleistas reklamas, jų priežiūrą ir trumpą ataskaitą: kiek išleista, kiek žmonių pamatė ir kiek parašė."], ["Ką darote jūs", "Atsiunčiate nuotraukų ar video ir patvirtinate reklamas bei biudžetą. Be jūsų „taip“ nieko nepaleidžiame."], ["Ko kainoje nėra", "Reklamos biudžeto. Jį mokate tiesiai „Meta“ ir patys nustatote sumą. Klientų skaičiaus nežadame."]],
     fit: { eyebrow: "Kam tinka", heading: "Kai norite, kad žmonės parašytų.", items: [
       { title: "Paslaugos savo mieste", text: "Reklamą mato žmonės ten, kur dirbate.", example: "Pavyzdys: langai, remontas, grožis." },
@@ -218,7 +218,7 @@ export const details: Record<ServiceKind, Detail> = {
       "Pirmas priežiūros mėnuo: išjungiame brangias reklamas ir parodome skaičius",
     ] },
     faq: { heading: "Apie reklamas.", items: [
-      { q: "Kiek skirti biudžetui?", a: "Gruodžio pavyzdyje visam mėnesiui buvo skirta €100. Sumą nustatote jūs ir bet kada galite ją keisti." },
+      { q: "Kiek skirti biudžetui?", a: "Sumą nustatote jūs ir bet kada galite ją keisti. Pradėti galima nuo mažo biudžeto, o pagal rezultatus spręsti, ar didinti." },
       { q: "Ar garantuojate klientų?", a: "Ne. Galime parodyti, kiek kainavo kiekviena reklama ir kiek žmonių parašė, ir pagal tai keisti toliau." },
       { q: "Kam priklauso reklamos paskyra?", a: "Jums. Dirbame jūsų paskyroje, todėl visi duomenys lieka pas jus." },
     ] },

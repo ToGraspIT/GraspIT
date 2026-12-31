@@ -5,7 +5,7 @@ export type Ad = { src: string; name: string; note: string; result?: string }
 
 // Our own ads for Viltauta (blinds and roller shutters, Kretinga). Files are copies of the finished videos.
 export const viltautaAds: Ad[] = [
-  { src: "meta-1", name: "Tikra žaliuzė", note: "Mokama „Facebook“ reklama. Pigiausia iš trijų gruodžio reklamų." },
+  { src: "meta-1", name: "Tikra žaliuzė", note: "Mokama „Facebook“ reklama. Žaliuzė kyla, ir iškart matyti, kaip ji veikia." },
   { src: "metai", name: "Senus metus uždarom", note: "Žaliuzė užsidaro su 2026-aisiais ir atsidaro su 2027-aisiais." },
   { src: "naujakuriams", name: "Naujakuriams", note: "Trys gaminiai ir jų kainos per 12 sekundžių." },
   { src: "matavimas", name: "Matavimas nemokamai", note: "Pirmoje sekundėje – žiūrovo miestas." },
@@ -23,7 +23,7 @@ export const viltautaPosts = [
 // Ideas for the library: what we wanted to try and how each one was made.
 export const adIdeas: Ad[] = [
   { src: "akis", name: "Akis meluoja", note: "Dvi vienodos žaliuzės koridoriuje, bet viena atrodo dvigubai didesnė. Iš optinės iliuzijos išėjo reklama apie nemokamą matavimą.", result: "Tikra žaliuzė, DI sukurtas koridorius" },
-  { src: "kaimynai", name: "Ką mato kaimynai", note: "O jei žaliuzių reklama būtų multfilmas? Du kaimynai, vienas langas ir klausimas, ar visi mato jūsų vakarienę.", result: "Apie 300 peržiūrų „TikTok“ per pirmą parą" },
+  { src: "kaimynai", name: "Ką mato kaimynai", note: "O jei žaliuzių reklama būtų multfilmas? Du kaimynai, vienas langas ir klausimas, ar visi mato jūsų vakarienę.", result: "Multfilmas, balsai sukurti su DI" },
   { src: "stebi", name: "Kažkas mane stebi", note: "Pradžia kaip siaubo filme: kamera iš krūmų artėja prie apšviesto lango. Tada nusileidžia roletas.", result: "Tikra kliento svetainė, DI pridėjo naktį" },
   { src: "medis", name: "Mašinų nebėra, medis liko", note: "Roletas uždengia stovėjimo aikštelę ir palieka tik gražiąją vaizdo dalį.", result: "Tikras langas ir tikras roletas" },
   { src: "medines-3d", name: "Žaliuzė kaip kvepalai", note: "Bandymas parodyti medines žaliuzes taip, kaip rodoma prabangi kosmetika: tamsa, šviesa ir medžio raštas iš arti.", result: "Visa scena sukurta 3D programa „Blender“" },

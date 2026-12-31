@@ -23,7 +23,7 @@ import { PhoneCollapse } from "./PhoneCollapse"
 import { prices } from "./pricing"
 import { BotDashboard } from "./BotDashboard"
 import { Packs } from "./Packs"
-import { AdsAndBot, AdsResults } from "./AdsResults"
+import { AdsAndBot, AdsResults, totalViews } from "./AdsResults"
 import { BotBanner, BotPrice, BotShowcase, OfferBar } from "./BotOffer"
 import { PriceAnatomy } from "./PriceAnatomy"
 import { ContactBrief } from "./ContactBrief"
@@ -566,9 +566,9 @@ function Work() {
       <h3 className="mt-14 text-2xl font-bold tracking-tight">Įrašai su nuotraukomis</h3>
       <ul className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">{viltautaPosts.map(post => <li key={post.src}><img src={`/ads/${post.src}.jpg`} alt={post.alt} width={720} height={900} loading="lazy" decoding="async" className="w-full rounded-lg" /></li>)}</ul>
       <div className="mt-10 grid gap-6 rounded-lg bg-foreground p-6 text-white md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:p-9">
-        <p className="text-[clamp(3.5rem,8vw,6rem)] leading-none font-bold tracking-[-.05em] tabular-nums">7 935</p>
-        <div><p className="max-w-[46ch] text-lg leading-relaxed">žmonės per gruodį pamatė vieną Viltautos reklamą. Ji kainavo €31,97.</p>
-          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2"><a href="/paslaugos/facebook-reklamos/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Visi reklamų skaičiai<ArrowRight className="size-4" aria-hidden="true" /></a><a href="/paslaugos/ai-asistentas/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Kaip veikia botas<ArrowRight className="size-4" aria-hidden="true" /></a></div></div>
+        <p className="text-[clamp(3.5rem,8vw,6rem)] leading-none font-bold tracking-[-.05em] whitespace-nowrap tabular-nums">{totalViews}</p>
+        <div><p className="max-w-[46ch] text-lg leading-relaxed">kartų žmonės matė Viltautos reklamas ir įrašus „Facebook“.</p>
+          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2"><a href="/paslaugos/facebook-reklamos/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Kaip darome reklamas<ArrowRight className="size-4" aria-hidden="true" /></a><a href="/paslaugos/ai-asistentas/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Kaip veikia botas<ArrowRight className="size-4" aria-hidden="true" /></a></div></div>
       </div>
     </Section>
     <Section number="03" label="Daugiau darbų" title="Paleistos svetainės Lenkijos klientams.">

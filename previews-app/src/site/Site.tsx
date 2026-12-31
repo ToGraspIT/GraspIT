@@ -21,7 +21,8 @@ import { ServiceIndex } from "./ServiceIndex"
 import { PackageFinder } from "./PackageFinder"
 import { PhoneCollapse } from "./PhoneCollapse"
 import { prices } from "./pricing"
-import { BotDashboard } from "./BotDashboard"
+import { BotAd } from "./BotAd"
+import { OwnerPanel, PanelTeaser } from "./BotDashboard"
 import { Packs } from "./Packs"
 import { AdsAndBot, AdsResults, totalViews } from "./AdsResults"
 import { BotBanner, BotPrice, BotShowcase, OfferBar } from "./BotOffer"
@@ -404,7 +405,7 @@ function Services({ path }: { path: string }) {
   const rows = serviceRows[kind]
   return (
     <>
-      {kind === "chatbot" ? <><BotShowcase /><BotDashboard /><BotPrice /></> : <Section number="01" label="Paprastai tariant" title="Kas tai yra?">
+      {kind === "chatbot" ? <><BotAd /><BotShowcase /><PanelTeaser /><BotPrice /></> : <Section number="01" label="Paprastai tariant" title="Kas tai yra?">
         <div className="grid gap-8 lg:grid-cols-12">
           <p className="max-w-[46ch] text-xl leading-relaxed md:text-2xl lg:col-span-7 lg:leading-relaxed">{details[kind].plain.what}</p>
           <div className="rounded-lg bg-secondary p-6 md:p-8 lg:col-span-5">
@@ -562,17 +563,18 @@ function Work() {
     </Section>
     <Section number="02" label="Reklama" title="Viltauta: reklamos, įrašai ir pokalbių botas." sand>
       <p className="mb-8 max-w-[62ch] text-lg leading-relaxed">Žaliuzių ir roletų įmonei iš Kretingos kuriame reklamas ir įrašus „Facebook“, „Instagram“ ir „TikTok“, o į klientų žinutes atsako mūsų botas. Paspauskite video ir pažiūrėkite.</p>
-      <AdWall ads={viltautaAds} />
-      <h3 className="mt-14 text-2xl font-bold tracking-tight">Įrašai su nuotraukomis</h3>
-      <ul className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">{viltautaPosts.map(post => <li key={post.src}><img src={`/ads/${post.src}.jpg`} alt={post.alt} width={720} height={900} loading="lazy" decoding="async" className="w-full rounded-lg" /></li>)}</ul>
+      <div className="work-ads">
+        <AdWall ads={viltautaAds} />
+        <ul className="work-posts">{viltautaPosts.map(post => <li key={post.src}><img src={`/ads/${post.src}.jpg`} alt={post.alt} width={720} height={900} loading="lazy" decoding="async" /></li>)}</ul>
+      </div>
       <div className="mt-10 grid gap-6 rounded-lg bg-foreground p-6 text-white md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:p-9">
         <p className="text-[clamp(3.5rem,8vw,6rem)] leading-none font-bold tracking-[-.05em] whitespace-nowrap tabular-nums">{totalViews}</p>
         <div><p className="max-w-[46ch] text-lg leading-relaxed">kartų žmonės matė Viltautos reklamas ir įrašus „Facebook“.</p>
           <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2"><a href="/paslaugos/facebook-reklamos/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Kaip darome reklamas<ArrowRight className="size-4" aria-hidden="true" /></a><a href="/paslaugos/ai-asistentas/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Kaip veikia botas<ArrowRight className="size-4" aria-hidden="true" /></a></div></div>
       </div>
     </Section>
-    <Section number="03" label="Daugiau darbų" title="Paleistos svetainės Lenkijos klientams.">
-      <p className="mb-8 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Kiekvienai iš jų atnaujintas dizainas gyvoje svetainėje.</p>
+    <Section number="03" label="Daugiau darbų" title="Veikiančios svetainės.">
+      <p className="mb-8 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Atverkite ir pažiūrėkite patys. Lenkijos klientams atnaujinome dizainą.</p>
       <MoreWorks kind="live" />
     </Section>
     <Section number="04" label="Dizaino pasiūlymai" title="Dizainai, kurie dar nepaleisti." sand>
@@ -769,6 +771,7 @@ export function Site({ path = "/" }: { path?: string }) {
             </section>
             {path.startsWith("/paslaugos") && <Services path={path} />}
             {path === "/kainos" && <Pricing />}
+            {path === "/pokalbiu-boto-skydelis" && <OwnerPanel />}
             {path === "/pristatymas" && <Pitch />}
             {path === "/procesas" && <Process />}
             {path === "/apie-mus" && <About />}
@@ -821,36 +824,27 @@ export function Site({ path = "/" }: { path?: string }) {
             )}
           </>
         )}
-        {(["/duk", "/procesas", "/darbai", "/blogas", "/paslaugos", "/apie-mus"].includes(path) || path.startsWith("/blogas/") || (path.startsWith("/paslaugos/") && path !== "/paslaugos/ai-asistentas")) && <BotBanner />}
+        {["/darbai", "/paslaugos", "/apie-mus"].includes(path) && <BotBanner />}
         {page && ["/paslaugos", "/kainos", "/duk", "/procesas", "/darbai"].some((p) => path === p || path.startsWith(p + "/")) && !path.startsWith("/darbai/") && <RelatedArticles path={path} />}
         {path !== "/kontaktai" && path !== "/pristatymas" && (
-          <section className={`${band} bg-[var(--signal)] text-white`}>
-            <div className={`${wrap} grid items-end gap-8 lg:grid-cols-12`}>
-              <div className="lg:col-span-8">
-                <p className={`${eyebrow} mb-6`}>Susisiekime</p>
-                <h2 className="max-w-[18ch] text-[clamp(2.5rem,6vw,5rem)] leading-none font-bold tracking-[-.045em]">
-                  Parašykite, kas jums reikalinga.
-                </h2>
-              </div>
-              <div className="lg:col-span-4">
-                <p className="mb-6 text-lg text-white/85">
-                  Atsakysime, ką galime padaryti, kiek tai kainuos ir kiek užtruks.
-                </p>
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                  {contact.phone ? (
-                    <a href={phoneHref} style={{ color: "var(--foreground)" }} className="inline-flex min-h-[52px] items-center gap-3 rounded-md bg-white px-6 py-3 font-semibold text-foreground"><Phone className="size-4" aria-hidden="true" />{contact.phone}</a>
-                  ) : (
-                    <a href="/kontaktai/" style={{ color: "var(--foreground)" }} className="cta-glow inline-flex min-h-[52px] items-center gap-4 rounded-md bg-white px-6 py-3 font-semibold text-foreground">{siteCopy.cta} <ArrowRight className="size-4" /></a>
-                  )}
-                  {contact.phone && <a href="/kontaktai/" className="inline-flex min-h-12 items-center gap-2 border-b border-current py-2 font-semibold text-white">{siteCopy.write}<ArrowRight className="size-4" aria-hidden="true" /></a>}
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-white/80">{siteCopy.note}</p>
+          <section className={`${path === "/" ? band : "py-10 md:py-12"} bg-[var(--signal)] text-white`}>
+            <div className={`${wrap} grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12`}>
+              <h2 className={`max-w-[18ch] leading-none font-bold tracking-[-.045em] ${path === "/" ? "text-[clamp(2.5rem,6vw,5rem)]" : "text-[clamp(1.9rem,4vw,3rem)]"}`}>
+                Parašykite, kas jums reikalinga.
+              </h2>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                {contact.phone ? (
+                  <a href={phoneHref} style={{ color: "var(--foreground)" }} className="inline-flex min-h-[52px] items-center gap-3 rounded-md bg-white px-6 py-3 font-semibold text-foreground"><Phone className="size-4" aria-hidden="true" />{contact.phone}</a>
+                ) : (
+                  <a href="/kontaktai/" style={{ color: "var(--foreground)" }} className="cta-glow inline-flex min-h-[52px] items-center gap-4 rounded-md bg-white px-6 py-3 font-semibold text-foreground">{siteCopy.cta} <ArrowRight className="size-4" /></a>
+                )}
+                {contact.phone && <a href="/kontaktai/" className="inline-flex min-h-12 items-center gap-2 border-b border-current py-2 font-semibold text-white">{siteCopy.write}<ArrowRight className="size-4" aria-hidden="true" /></a>}
               </div>
             </div>
           </section>
         )}
       </main>
-      <Footer links={navigation} />
+      <Footer links={navigation} full={path === "/"} />
       {path !== "/kontaktai" && contact.phone && <div aria-hidden="true" className="h-[calc(4.25rem+env(safe-area-inset-bottom))] bg-foreground md:hidden" />}
       <BackToTop />
       {path !== "/kontaktai" && !menu && <MobileCallBar />}

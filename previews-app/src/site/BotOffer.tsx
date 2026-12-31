@@ -54,6 +54,7 @@ export function BotPrice({ link = false }: { link?: boolean }) {
         <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
           <a href={askBot} style={{ color: "#fff" }} className="cta-glow inline-flex min-h-14 items-center justify-center gap-3 rounded-md bg-foreground px-7 font-semibold max-sm:w-full">Noriu boto<ArrowRight className="size-4" aria-hidden="true" /></a>
           {link && <a href={botPage} className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4">Plačiau apie botą</a>}
+          <a href="/pokalbiu-boto-skydelis/" className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4">Išbandyti skydelį</a>
         </div>
       </div>
       <div className="ticket-stub">

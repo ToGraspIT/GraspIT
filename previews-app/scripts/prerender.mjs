@@ -151,6 +151,7 @@ await writeFile(
     "## Paslaugos",
     line("/paslaugos"),
     ...services.map((s) => line(s.href)),
+    line("/pokalbiu-boto-skydelis"),
     line("/kainos"),
     line("/procesas"),
     "",

@@ -1,6 +1,8 @@
-// Polish client sites with a redesign published on the live site, and design proposals that were never published.
+// Live client sites: the blinds company we look after, Polish sites with a published redesign, and design proposals that were never published.
 // Descriptions use only what the live pages and the work sessions confirm.
 export const liveWorks = [
+  { name: "Žaliuzės Roletai", type: "Žaliuzių ir roletų įmonė, Kretinga", image: "/img/works/zaliuzes-roletai.webp", url: "https://www.zaliuzesroletai.lt/",
+    text: "Tvarkome svetainės tekstus, kainas ir SEO, o žinutes iš jos priima mūsų pokalbių botas." },
   { name: "Apartamenty Ustronie Morskie", type: "Apartamentų svetainė", image: "/img/works/apartamenty-ustronie.webp", url: "https://apartamentyustronie.eu/",
     text: "14 apartamentų Ustronie Morskie. Atnaujintas visų penkių puslapių dizainas." },
   { name: "Fizjoterapia Adam Kuna", type: "Fizioterapijos kabinetų svetainė", image: "/img/works/fizjoterapia-kuna.webp", url: "https://fizjoterapia-kuna.pl/",
@@ -22,6 +24,4 @@ export const designProposals = [
     text: "Zapasų, boksavimo ir BJJ klubo dizaino pasiūlymas: septynių puslapių peržiūra su naujienomis, istorija, pasiūla, tvarkaraščiu, kainomis ir kontaktais." },
   { name: "Podobaltica", type: "Podologo kabineto svetainė, Gdanskas", image: "/img/works/podobaltica.webp",
     text: "Pagrindinio puslapio maketai staliniam kompiuteriui ir telefonui, taip pat dizaino ir UX rekomendacijų ataskaita." },
-  { name: "Žaliuzės ir roletai", type: "Žaliuzių ir roletų įmonė, Kretinga", image: "/img/works/zaliuzes-roletai.webp",
-    text: "Svetainės perdarymo pasiūlymas: produktų pristatymas, pritaikymas telefonams ir konsultacijos užklausos forma su lietuviško telefono numerio patikra." },
 ] as const

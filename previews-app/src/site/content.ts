@@ -141,6 +141,12 @@ export const pages: Record<
       `Pradinė svetainė nuo ${prices.website}, verslo svetainė su turinio valdymu nuo ${prices.business}, el. parduotuvė nuo ${prices.shop}, pokalbių botas – ${prices.chatbot} ir ${prices.chatbotMonthly} per mėnesį. Čia rasite ir kitų paslaugų bei mėnesinių planų kainas: ką jos apima ir kas skaičiuojama atskirai.`,
     label: "Kainos",
   },
+  "/pokalbiu-boto-skydelis": {
+    title: "Pokalbių boto skydelis: išbandykite patys | GetIT",
+    heading: "Vienas skydelis visam botui.",
+    intro: "Kam paskambinti, ką botas atsako ir kada galite atvykti. Viską keičiate patys, iš telefono arba kompiuterio.",
+    label: "Boto skydelis",
+  },
   "/pristatymas": {
     title: "GetIT pristatymas: kas esame, ką darome ir kiek kainuoja",
     heading: "GetIT trumpai.",

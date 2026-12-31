@@ -59,8 +59,22 @@ function Wordmark() {
   )
 }
 
-export function Footer({ links }: { links: readonly Item[] }) {
+const legal = <nav aria-label="Teisinė informacija" className="fm-legal"><a href="/privatumo-politika/">Privatumo politika</a><a href="/slapukai/">Slapukai</a></nav>
+
+// The home page ends with the full footer; every other page gets a short one, because the page above it already asks to write.
+export function Footer({ links, full = false }: { links: readonly Item[]; full?: boolean }) {
   const items = [...links, ["/kontaktai", "Kontaktai"] as const]
+  if (!full) return (
+    <footer className="fm bg-foreground text-background">
+      <div className="fm-inner fm-short">
+        <nav aria-label="Poraštės meniu"><ul>{items.map(([href, label]) => <li key={href}><a href={pageUrl(href)}>{label}</a></li>)}</ul></nav>
+        <div className="fm-meta">
+          <span className="flex flex-wrap items-center gap-x-5">{contact.phone && <a href={phoneHref}>{contact.phone}</a>}{contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}<a href={social.instagram} aria-label="GetIT Instagram (@tograspit)" className="min-w-11 justify-center"><InstagramIcon className="size-5" /></a><a href={social.tiktok} aria-label="GetIT TikTok (@tograspit)" className="min-w-11 justify-center"><TikTokIcon className="size-5" /></a></span>
+          {legal}
+        </div>
+      </div>
+    </footer>
+  )
   // Two columns, read down the first and then the second, so numbers follow the visual order.
   const half = Math.ceil(items.length / 2)
   const ordered = Array.from({ length: half }, (_, row) => [items[row], items[row + half]]).flat().filter(Boolean) as Item[]
@@ -90,7 +104,7 @@ export function Footer({ links }: { links: readonly Item[] }) {
         <nav aria-label="Socialiniai tinklai" className="fm-social"><span>Sekite mus</span><a href={social.instagram} aria-label="GetIT Instagram (@tograspit)"><InstagramIcon className="size-5" />Instagram</a><a href={social.tiktok} aria-label="GetIT TikTok (@tograspit)"><TikTokIcon className="size-5" />TikTok</a></nav>
         <div className="fm-meta">
           <span className="fm-dim">© GetIT · Programos jūsų verslui{contact.email && ` · ${contact.email}`}</span>
-          <nav aria-label="Teisinė informacija" className="fm-legal"><a href="/privatumo-politika/">Privatumo politika</a><a href="/slapukai/">Slapukai</a></nav>
+          {legal}
         </div>
         <Wordmark />
       </div>

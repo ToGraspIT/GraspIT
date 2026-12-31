@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 import { ArrowRight, ArrowUp, ChevronLeft, ChevronRight } from "lucide-react"
 
+import { panelPage } from "./BotDashboard"
 import { serviceGroups, services } from "./content"
 import { details, type ServiceKind } from "./serviceDetails"
 
@@ -70,6 +71,7 @@ function Rest({ service }: { service: Service }) {
   const outside = rowOf(service, "Ko kainoje")
   return <>
     <p className="mx-auto max-w-[52ch] text-center text-lg leading-relaxed md:text-xl">{rowOf(service, "Ką gau")}</p>
+    {service.href === "/paslaugos/ai-asistentas" && <p className="mt-4 text-center"><a href={panelPage} className="inline-flex min-h-12 items-center gap-3 text-lg font-semibold underline underline-offset-4">Išbandyti boto skydelį<ArrowRight aria-hidden="true" className="size-4" /></a></p>}
     <div className="mt-10 grid gap-6 md:grid-cols-[1fr_1fr_auto] md:gap-10">
       {outside && <div className="border-t-2 border-dashed border-foreground/60 pt-3"><h4 className={heading}>Į kainą neįeina</h4><p>{outside}</p></div>}
       <div className="border-t-2 border-foreground pt-3"><h4 className={heading}>Ką darote jūs</h4><p>{rowOf(service, "Ką darote")}</p></div>

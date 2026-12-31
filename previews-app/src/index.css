@@ -398,6 +398,11 @@ html { scroll-padding-top: 7rem; }
 .fm-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
 .fm .fm-phone { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; font-weight: 600; text-decoration: underline; text-decoration-color: rgb(243 239 230 / .5); text-underline-offset: 6px; }
 .fm .fm-phone:hover { text-decoration-color: currentColor; }
+.fm-inner.fm-short { padding-top: 22px; padding-bottom: 10px; }
+.fm-short ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 0; padding: 0 0 10px; list-style: none; }
+.fm-short ul a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.fm-short ul a:hover { color: var(--fm-mint); }
+.fm-short .fm-meta { font-size: 15px; }
 .fm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0; padding: 0; list-style: none; }
 .fm-cols li { border-top: 1px solid var(--fm-line); }
 .fm-cols a { display: flex; align-items: baseline; gap: 12px; min-height: 44px; padding: 13px 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; transition: padding .12s, color .12s; }
@@ -565,18 +570,24 @@ html[data-cookie-notice] button[aria-label="Grįžti į puslapio viršų"] { dis
 .ad-poster[aria-pressed="true"] { transform: none; opacity: 1; }
 .ad-poster video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
 .ad-poster > span { position: absolute; left: .625rem; bottom: .625rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #10372b; }
-/* Working miniature of the bot dashboard. */
-.dash { display: grid; overflow: hidden; border-radius: 14px; }
-.dash > div { padding: 1.5rem; }
-.dash-call { background: var(--raise); }
-.dash-switches { background: var(--secondary); }
-.dash-tone { background: var(--foreground); color: #fff; }
+/* Owner dashboard (/pokalbiu-boto-skydelis): the app on one side, the client's phone on the other. */
+.panel { display: grid; overflow: hidden; border-radius: 18px; background: var(--foreground); }
+.panel-app { min-width: 0; background: #fff; }
+.panel-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid rgb(16 55 43 / .18); }
+.panel-tabs button { display: flex; flex-direction: column; min-height: 68px; align-items: center; justify-content: center; gap: .25rem; font-size: .8125rem; font-weight: 600; cursor: pointer; box-shadow: inset 0 0 0 var(--signal); transition: box-shadow .2s; }
+.panel-tabs button[aria-pressed="true"] { background: var(--secondary); box-shadow: inset 0 -4px 0 var(--signal); }
+.panel-body { padding: 1.5rem 1.25rem 2rem; }
+.panel-client { display: grid; align-content: center; justify-items: center; gap: 1.75rem; padding: 2.25rem 1.25rem; color: #fff; text-align: center; }
+.panel-phone { width: 100%; max-width: 340px; overflow: hidden; border: 9px solid #06170f; border-radius: 34px; background: #fff; color: var(--foreground); text-align: left; }
+.panel-teaser { display: grid; align-items: center; gap: 2.25rem; padding: 2rem 1.5rem; border-radius: 18px; background: var(--foreground); color: #fff; }
+.panel-mini { display: grid; gap: .875rem; padding: 1.5rem; border-radius: 14px; background: var(--raise); color: var(--foreground); }
+@media (min-width: 700px) { .panel-tabs button { font-size: .9375rem; } .panel-body { min-height: 33rem; padding: 2.25rem; } }
+@media (min-width: 1000px) { .panel { grid-template-columns: 1.15fr 1fr; } .panel-teaser { grid-template-columns: 1.3fr 1fr; padding: 3.5rem; } }
 .dash-switch { display: flex; width: 100%; min-height: 56px; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.0625rem; font-weight: 600; text-align: left; cursor: pointer; }
 .dash-switch i { position: relative; flex-shrink: 0; width: 56px; height: 32px; border-radius: 16px; background: #7b8a83; transition: background-color .2s; }
 .dash-switch i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
 .dash-switch[aria-checked="true"] i { background: var(--signal); }
 .dash-switch[aria-checked="true"] i::after { transform: translateX(24px); }
-@media (min-width: 900px) { .dash { grid-template-columns: 1fr 1fr; } .dash > div { padding: 2.25rem; } .dash-call { grid-row: span 2; } }
 .pack-row { display: flex; width: 100%; min-height: 84px; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem .25rem; border-top: 1px solid color-mix(in srgb, var(--foreground) 30%, transparent); text-align: left; cursor: pointer; opacity: .72; transition: opacity .2s, padding .2s; }
 .pack-row:hover, .pack-row[aria-pressed="true"] { opacity: 1; }
 .pack-row[aria-pressed="true"] { padding-left: 1rem; box-shadow: inset 5px 0 0 var(--signal); }
@@ -617,6 +628,13 @@ html[data-cookie-notice] button[aria-label="Grįžti į puslapio viršų"] { dis
 .ad-wall-tilt li:nth-child(odd) .ad-card { transform: rotate(-3deg); }
 .ad-wall-tilt li:nth-child(even) .ad-card { transform: rotate(2.5deg) translateY(10px); }
 .ad-wall-tilt li .ad-card:hover, .ad-wall-tilt li .ad-card[aria-pressed="true"] { transform: scale(1.05); }
+/* /darbai: three videos, then two photo ads beside them on wide screens. */
+.work-ads { display: grid; gap: 2rem; }
+.work-ads .ad-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.work-posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.work-posts img { display: block; width: 100%; height: auto; border-radius: 12px; }
+@media (max-width: 559px) { .work-ads .ad-wall { display: flex; margin-right: -1.25rem; padding-right: 1.25rem; overflow-x: auto; scroll-snap-type: x proximity; } .work-ads .ad-wall > li { flex: 0 0 62%; scroll-snap-align: start; } }
+@media (min-width: 1000px) { .work-ads { grid-template-columns: 1.35fr 1fr; gap: 1.5rem; } .work-ads .ad-wall { gap: 1.5rem; } .work-posts { gap: 1.5rem; } }
 /* Library tiles with a picture: a real screenshot, or a 3D object that leans in on hover. */
 .lib-shot { width: 100%; height: 190px; margin-top: 1.25rem; border: 1px solid rgb(16 55 43 / .2); border-radius: 6px; object-fit: cover; object-position: 50% 0; }
 .lib-object { background: none !important; width: 100%; height: 190px; margin-top: 1.25rem; object-fit: contain; filter: drop-shadow(0 14px 12px rgb(16 55 43 / .25)); transform-origin: 50% 0; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }

@@ -5,20 +5,13 @@ export type Ad = { src: string; name: string; note: string; result?: string }
 
 // Our own ads for Viltauta (blinds and roller shutters, Kretinga). Files are copies of the finished videos.
 export const viltautaAds: Ad[] = [
-  { src: "meta-1", name: "Tikra žaliuzė", note: "Mokama „Facebook“ reklama. Žaliuzė kyla, ir iškart matyti, kaip ji veikia." },
   { src: "metai", name: "Senus metus uždarom", note: "Žaliuzė užsidaro su 2026-aisiais ir atsidaro su 2027-aisiais." },
-  { src: "naujakuriams", name: "Naujakuriams", note: "Trys gaminiai ir jų kainos per 12 sekundžių." },
-  { src: "matavimas", name: "Matavimas nemokamai", note: "Pirmoje sekundėje – žiūrovo miestas." },
-  { src: "matmenys", name: "Nežinote lango matmenų?", note: "Atsakymas į klausimą, kuris stabdo pirkėją." },
-  { src: "sventes", name: "Šventėms – jaukesni namai", note: "Kalėdinis video tik iš tikrų darbų kadrų." },
   { src: "kambariai", name: "Kuri žaliuzė kuriam kambariui", note: "Skaidrės: svetainė, virtuvė, vonia, dideli langai." },
   { src: "meta-3", name: "Kalėdinė", note: "Mokama „Facebook“ reklama šventiniam laikotarpiui." },
 ]
 export const viltautaPosts = [
-  { src: "post-langai", alt: "Viltautos įrašas „Šventėms – jaukesni namai“ su trimis langais ir kainomis" },
   { src: "post-cekis", alt: "Viltautos įrašas: vieno lango kaina parodyta kaip čekis" },
   { src: "post-vonia", alt: "Viltautos įrašas „Vonioje žiūrovų nereikia“" },
-  { src: "post-medines", alt: "Viltautos įrašas apie medines žaliuzes nuo 90 €/m²" },
 ]
 // Ideas for the library: what we wanted to try and how each one was made.
 export const adIdeas: Ad[] = [

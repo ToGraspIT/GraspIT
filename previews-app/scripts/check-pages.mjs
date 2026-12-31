@@ -55,7 +55,8 @@ for (const path of Object.keys(pages)) {
     const schema = graph.find((node) => node["@type"] === "FAQPage")
     assert.ok(schema, "FAQPage schema")
     assert.equal(schema.mainEntity.length, 26)
-    assert.equal((html.match(/<details\b/g) ?? []).length, 26)
+    // Only the questions in the page itself: the header menu is a <details> too.
+    assert.equal((html.slice(html.indexOf("<main")).match(/<details\b/g) ?? []).length, 26)
     for (const question of schema.mainEntity) {
       assert.ok(
         html.includes(question.name),

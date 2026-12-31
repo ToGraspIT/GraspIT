@@ -19,6 +19,7 @@ import { Media } from "./Media"
 import { hasMedia, type MediaId } from "./mediaSlots"
 import { ServiceIndex } from "./ServiceIndex"
 import { PackageFinder } from "./PackageFinder"
+import { MoreMenu } from "./MoreMenu"
 import { PhoneCollapse } from "./PhoneCollapse"
 import { prices } from "./pricing"
 import { BestDeal, BestDeals } from "./BestDeals"
@@ -34,7 +35,7 @@ import { BlogIndex, BlogPost, RelatedArticles } from "./Blog"
 import { useEffect, useState, type ReactNode } from "react"
 import { ArrowDown, ArrowRight, Mail, Menu, Phone, X } from "lucide-react"
 import { lt } from "@/content-lt"
-import { allFaq, faqGroups, navigation, pages, services } from "./content"
+import { allFaq, faqGroups, mainNavigation, navigation, pages, readingNavigation, services } from "./content"
 
 const pageUrl = (path: string) =>
   path === "/" ? path : path.replace(/\/?(#.*)?$/, "/$1")
@@ -660,9 +661,9 @@ export function Site({ path = "/" }: { path?: string }) {
           </a>
           <nav
             aria-label="Pagrindinis meniu"
-            className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-6"
+            className="hidden items-center gap-7 lg:flex xl:gap-9"
           >
-            {navigation.map(([href, text]) => (
+            {mainNavigation.map(([href, text]) => (
               <a
                 key={href}
                 href={pageUrl(href)}
@@ -671,11 +672,12 @@ export function Site({ path = "/" }: { path?: string }) {
                     ? "page"
                     : undefined
                 }
-                className="nav-link py-2"
+                className="nav-link py-2 text-lg font-bold tracking-tight"
               >
                 {text}
               </a>
             ))}
+            <MoreMenu path={path} />
           </nav>
           <div className="flex items-center gap-3">
             {contact.phone && (
@@ -706,21 +708,23 @@ export function Site({ path = "/" }: { path?: string }) {
             aria-label="Mobilusis meniu"
             className={`${wrap} grid max-h-[calc(100svh-6.5rem)] overflow-y-auto overscroll-contain border-t border-foreground pb-6 lg:hidden`}
           >
-            {[...navigation, ["/kontaktai", "Kontaktai"]].map(
+            {mainNavigation.map(
               ([href, text]) => (
                 <a
                   key={href}
-                  className="flex min-h-14 items-center justify-between border-b border-foreground/20 text-xl"
+                  className="flex min-h-[4.5rem] items-center justify-between border-b border-foreground/20 text-3xl font-bold tracking-tight"
                   href={pageUrl(href)}
                   aria-current={path === href ? "page" : undefined}
                 >
                   {text}
-                  {path === href && <span aria-hidden="true" className="size-2 rounded-full bg-[var(--signal)]" />}
+                  {path === href ? <span aria-hidden="true" className="size-2.5 rounded-full bg-[var(--signal)]" /> : <ArrowRight className="size-6" aria-hidden="true" />}
                 </a>
               )
             )}
             <a href="/kontaktai/" className="mt-6 inline-flex min-h-14 items-center justify-center gap-3 rounded-md bg-foreground px-6 font-semibold" style={{ color: "var(--background)" }}>{siteCopy.ctaShort}<ArrowRight className="size-4" aria-hidden="true" /></a>
             {contact.phone && <a href={phoneHref} className="mt-3 inline-flex min-h-14 items-center justify-center gap-3 rounded-md border border-foreground/40 px-6 font-semibold"><Phone className="size-4" aria-hidden="true" />{contact.phone}</a>}
+            <p id="meniu-skaitymui" className="mt-7 font-semibold">Paskaityti</p>
+            <ul aria-labelledby="meniu-skaitymui" className="mt-1 grid grid-cols-2 gap-x-5">{readingNavigation.map(([href, text]) => <li key={href}><a href={pageUrl(href)} aria-current={path === href ? "page" : undefined} className="flex min-h-11 items-center text-base text-muted-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground">{text}</a></li>)}</ul>
           </nav>
         )}
       </header>

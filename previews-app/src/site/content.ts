@@ -1,16 +1,20 @@
 import type { MediaId } from "./mediaSlots.js"
 import { botOffer, prices } from "./pricing.js"
 import { posts } from "./posts.js"
-export const navigation = [
+// The pages that sell stand out in the menu; the pages for reading are quieter ("Daugiau" on a computer, small links on a phone).
+export const mainNavigation = [
   ["/paslaugos", "Paslaugos"],
+  ["/kainos", "Kainos"],
   ["/darbai", "Darbai"],
+] as const
+export const readingNavigation = [
   ["/biblioteka", "Biblioteka"],
   ["/procesas", "Procesas"],
-  ["/kainos", "Kainos"],
   ["/blogas", "Blogas"],
   ["/apie-mus", "Apie mus"],
   ["/duk", "DUK"],
 ] as const
+export const navigation = [...mainNavigation, ...readingNavigation] as const
 
 export const pages: Record<
   string,

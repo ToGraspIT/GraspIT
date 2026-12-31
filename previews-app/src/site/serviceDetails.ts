@@ -87,8 +87,8 @@ export const details: Record<ServiceKind, Detail> = {
     plain: { what: "Darbą, kurį kartojate kiekvieną dieną, perduodame programai su dirbtiniu intelektu (AI). Ji gali perskaityti laišką, suprasti, ko klientas nori, ir paruošti atsakymą. Ten, kur sutariame, paskutinį žodį tariate jūs.", example: "Klientas laišku klausia kainos. Programa paruošia atsakymą, o jums lieka jį perskaityti ir išsiųsti." },
     gets: [["Ką gaunate", "Vieną veikiantį procesą ir sutartą būdą, kaip tikrinsime rezultatą."],["Ką darote jūs", "Papasakojate, kaip darbas vyksta dabar, ir patvirtinate, kur sprendimą priima žmogus."],["Ko kainoje nėra", "Įrankių mokesčių (pvz., n8n, Make, AI naudojimo): juos mokate tiekėjams tiesiogiai."]],
     packages: [
-      { name: "Pirmas procesas", price: "€490", text: "Vienas veikiantis procesas, jungiantis iki 2 sistemų." },
-      { name: "Automatizavimo paketas", price: "nuo €1 500", text: "3–5 procesai, sujungti į vieną darbo eigą." },
+      { name: "Pirmas procesas", price: "€400", text: "Vienas veikiantis procesas, jungiantis iki 2 sistemų." },
+      { name: "Automatizavimo paketas", price: "nuo €1 100", text: "3–5 procesai, sujungti į vieną darbo eigą." },
       { name: "Automatizacijų priežiūra", price: "€90 per mėnesį", text: "Stebėjimas, pataisymai ir smulkūs pakeitimai." },
     ],
     fit: { eyebrow: "Kam tinka", heading: "„Tą patį darbą darome kiekvieną dieną.“", items: [
@@ -96,7 +96,7 @@ export const details: Record<ServiceKind, Detail> = {
       { title: "Rankiniu būdu perkeliami duomenys", text: "Informacija iš laiško ar formos kopijuojama į kitą sistemą ar lentelę.", example: "Pavyzdys: užklausos iš pašto į užsakymų lentelę." },
       { title: "Žingsniai, kuriuos lengva pamiršti", text: "Priminimai, patvirtinimai ir tolesni veiksmai, kurie priklauso nuo žmogaus atminties.", example: "Pavyzdys: atsakymas klientui po savaitės." },
     ] },
-    included: { note: "Pirmas procesas – €490. Tikslią sumą užrašome pasiūlyme prieš darbą. Įrankių mokesčius mokate tiekėjams tiesiogiai.", items: [
+    included: { note: "Pirmas procesas – €400. Tikslią sumą užrašome pasiūlyme prieš darbą. Įrankių mokesčius mokate tiekėjams tiesiogiai.", items: [
       "Aptariame, kaip darbas vyksta dabar ir kokiomis priemonėmis naudojatės",
       "Pradedame nuo vienos užduoties",
       "Sutariame, kaip tikrinsime rezultatą",
@@ -105,7 +105,7 @@ export const details: Record<ServiceKind, Detail> = {
     ] },
     faq: { heading: "Apie automatizaciją.", items: [
       { q: "Ar AI atsakys klientams be žmogaus?", a: "Tik ten, kur tai sutariame. Kiekvienai užduočiai nusprendžiame, kur sprendimą patvirtina žmogus." },
-      { q: "Kiek tai kainuos?", a: "Pirmas procesas – €490, 3–5 procesų paketas – nuo €1 500, priežiūra – €90 per mėnesį. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą." },
+      { q: "Kiek tai kainuos?", a: "Pirmas procesas – €400, 3–5 procesų paketas – nuo €1 100, priežiūra – €90 per mėnesį. Tikslią sumą užrašome pasiūlyme prieš pradėdami darbą." },
       { q: "Ką daryti su slaptais duomenimis?", a: "Slaptažodžių ir slaptų duomenų per svetainės formą nesiųskite. Kokie duomenys naudojami, sutariame iš anksto." },
     ] },
     questions: [

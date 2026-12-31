@@ -48,7 +48,7 @@ export const pages: Record<
     title: "AI automatizacija verslui | GetIT",
     heading: "Darbo procesų automatizavimas",
     intro:
-      "Automatizuojame laiškų ir darbo procesus pasitelkdami dirbtinį intelektą. Pradedame nuo vienos aiškios užduoties: pirmas automatizuotas procesas kainuoja €490.",
+      "Automatizuojame laiškų ir darbo procesus pasitelkdami dirbtinį intelektą. Pradedame nuo vienos aiškios užduoties: pirmas automatizuotas procesas kainuoja €400.",
     label: "AI automatizacija",
   },
   "/paslaugos/programos": {
@@ -171,14 +171,14 @@ export const pages: Record<
   },
   "/biblioteka": {
     title: "Asmeninių projektų biblioteka | GetIT",
-    heading: "Idėjos, kurioms norėjosi parašyti kodą.",
-    intro: "Asmeniniai Nojaus projektai ir technologijų eksperimentai — nuo AI įrankių iki web platformų. Kuriu iš smalsumo, mokydamasis ir bandydamas savo idėjas.",
+    heading: "Idėjos, kurias norėjosi išbandyti.",
+    intro: "Reklamų idėjos, asmeniniai Nojaus projektai ir eksperimentai: nuo optinės iliuzijos iki AI įrankių. Viskas prasidėjo nuo „o kas, jeigu…“",
     label: "Biblioteka",
   },
   "/darbai": {
-    title: "Atlikti darbai – Colorlisse ir Kalvita | GetIT",
+    title: "Atlikti darbai – svetainės ir reklamos | GetIT",
     heading: "Atlikti darbai",
-    intro: "El. parduotuvė ir paslaugų svetainė: skirtingi verslai, skirtingi lankytojo keliai. Pažiūrėkite, kam skirtas kiekvienas projektas ir kaip jis veikia.",
+    intro: "Svetainės, reklamos ir pokalbių botas, kuriuos sukūrėme klientams. Atverkite, paspauskite ir pažiūrėkite patys.",
     label: "Darbai",
   },
   "/darbai/colorlisse": {
@@ -223,7 +223,7 @@ export const pages: Record<
     title: "Aptarkime jūsų svetainę | GetIT kontaktai",
     heading: "Rašykite arba skambinkite",
     intro:
-      "Ką siūlote, kam parduodate ir ką turėtų padėti pasiekti svetainė? Trumpas projekto aprašymas – gera pokalbio pradžia.",
+      "Pasirinkite, kaip jums patogiau: tiesiogiai arba per trumpą formą.",
     label: "Kontaktai",
   },
 }
@@ -271,7 +271,7 @@ export const services: Service[] = [
     title: "AI automatizacija",
     text: "Kai pasikartojantys laiškai ar procesai atima per daug laiko.",
     gets: "Vieną veikiantį procesą, pavyzdžiui, parengtus atsakymų į laiškus juodraščius. Ten, kur sutariame, sprendimą patvirtinate jūs.",
-    price: "nuo €490",
+    price: "nuo €400",
     number: "06",
     group: "apps",
     media: "serviceAutomation",

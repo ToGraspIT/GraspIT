@@ -9,10 +9,14 @@ export const adsPage = "/paslaugos/facebook-reklamos/"
 // Real figures from Ads Manager, Viltauta, 1–29 December 2026 (all three ads of one campaign, read on 29 December).
 // The price per 1 000 people is spend divided by people reached. Never round in our favour or add estimated results here.
 const ads = [
-  { src: "/ads/meta-1", name: "Tikra žaliuzė", people: "7 935", spent: "€31,97", per: 4.03, note: "Pigiausia. Ją rodėme toliau." },
+  { src: "/ads/meta-1", name: "Tikra žaliuzė", people: "7 935", spent: "€31,97", per: 4.03, note: "Pigiausia iš trijų. Ją rodėme toliau." },
   { src: "/ads/meta-3", name: "Kalėdinė", people: "3 587", spent: "€25,95", per: 7.23, note: "Graži, bet brangesnė." },
-  { src: "/ads/meta-2", name: "DI sukurtas kambarys", people: "3 853", spent: "€36,35", per: 9.43, note: "Brangiausia. Ją išjungėme." },
+  { src: "/ads/meta-2", name: "DI sukurtas kambarys", people: "3 853", spent: "€36,35", per: 9.43, note: "Brangiausia iš trijų. Ją išjungėme." },
 ]
+// "From" price per 1 000 impressions (not people), from all Viltauta ads in the account (Ads Manager, whole period, read on
+// 31 December 2026). Cheapest: €7,43 for 15 787 impressions (awareness video, August 2025) = €0,47, shown as "from €0,50".
+// Dearest: €36,35 for 5 745 (AI room, December 2026) = €6,33. Change these only with new real figures.
+const perThousandViews = { from: "€0,50", cheapest: "€0,47", dearest: "€6,33" }
 const euro = (value: number) => `€${value.toFixed(2).replace(".", ",")}`
 
 // Three real ads side by side: press one to play it and see what it cost.
@@ -30,8 +34,10 @@ export function AdsResults({ home = false }: { home?: boolean }) {
     video?.play().catch(() => setPlaying(false))
   }
   return <section className="py-14 md:py-20" aria-labelledby="ads-heading"><div className={wrap}>
-    <h2 id="ads-heading" className="max-w-[20ch] text-3xl leading-tight font-bold tracking-tight md:text-5xl">Trys reklamos. Pigiausia buvo tikra žaliuzė.</h2>
-    <div className="mt-9 grid items-center gap-10 md:mt-12 lg:grid-cols-2 lg:gap-16">
+    <h2 id="ads-heading" className="max-w-[20ch] text-3xl leading-tight font-bold tracking-tight md:text-5xl">1 000 parodymų – nuo {perThousandViews.from}.</h2>
+    <p className="mt-5 max-w-[62ch] text-lg leading-relaxed">Kiekviena reklama kitokia, todėl tai ne garantija. Pigiausios Viltautos reklamos 1 000 parodymų kainavo {perThousandViews.cheapest}, brangiausios – {perThousandViews.dearest}. Tas pats žmogus reklamą gali pamatyti kelis kartus.</p>
+    <p className="mt-8 text-xl font-semibold">Trys gruodžio reklamos, skirtos žinutėms gauti</p>
+    <div className="mt-5 grid items-center gap-10 md:mt-6 lg:grid-cols-2 lg:gap-16">
       <div role="group" aria-label="Pasirinkite reklamą" className="grid grid-cols-3 items-center gap-2 sm:gap-4">{ads.map((ad, index) => <button key={ad.src} type="button" aria-pressed={active === index} aria-controls="ads-numbers" aria-label={`${ad.name}: ${active === index && playing ? "sustabdyti" : "paleisti"} reklamą`} onClick={() => choose(index)} className="ad-poster">
         <video ref={element => { videos.current[index] = element }} src={`${ad.src}.mp4`} poster={`${ad.src}.jpg`} muted loop playsInline preload="none" width={540} height={960} />
         {!(active === index && playing) && <span aria-hidden="true"><Play className="size-5 fill-current" /></span>}

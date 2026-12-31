@@ -89,7 +89,7 @@ export function Footer({ links }: { links: readonly Item[] }) {
         </div>
         <nav aria-label="Socialiniai tinklai" className="fm-social"><span>Sekite mus</span><a href={social.instagram} aria-label="GetIT Instagram (@tograspit)"><InstagramIcon className="size-5" />Instagram</a><a href={social.tiktok} aria-label="GetIT TikTok (@tograspit)"><TikTokIcon className="size-5" />TikTok</a></nav>
         <div className="fm-meta">
-          <span className="fm-dim">© GetIT · Svetainės ir pokalbių botai verslui{contact.email && ` · ${contact.email}`}</span>
+          <span className="fm-dim">© GetIT · Programos jūsų verslui{contact.email && ` · ${contact.email}`}</span>
           <nav aria-label="Teisinė informacija" className="fm-legal"><a href="/privatumo-politika/">Privatumo politika</a><a href="/slapukai/">Slapukai</a></nav>
         </div>
         <Wordmark />

@@ -26,7 +26,7 @@ function BriefForm({ search }: { search: string | null }) {
   const [service, setService] = useState(initial.service)
   const [answers, setAnswers] = useState(initial.answers)
   const [message, setMessage] = useState(() => draftInquiry(initial.answers, initial.context) || initial.brief || (initial.context.package ? `Dominantis paketas: ${initial.context.package}.` : ""))
-  const [wizard, setWizard] = useState(!completeInquiry(initial.answers) && !initial.brief)
+  const [wizard, setWizard] = useState(false)
   const [editing, setEditing] = useState(!completeInquiry(initial.answers))
   const [dirty, setDirty] = useState(false)
   const [pendingDraft, setPendingDraft] = useState("")
@@ -96,19 +96,19 @@ function BriefForm({ search }: { search: string | null }) {
   return <div>
     {initial.context.package && <p className="mb-6 rounded-md border border-[var(--raise-border)] bg-[var(--raise)] px-4 py-3 text-foreground">Pasirinkote paketą: <strong>{initial.context.package}</strong></p>}
     <section hidden={!wizard} aria-labelledby="contact-finder-heading">
-      <p className="ux-eyebrow max-md:hidden">Lengvesnė užklausos pradžia</p>
+      <p className="ux-eyebrow max-md:hidden">Neprivaloma pagalba</p>
       <h2 id="contact-finder-heading" className="mt-4 text-3xl max-md:sr-only font-bold tracking-tight md:text-4xl">Nereikia galvoti, ką parašyti.</h2>
       <p className="mt-4 max-w-[65ch] text-lg leading-relaxed text-muted-foreground max-md:hidden">Atsakykite į 3 trumpus klausimus, ir iš jūsų pasirinkimų paruošime projekto aprašymą. Beliks įrašyti vardą ir el. paštą. Tekstą galėsite pataisyti.</p>
       <div className="mt-6">{wizard && <PackageFinder initialAnswers={answers} onComplete={finish} />}</div>
-      <button type="button" onClick={() => setWizard(false)} className="mt-4 min-h-11 text-sm font-semibold underline underline-offset-4">{message ? "Grįžti į formą nekeičiant aprašymo" : "Praleisti klausimus ir pildyti pačiam"}</button>
+      <button type="button" onClick={() => setWizard(false)} className="mt-4 min-h-11 text-sm font-semibold underline underline-offset-4">{message ? "Grįžti į formą nekeičiant aprašymo" : "Praleisti klausimus ir rašyti pačiam"}</button>
     </section>
     <form hidden={wizard} ref={formRef} onSubmit={submit} className="space-y-5" aria-labelledby="brief-heading">
-      <p className="ux-eyebrow">{completeInquiry(answers) ? "Liko tik kontaktai" : "Jūsų projekto pradžia"}</p>
-      <h2 ref={headingRef} tabIndex={-1} id="brief-heading" className="scroll-mt-28 text-3xl font-bold tracking-tight outline-none md:text-4xl">{completeInquiry(answers) ? "Aprašymą paruošėme. Kaip su jumis susisiekti?" : "Kas jums šiuo metu trukdo?"}</h2>
-      <p className="leading-relaxed text-muted-foreground">{completeInquiry(answers) ? "Panaudojome klausimyno atsakymus. Jei tekstas tinka, nieko papildomai rašyti nereikia: užtenka jūsų vardo ir el. pašto." : "Galite parašyti savais žodžiais arba pasinaudoti trimis klausimais: jie padės paruošti aprašymą už jus."}</p>
+      <p className="ux-eyebrow">{completeInquiry(answers) ? "Liko tik kontaktai" : "Arba palikite žinutę"}</p>
+      <h2 ref={headingRef} tabIndex={-1} id="brief-heading" className="scroll-mt-28 text-3xl font-bold tracking-tight outline-none md:text-4xl">{completeInquiry(answers) ? "Aprašymą paruošėme. Kaip su jumis susisiekti?" : "Parašykite savais žodžiais."}</h2>
+      <p className="leading-relaxed text-muted-foreground">{completeInquiry(answers) ? "Panaudojome klausimyno atsakymus. Jei tekstas tinka, nieko papildomai rašyti nereikia: užtenka jūsų vardo ir el. pašto." : "Užtenka vardo, el. pašto ir vieno sakinio."}</p>
       <div className="rounded-md border border-foreground/20 bg-secondary p-4">
         {completeInquiry(answers) && <><p className="text-sm font-semibold">Jūsų pasirinkimai</p><ul className="mt-3 flex flex-wrap gap-2">{inquirySummary(answers).map(label => <li key={label} className="rounded border border-foreground/20 bg-background px-3 py-1 text-xs">{label}</li>)}</ul></>}
-        <button type="button" onClick={() => setWizard(true)} className="min-h-11 text-sm font-semibold underline underline-offset-4">{completeInquiry(answers) ? "Pakeisti klausimyno atsakymus" : "Padėti man užpildyti aprašymą"}</button>
+        <button type="button" onClick={() => setWizard(true)} className="min-h-11 text-left text-sm font-semibold underline underline-offset-4">{completeInquiry(answers) ? "Pakeisti klausimyno atsakymus" : "Nežinote, ką rašyti? 3 klausimai paruoš tekstą už jus (neprivaloma)"}</button>
       </div>
       {pendingDraft && <div className="rounded-md border border-foreground/30 bg-secondary p-4" role="status"><p className="text-sm leading-relaxed">Jūsų pataisytą tekstą išsaugojome. Ar pakeisti jį nauju aprašymu pagal atnaujintus atsakymus?</p><div className="mt-3 flex flex-wrap gap-4"><button type="button" onClick={() => { setMessage(pendingDraft); setPendingDraft(""); setDirty(false); setEditing(false) }} className="min-h-11 text-sm font-semibold underline">Naudoti naują aprašymą</button><button type="button" onClick={() => setPendingDraft("")} className="min-h-11 text-sm font-semibold underline">Palikti mano tekstą</button></div></div>}
       <fieldset disabled={busy} className="space-y-5 disabled:opacity-60">
@@ -118,7 +118,7 @@ function BriefForm({ search }: { search: string | null }) {
         <div className="rounded-md border border-foreground/25 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-lg font-semibold">Jūsų projekto aprašymas</h3>{completeInquiry(answers) && <span className="text-xs text-muted-foreground">Paruoštas iš jūsų atsakymų</span>}</div>
           {!editing && <p className="mt-4 whitespace-pre-line text-sm leading-7">{message}</p>}
-          <label hidden={!editing} className="mt-3 block text-sm font-medium" htmlFor="brief-project">{completeInquiry(answers) ? "Pataisykite tekstą, jei norite" : "Aprašykite situaciją, o sprendimą ieškosime kartu."}<textarea id="brief-project" name="message" value={message} onChange={event => { setMessage(event.target.value); setDirty(true) }} required={editing} minLength={10} maxLength={3000} rows={8} aria-describedby="brief-help" placeholder="Trumpai apie jūsų veiklą ir norimą rezultatą…" className={field} /></label>
+          <label hidden={!editing} className="mt-3 block text-sm font-medium" htmlFor="brief-project">{completeInquiry(answers) ? "Pataisykite tekstą, jei norite" : "Aprašykite situaciją, o sprendimą ieškosime kartu."}<textarea id="brief-project" name="message" value={message} onChange={event => { setMessage(event.target.value); setDirty(true) }} required={editing} minLength={10} maxLength={3000} rows={5} aria-describedby="brief-help" placeholder="Trumpai apie jūsų veiklą ir norimą rezultatą…" className={field} /></label>
           {message && <button type="button" onClick={() => setEditing(!editing)} className="mt-3 min-h-11 text-sm font-semibold underline underline-offset-4">{editing ? "Baigti redaguoti" : "Noriu pataisyti tekstą"}</button>}
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{completeInquiry(answers) ? "Jei aprašymas tinka, galite jo nekeisti." : "Užtenka kelių sakinių. Techninių žinių nereikia."}</p>
         </div>

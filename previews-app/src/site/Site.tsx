@@ -14,6 +14,7 @@ import { MobileCallBar, Testimonials, TrustStrip } from "./Trust"
 import { BackToTop } from "./BackToTop"
 import { Footer } from "./Footer"
 import { PageBackdrop, pageBackdrops } from "./PageBackdrop"
+import { KeyPrices } from "./KeyPrices"
 import { Media } from "./Media"
 import { hasMedia, type MediaId } from "./mediaSlots"
 import { ServiceIndex } from "./ServiceIndex"
@@ -26,9 +27,10 @@ import { AdsAndBot, AdsResults } from "./AdsResults"
 import { BotBanner, BotPrice, BotShowcase, OfferBar } from "./BotOffer"
 import { PriceAnatomy } from "./PriceAnatomy"
 import { ContactBrief } from "./ContactBrief"
+import { AdWall, viltautaAds, viltautaPosts } from "./AdWall"
 import { BlogIndex, BlogPost, RelatedArticles } from "./Blog"
 import { useEffect, useState, type ReactNode } from "react"
-import { ArrowDown, ArrowRight, Menu, Phone, X } from "lucide-react"
+import { ArrowDown, ArrowRight, Mail, Menu, Phone, X } from "lucide-react"
 import { lt } from "@/content-lt"
 import { allFaq, faqGroups, navigation, pages, services } from "./content"
 
@@ -123,8 +125,8 @@ function Home() {
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
         <div className="hero-copy lg:col-span-12">
           <p className={eyebrow}>GetIT · Svetainės, pokalbių botai, reklama</p>
-          <h1 className="mt-8 max-w-[22ch] text-[clamp(2.4rem,4.8vw,4.6rem)] font-bold leading-[1.05] tracking-[-.045em]">Svetainės ir pokalbių botai, kurie dirba už jus</h1>
-          <p className="mt-7 max-w-[43ch] text-lg leading-relaxed md:text-xl">Svetainė parodo, ką darote. Botas atsako klientams ir paima jų numerius. Kainą žinote prieš pradėdami darbą.</p>
+          <h1 className="mt-8 max-w-[14ch] text-[clamp(2.75rem,6.6vw,6.4rem)] font-bold leading-[1] tracking-[-.045em]">Programos jūsų verslui</h1>
+          <p className="mt-7 max-w-[43ch] text-lg leading-relaxed md:text-xl">Svetainė parodo, ką darote. Botas atsako klientams. Automatizacija perima pasikartojančius darbus. Kainą žinote prieš pradėdami darbą.</p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href="/kontaktai/" className="hero-primary cta-glow inline-flex min-h-[52px] items-center justify-center gap-3 rounded-md px-6 py-3 font-semibold">{siteCopy.cta}<ArrowRight className="size-4" /></a>
             <Link href="/paslaugos/ai-asistentas/">Pamatyti botą</Link>
@@ -200,11 +202,13 @@ function Pricing() {
       <div className={`${wrap} grid gap-8 md:grid-cols-2`}>
         <div>
           <h3 className="mb-3 text-2xl font-bold">Kas skaičiuojama atskirai?</h3>
-          <p className="leading-relaxed text-muted-foreground">Domenas, talpinimas, mokamų paslaugų mokesčiai ir papildomas turinio rengimas, jei jie neįvardyti pasiūlyme.</p>
+          <p className="text-4xl font-bold tracking-tight md:text-5xl">Domenas ir talpinimas</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">Juos mokate tiekėjams patys. Taip pat atskirai: mokamų paslaugų mokesčiai ir papildomas turinio rengimas, jei jų nėra pasiūlyme.</p>
         </div>
         <div>
           <h3 className="mb-3 text-2xl font-bold">Priežiūra po paleidimo</h3>
-          <p className="leading-relaxed text-muted-foreground">Priežiūra – €25 per mėnesį: atnaujinimai, atsarginės kopijos, veikimo stebėjimas ir iki 30 min. smulkių darbų. SEO ir priežiūra – €149 per mėnesį. Talpinimą ir domeną mokate jų tiekėjams patys.</p>
+          <p className="text-4xl font-bold tracking-tight md:text-5xl">€25 <span className="text-lg font-semibold tracking-normal">per mėnesį</span></p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">Atnaujinimai, atsarginės kopijos, veikimo stebėjimas ir iki 30 min. smulkių darbų. Kartu su SEO – €149 per mėnesį.</p>
           <Link href="/duk/#prieziura">Apie pagalbą ir priežiūrą</Link>
         </div>
       </div>
@@ -457,11 +461,15 @@ function Contact() {
     >
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div className="order-1 min-w-0 rounded-lg bg-background p-3 sm:p-5 md:p-8">
-          <ContactBrief />
-          {(readyPhone || readyEmail) && <div className="mt-8 border-t border-foreground/20 pt-6"><p className="mb-3 text-sm text-muted-foreground">Norite susisiekti tiesiogiai?</p>
-            {readyPhone && <a href={phoneHref} className="inline-flex min-h-11 items-center gap-3 font-semibold"><Phone className="size-5" aria-hidden="true" />{contact.phone}</a>}
-            {readyEmail && <p className="mt-3"><a className={linkStyle} href={`mailto:${contact.email}`}>{contact.email}<ArrowRight className="size-4" /></a></p>}
+          {(readyPhone || readyEmail) && <div className="mb-8 rounded-lg bg-foreground p-5 text-white sm:p-7">
+            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">{readyPhone ? "Paprasčiausia – paskambinti." : "Paprasčiausia – parašyti laišką."}</h2>
+            <p className="mt-2 leading-relaxed">Jokių formų ir klausimų. Papasakokite, ko reikia, o mes pasakysime, kiek tai kainuotų.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {readyPhone && <a href={phoneHref} style={{ color: "var(--foreground)" }} className="inline-flex min-h-14 items-center gap-3 rounded-md bg-white px-5 text-xl font-bold"><Phone className="size-5" aria-hidden="true" />{contact.phone}</a>}
+              {readyEmail && <a href={`mailto:${contact.email}`} className="inline-flex min-h-14 items-center gap-3 rounded-md border border-white/60 px-5 text-lg font-semibold break-all text-white"><Mail className="size-5 shrink-0" aria-hidden="true" />{contact.email}</a>}
+            </div>
           </div>}
+          <ContactBrief />
 
         </div>
         <div className="order-2">
@@ -552,11 +560,22 @@ function Work() {
       <p className="mb-8 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Atverkite projekto pristatymą: pamatysite, kam skirta svetainė, iš kokių dalių ji sudaryta ir kodėl padaryta būtent taip.</p>
       <ProjectGallery />
     </Section>
-    <Section number="02" label="Daugiau darbų" title="Paleistos svetainės Lenkijos klientams." sand>
+    <Section number="02" label="Reklama" title="Viltauta: reklamos, įrašai ir pokalbių botas." sand>
+      <p className="mb-8 max-w-[62ch] text-lg leading-relaxed">Žaliuzių ir roletų įmonei iš Kretingos kuriame reklamas ir įrašus „Facebook“, „Instagram“ ir „TikTok“, o į klientų žinutes atsako mūsų botas. Paspauskite video ir pažiūrėkite.</p>
+      <AdWall ads={viltautaAds} />
+      <h3 className="mt-14 text-2xl font-bold tracking-tight">Įrašai su nuotraukomis</h3>
+      <ul className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">{viltautaPosts.map(post => <li key={post.src}><img src={`/ads/${post.src}.jpg`} alt={post.alt} width={720} height={900} loading="lazy" decoding="async" className="w-full rounded-lg" /></li>)}</ul>
+      <div className="mt-10 grid gap-6 rounded-lg bg-foreground p-6 text-white md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:p-9">
+        <p className="text-[clamp(3.5rem,8vw,6rem)] leading-none font-bold tracking-[-.05em] tabular-nums">7 935</p>
+        <div><p className="max-w-[46ch] text-lg leading-relaxed">žmonės per gruodį pamatė vieną Viltautos reklamą. Ji kainavo €31,97.</p>
+          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2"><a href="/paslaugos/facebook-reklamos/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Visi reklamų skaičiai<ArrowRight className="size-4" aria-hidden="true" /></a><a href="/paslaugos/ai-asistentas/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Kaip veikia botas<ArrowRight className="size-4" aria-hidden="true" /></a></div></div>
+      </div>
+    </Section>
+    <Section number="03" label="Daugiau darbų" title="Paleistos svetainės Lenkijos klientams.">
       <p className="mb-8 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Kiekvienai iš jų atnaujintas dizainas gyvoje svetainėje.</p>
       <MoreWorks kind="live" />
     </Section>
-    <Section number="03" label="Dizaino pasiūlymai" title="Dizainai, kurie dar nepaleisti.">
+    <Section number="04" label="Dizaino pasiūlymai" title="Dizainai, kurie dar nepaleisti." sand>
       <p className="mb-8 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Tai dizaino pasiūlymai: jie nėra paleisti klientų svetainėse.</p>
       <MoreWorks kind="proposals" />
     </Section>
@@ -625,7 +644,7 @@ export function Site({ path = "/" }: { path?: string }) {
           className={`${wrap} flex items-center justify-between gap-4 text-sm`}
         >
           <OfferBar />
-          <span className="max-md:hidden">Svetainės, pokalbių botai ir reklama</span>
+          <span className="max-md:hidden">Programos jūsų verslui</span>
         </div>
       </div>
       <header data-hidden={navHidden && !menu ? "true" : undefined} className="site-header sticky top-0 z-40 border-b border-foreground bg-background/95 backdrop-blur">
@@ -738,14 +757,14 @@ export function Site({ path = "/" }: { path?: string }) {
                 <h1 className={path.startsWith("/blogas/") ? "mt-5 mb-8 max-w-[24ch] text-[clamp(1.9rem,5vw,4.6rem)] leading-[1.02] font-bold tracking-[-.045em]" : "mt-5 mb-8 max-w-[20ch] text-[clamp(2rem,7vw,6.4rem)] leading-[.98] font-bold tracking-[-.05em]"}>
                   {page.heading}
                 </h1>
-                <div className={`grid gap-6 border-t pt-6 lg:grid-cols-12 ${photo ? "border-white/70" : "border-foreground"}`}>
+                {path === "/kainos" ? <KeyPrices /> : <div className={`grid gap-6 border-t pt-6 lg:grid-cols-12 ${photo ? "border-white/70" : "border-foreground"}`}>
                   <span className="hidden lg:col-span-3 lg:block">
                     <ArrowDown className="size-6" />
                   </span>
                   <p className="max-w-[65ch] text-xl leading-relaxed lg:col-span-8">
                     {page.intro}
                   </p>
-                </div>
+                </div>}
               </div>
             </section>
             {path.startsWith("/paslaugos") && <Services path={path} />}

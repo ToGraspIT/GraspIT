@@ -6,14 +6,15 @@ import { hasMedia } from "./mediaSlots"
 const wrap = "mx-auto max-w-[1280px] px-5 md:px-8"
 const eyebrow = "text-xs font-bold uppercase tracking-[.16em]"
 
-// Why clients come to us, and the services that answer each need.
-const needs: [title: string, text: string, hrefs: string[]][] = [
-  ["Noriu greičiau atsakyti klientams.", "Pokalbių botas atsako pagal jūsų informaciją, paima numerį ir praneša, kam paskambinti.", ["ai-asistentas", "telegram-discord-botai"]],
-  ["Noriu naujos svetainės.", "Sudėliojame puslapius ir meniu, parašome kodą, paleidžiame. Svetainės ir el. parduotuvės gerai atrodo ir telefone.", ["svetaines", "el-parduotuves"]],
-  ["Noriu atnaujinti seną.", "Atnaujiname dizainą ir struktūrą, taip pat WordPress svetainių. Kas veikia, tą paliekame.", ["svetainiu-atnaujinimas", "seo-prieziura", "kibernetinis-saugumas", "ai-matomumas"]],
-  ["Noriu, kad būtų mažiau rankinio darbo.", "Pasikartojančius darbus atiduodame programai. Pradedame nuo vieno konkretaus poreikio.", ["programos", "ai-agentai", "integracijos", "duomenu-analitika"]],
-  ["Noriu, kad mane pastebėtų.", "Sukuriame video ir paleidžiame reklamas „Facebook“ ir „Instagram“.", ["facebook-reklamos", "judesio-reklamos", "3d-reklamos", "socialiniu-tinklu-paketas"]],
+// What clients come for. The first service answers the need and shows its price; the rest are quiet links under it.
+const needs: [title: string, slugs: string[]][] = [
+  ["Greitų atsakymų klientams", ["ai-asistentas", "telegram-discord-botai"]],
+  ["Naujos svetainės", ["svetaines", "el-parduotuves"]],
+  ["Atnaujintos svetainės", ["svetainiu-atnaujinimas", "seo-prieziura", "kibernetinis-saugumas", "ai-matomumas"]],
+  ["Mažiau rankinio darbo", ["ai-agentai", "integracijos", "duomenu-analitika", "programos"]],
+  ["Reklamos, kurią pastebi", ["facebook-reklamos", "judesio-reklamos", "3d-reklamos", "socialiniu-tinklu-paketas"]],
 ]
+const bySlug = (slug: string) => services.find(service => service.href === `/paslaugos/${slug}`)!
 
 export function About() {
   return <>
@@ -68,16 +69,15 @@ export function About() {
       <div className={wrap}>
         <p className={eyebrow}>03 / Ką darome</p>
         <h2 id="skills-heading" className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight">Ko pas mus ateinama ieškoti.</h2>
-        <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Dažniausiai kreipiasi tie, kam reikia naujos svetainės arba kas nori atnaujinti seną. Galime padėti ir su kitais darbais.</p>
-        <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
-          {needs.map(([title, text, hrefs]) => <article key={title} className="border-t border-foreground/25 pt-5">
-            <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
-            <p className="mt-4 max-w-[52ch] leading-relaxed text-muted-foreground">{text}</p>
-            <ul className="mt-5">{services.filter(service => hrefs.includes(service.href.replace("/paslaugos/", ""))).map(service => <li key={service.href} className="border-t border-foreground/15">
-              <a href={`${service.href}/`} className="flex min-h-12 items-center justify-between gap-4 py-2 font-semibold">{service.title}<ArrowRight aria-hidden="true" className="size-4 shrink-0" /></a>
-            </li>)}</ul>
-          </article>)}
-        </div>
+        <ul className="mt-10 border-b border-foreground/25 md:mt-12">
+          {needs.map(([title, [first, ...rest]]) => { const main = bySlug(first); return <li key={title} className="border-t border-foreground/25 py-6 md:py-8">
+            <a href={`${main.href}/`} className="group grid items-baseline gap-x-8 gap-y-2 lg:grid-cols-[minmax(0,1fr)_auto]">
+              <h3 className="text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.08] font-bold tracking-tight underline-offset-8 group-hover:underline">{title}</h3>
+              <span className="flex items-center gap-3 text-xl font-bold tabular-nums md:text-2xl">{main.price}<ArrowRight aria-hidden="true" className="size-5 shrink-0" /></span>
+            </a>
+            <p className="mt-2 flex flex-wrap items-center gap-x-6 text-muted-foreground"><span className="font-semibold text-foreground">{main.title}</span>{rest.map(slug => { const other = bySlug(slug); return <a key={slug} href={`${other.href}/`} className="inline-flex min-h-11 items-center underline decoration-foreground/30 underline-offset-4 hover:decoration-current">{other.title}</a> })}</p>
+          </li> })}
+        </ul>
       </div>
     </section>
     <section className="bg-secondary py-16 md:py-20" aria-labelledby="principles-heading">
@@ -90,7 +90,7 @@ export function About() {
             ["Sutartos darbų apimties", "Prieš pradėdami sutariame dėl apimties, kainos ir turinio."],
             ["Galimybės pateikti pastabas", "Kuriamą svetainę rodome darbo metu ir priimame pastabas."],
             ["Pagalbos po paleidimo", "Perduodame kodą ir turinį, o 30 dienų padedame."],
-          ].map(([title, text]) => <article key={title} className="border-t border-foreground/25 py-6"><h3 className="text-xl font-bold">{title}</h3><p className="mt-3 max-w-[52ch] leading-relaxed text-muted-foreground">{text}</p></article>)}
+          ].map(([title, text]) => <article key={title} className="border-t border-foreground/25 py-6"><h3 className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h3><p className="mt-3 max-w-[52ch] leading-relaxed text-muted-foreground">{text}</p></article>)}
         </div>
       </div>
     </section>

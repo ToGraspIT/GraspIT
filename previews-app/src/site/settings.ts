@@ -1,5 +1,6 @@
 const env = (import.meta as ImportMeta & { env: Record<string, string | undefined> }).env
-const email = (env.VITE_CONTACT_EMAIL ?? "").trim()
+// Public address chosen by Nojus on 31 December 2026.
+const email = (env.VITE_CONTACT_EMAIL ?? "tograsp.it@gmail.com").trim()
 const phone = (env.VITE_CONTACT_PHONE ?? "").trim()
 const booking = (env.VITE_BOOKING_URL ?? "").trim()
 export const bookingUrl = /^https:\/\/\S+$/.test(booking) ? booking : ""

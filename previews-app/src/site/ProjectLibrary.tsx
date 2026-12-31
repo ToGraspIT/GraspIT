@@ -2,12 +2,19 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { ArrowRight, ArrowUpRight, Bot, CarFront, ChartCandlestick, ChevronLeft, ChevronRight, Gem, Radar, Hammer, Handshake, Lightbulb, Palette, PencilLine, RotateCcw, Search, Shuffle, X } from "lucide-react"
 import { personalProjects, projectCategories, type PersonalProject, type ProjectCategory } from "./personalProjects"
 
+import { AdWall, adIdeas } from "./AdWall"
+
 const wrap = "mx-auto max-w-[1280px] px-5 md:px-8"
 
 // Every project uses the same surface. Green communicates actions and key takeaways.
 const icons: Record<string, typeof Hammer> = {
   foreman: Hammer, pensila: PencilLine, gintara: Gem, "python-bot": Bot, "trade-journal": ChartCandlestick, aiscan: Radar,
   refernet: Handshake, "car-market": CarFront, portfolio: Palette,
+}
+
+// Projects without a screenshot borrow one of the 3D objects made for the services.
+const objects: Record<string, string> = {
+  pensila: "chatbot", aiscan: "geo", "uzklausu-radaras": "seo", pitchcraft: "redesign", "idea-radar": "bots", sonara: "social", "trade-journal": "analytics", "python-bot": "ai",
 }
 
 // Bento rhythm: tile widths repeat 4-2 / 3-3 / 2-4 on a six-column grid.
@@ -85,6 +92,12 @@ export function ProjectLibrary() {
       </div>
     </section>
 
+    <section className="overflow-hidden bg-foreground py-14 text-white md:py-20" aria-labelledby="ideas-heading"><div className={wrap}>
+      <h2 id="ideas-heading" className="max-w-[16ch] text-4xl leading-none font-bold tracking-tight md:text-6xl">O kas, jeigu reklama būtų…</h2>
+      <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-white/85">…optinė iliuzija, multfilmas ar siaubo filmo pradžia? Šešios idėjos, kurias išbandėme. Paspauskite ir pažiūrėkite.</p>
+      <div className="mt-10"><AdWall ads={adIdeas} dark tilt /></div>
+    </div></section>
+
     <section className="bg-background py-12 md:py-16" aria-labelledby="library-heading">
       <div className={wrap}>
         <h2 id="library-heading" className="text-3xl font-bold tracking-tight md:text-4xl">Projektai ir jų istorijos</h2>
@@ -102,11 +115,14 @@ export function ProjectLibrary() {
         <div ref={gridRef} className="lib-grid mt-6 grid gap-4 md:grid-cols-6">
           {filtered.map((project, index) => {
             const Icon = icons[project.id] ?? Lightbulb
-            return <article key={project.id} id={project.id} style={{ "--reveal-delay": `${(index % 2) * 60}ms` } as CSSProperties} className={`lib-tile group relative flex flex-col overflow-hidden rounded-md p-6 md:p-8 ${spans[index % spans.length]}`}>
+            return <article key={project.id} id={project.id} style={{ "--reveal-delay": `${(index % 2) * 60}ms` } as CSSProperties} className={`lib-tile ${index % 4 === 0 ? "lib-tile-dark" : ""} group relative flex flex-col overflow-hidden rounded-md p-6 md:p-8 ${spans[index % spans.length]}`}>
               <div className="flex items-start justify-between gap-4">
                 <span className="lib-index" aria-hidden="true">{String(personalProjects.indexOf(project) + 1).padStart(2, "0")}<Icon className="size-5" /></span>
                 <span className="rounded-md border border-current/30 px-3 py-1 text-xs font-semibold opacity-80">{project.kind}</span>
               </div>
+              {project.screenshots?.[0]
+                ? <img src={project.screenshots[0].src} alt="" loading="lazy" decoding="async" className="lib-shot" />
+                : objects[project.id] && <img src={`/img/services/${objects[project.id]}.webp`} alt="" loading="lazy" decoding="async" className="lib-object" />}
               <p className="mt-6 text-xs font-bold uppercase tracking-[.12em] opacity-70">{project.category}</p>
               <h3 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
                 <button type="button" onClick={() => open(project.id)} aria-haspopup="dialog" className="text-left after:absolute after:inset-0 after:content-['']">{project.title}<span className="sr-only">: skaityti istoriją</span></button>

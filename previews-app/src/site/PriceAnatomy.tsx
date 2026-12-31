@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 import { ArrowRight, ArrowUp, ChevronLeft, ChevronRight } from "lucide-react"
 
 import { serviceGroups, services } from "./content"
 import { details, type ServiceKind } from "./serviceDetails"
-import { serviceIcons } from "./serviceIcons"
 
 // What raises each price, shortened from that service's own price note and price FAQ in serviceDetails.ts.
 // The website column repeats the FAQ answer on what raises a website's price.
@@ -26,38 +25,38 @@ const priced: Record<string, [kind: ServiceKind, raises: string[]]> = {
   "/paslaugos/socialiniu-tinklu-paketas": ["social", ["Daugiau judesio", "Sudėtingesni efektai"]],
 }
 
+// 3D objects made for these services (Higgsfield, 31 December 2026), on a transparent background.
+const objects: Record<ServiceKind, string> = {
+  websites: "website", shop: "shop", redesign: "redesign", seo: "seo", security: "security", geo: "geo", apps: "apps", ai: "ai",
+  integrations: "integrations", chatbot: "chatbot", analytics: "analytics", bots: "bots", meta: "meta", motion: "motion", ads3d: "ads3d", social: "social",
+}
 const heading = "ux-eyebrow mb-3 text-[var(--signal)]"
-const line = "relative rounded-lg px-4 py-3 font-semibold lg:before:absolute lg:before:top-1/2 lg:before:w-14 lg:before:border-t-2 lg:before:border-foreground/25"
-const arrow = "grid size-10 place-items-center rounded-md border border-foreground hover:bg-foreground hover:text-background md:size-12"
+const line = "price-slab rounded-lg px-4 py-3 font-semibold"
+const arrow = "grid size-12 place-items-center rounded-full border border-foreground bg-background hover:bg-foreground hover:text-background"
+const count = services.length
+const amountOf = (price: string) => price.replace(/^(nuo |Kaina (aptariama )?)/, "")
 
-// One service's price as a diagram: what is in it on the left, the price in the middle, what raises it on the right.
+// What one service's price covers, what raises it and what the client does.
 function Anatomy({ service }: { service: (typeof services)[number] }) {
   const [kind, raises] = priced[service.href]
   const detail = details[kind]
   const row = (start: string) => detail.gets.find(([label]) => label.startsWith(start))?.[1]
-  const amount = service.price.replace(/^(nuo |Kaina (aptariama )?)/, "")
   const outside = row("Ko kainoje")
   const time = row("Kiek")
   return <>
-    <div className="grid items-center gap-6 lg:grid-cols-[1fr_380px_1fr] lg:gap-x-14">
-      <div className="max-lg:order-2">
+    <h3 className="sr-only">{service.title}: {service.price}</h3>
+    <p className="mx-auto max-w-[52ch] text-center text-lg leading-relaxed md:text-xl">{row("Ką gau")}</p>
+    <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+      <div>
         <h4 className={heading}>Įeina į kainą</h4>
-        <ul className="grid gap-2.5">
-          {detail.included.items.map((item) => <li key={item} className={`${line} border-l-[6px] border-[var(--signal)] bg-background lg:before:left-full`}>{item}</li>)}
+        <ul className="grid gap-2.5 md:grid-cols-2">
+          {detail.included.items.map((item) => <li key={item} className={`${line} border-l-[6px] border-[var(--signal)] bg-background`}>{item}</li>)}
         </ul>
       </div>
-      <div className="flex flex-col items-center justify-center rounded-2xl bg-foreground p-7 text-center text-background max-lg:order-1 lg:aspect-square lg:rounded-full lg:p-9">
-        <h3 className="text-lg font-bold">{service.title}</h3>
-        <p className={`my-2 font-bold leading-[1.05] ${amount.length > 6 ? "text-4xl" : "text-7xl lg:text-[5.25rem]"}`}>
-          {service.price.startsWith("nuo ") && <span className="block text-lg font-semibold leading-none">nuo</span>}
-          {amount}
-        </p>
-        <p className="text-sm text-[#bfe8d8]">{row("Ką gau")}</p>
-      </div>
-      {raises.length > 0 && <div className="max-lg:order-3">
+      {raises.length > 0 && <div>
         <h4 className={heading}>Kas didina kainą</h4>
         <ul className="grid gap-2.5">
-          {raises.map((item) => <li key={item} className={`${line} flex items-start gap-2 border border-[var(--raise-border)] bg-[var(--raise)] lg:before:right-full`}><ArrowUp aria-hidden="true" className="mt-1 size-4 shrink-0" />{item}</li>)}
+          {raises.map((item) => <li key={item} className={`${line} flex items-start gap-2 border border-[var(--raise-border)] bg-[var(--raise)]`}><ArrowUp aria-hidden="true" className="mt-1 size-4 shrink-0" />{item}</li>)}
         </ul>
       </div>}
     </div>
@@ -75,64 +74,65 @@ function Anatomy({ service }: { service: (typeof services)[number] }) {
   </>
 }
 
-// The strip loops: the list is drawn three times and the middle copy is the real one, so the chosen
-// service sits in the centre with other services on both sides, also on the first view.
-const count = services.length
-const strip = [...services, ...services, ...services]
-
+// One service at a time: its 3D object flies in from the left, turns and stops in the middle while the last one leaves to
+// the right (the back arrow mirrors it). Styles: "Price stage" in index.css.
 export function PriceAnatomy() {
-  const [active, setActive] = useState(0)
-  const track = useRef<HTMLDivElement>(null)
-  const settle = useRef(0)
-  const itemWidth = () => (track.current?.firstElementChild as HTMLElement).offsetWidth
-  const position = () => Math.round((track.current?.scrollLeft ?? 0) / itemWidth())
-  const jump = (index: number) => { if (track.current) track.current.scrollLeft = index * itemWidth() }
+  const [{ active, last, back, turn }, setView] = useState({ active: 0, last: -1, back: false, turn: 0 })
+  const stage = useRef<HTMLDivElement>(null)
+  const start = useRef<number | null>(null)
+  const show = (index: number, reverse = false) => setView(view => {
+    const next = ((index % count) + count) % count
+    return next === view.active ? view : { active: next, last: view.active, back: reverse, turn: view.turn + 1 }
+  })
+  // The first object flies in when the visitor reaches the prices, not while they are still above them.
   useEffect(() => {
-    const element = track.current
-    if (!element) return
-    const width = () => (element.firstElementChild as HTMLElement).offsetWidth
-    element.scrollLeft = count * width()
-    // The item width changes at the md breakpoint, so keep the chosen service centred on resize.
-    const recentre = () => { element.scrollLeft = (count + (Math.round(element.scrollLeft / width()) % count)) * width() }
-    window.addEventListener("resize", recentre)
-    return () => window.removeEventListener("resize", recentre)
+    if (!stage.current || !("IntersectionObserver" in window)) return
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      observer.disconnect()
+      setView(view => view.turn ? view : { ...view, turn: 1 })
+    }, { threshold: .45 })
+    observer.observe(stage.current)
+    return () => observer.disconnect()
   }, [])
-  // Arrows and icons move the strip at once and always land in the middle copy. A smooth programmatic
-  // scroll was cancelled by scroll snapping and the loop's reset, so the counter and the strip drifted apart.
-  function show(index: number) {
-    const inMiddle = count + (((index % count) + count) % count)
-    jump(inMiddle)
-    setActive(inMiddle - count)
+  const chosen = services[active]
+  const amount = amountOf(chosen.price)
+  const picture = (index: number) => `/img/services/${objects[priced[services[index].href][0]]}.webp`
+  function lean(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || !stage.current) return
+    const box = stage.current.getBoundingClientRect()
+    stage.current.style.setProperty("--ry", `${((event.clientX - box.left) / box.width - .5) * 50}deg`)
+    stage.current.style.setProperty("--rx", `${(.5 - (event.clientY - box.top) / box.height) * 24}deg`)
   }
-  // A swipe picks whatever came to rest in the middle; resting in an outer copy moves back to the middle one.
-  function onScroll() {
-    window.clearTimeout(settle.current)
-    settle.current = window.setTimeout(() => {
-      const index = position()
-      setActive(index % count)
-      if (index < count || index >= 2 * count) jump(count + (index % count))
-    }, 150)
+  function swipe(event: PointerEvent<HTMLDivElement>) {
+    if (start.current === null) return
+    const moved = event.clientX - start.current
+    start.current = null
+    if (Math.abs(moved) > 40) show(active + (moved > 0 ? 1 : -1), moved < 0)
+  }
+  function keys(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+    event.preventDefault()
+    show(active + (event.key === "ArrowRight" ? 1 : -1), event.key === "ArrowLeft")
   }
   return <>
-    <div className="mb-2 flex justify-between gap-4 md:px-[60px]">
-      <p className="ux-eyebrow text-[var(--signal)]">{serviceGroups.find((group) => group.id === services[active].group)?.title}</p>
-      <p className="ux-eyebrow whitespace-nowrap text-[var(--signal)]">{active + 1} / {services.length}</p>
+    <div className="text-center" aria-live="polite">
+      <p key={`name-${turn}`} className="price-words text-[clamp(2rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-.035em] text-balance">{chosen.title}</p>
     </div>
-    <div className="mb-10 grid grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-1.5 md:grid-cols-[3rem_minmax(0,1fr)_3rem] md:gap-3">
-      <button type="button" aria-label="Ankstesnė paslauga" onClick={() => show(position() - 1)} className={arrow}><ChevronLeft aria-hidden="true" className="size-5" /></button>
-      <div ref={track} onScroll={onScroll} role="group" aria-label="Pasirinkite paslaugą" className="relative flex snap-x snap-mandatory overflow-x-auto px-[calc(50%-75px)] [mask-image:linear-gradient(90deg,transparent,#000_24%,#000_76%,transparent)] [scrollbar-width:none] md:px-[calc(50%-92px)] [&::-webkit-scrollbar]:hidden">
-        {strip.map((service, index) => {
-          const Icon = serviceIcons[service.href]
-          const copy = index < count || index >= 2 * count
-          const chosen = index % count === active
-          // Only the middle copy is announced and reachable by keyboard; the outer copies are for looks and swiping.
-          return <button key={index} type="button" aria-pressed={copy ? undefined : chosen} aria-hidden={copy || undefined} tabIndex={copy ? -1 : undefined} onClick={() => show(index)} className={`flex w-[150px] shrink-0 snap-center flex-col items-center gap-2.5 border-b-[3px] px-3 pt-4 pb-4 text-center text-sm font-semibold leading-snug md:w-[184px] ${chosen ? "rounded-t-md border-foreground bg-background" : "border-foreground/15"}`}>
-            <Icon aria-hidden="true" className="size-6" />{service.title}
-          </button>
-        })}
-      </div>
-      <button type="button" aria-label="Kita paslauga" onClick={() => show(position() + 1)} className={arrow}><ChevronRight aria-hidden="true" className="size-5" /></button>
+    <div ref={stage} role="group" aria-label="Paslaugų kainos" data-back={back || undefined} className="price-stage" onKeyDown={keys} onPointerMove={lean} onPointerDown={event => { start.current = event.clientX }} onPointerUp={swipe} onPointerCancel={() => { start.current = null }}
+      onPointerLeave={() => { stage.current?.style.removeProperty("--ry"); stage.current?.style.removeProperty("--rx") }}>
+      {last >= 0 && <span key={`out-${turn}`} aria-hidden="true" className="price-fly price-fly-out"><img src={picture(last)} alt="" draggable={false} /></span>}
+      <span key={`in-${turn}`} aria-hidden="true" className="price-fly price-fly-in"><span className="price-float"><img src={picture(active)} alt="" draggable={false} /></span></span>
+      <span aria-hidden="true" className="price-ground" />
+      <button type="button" aria-label="Ankstesnė paslauga" onClick={() => show(active - 1, true)} className={`${arrow} absolute top-1/2 left-0 z-10 -translate-y-1/2 lg:left-[14%]`}><ChevronLeft aria-hidden="true" className="size-6" /></button>
+      <button type="button" aria-label="Kita paslauga" onClick={() => show(active + 1)} className={`${arrow} absolute top-1/2 right-0 z-10 -translate-y-1/2 lg:right-[14%]`}><ChevronRight aria-hidden="true" className="size-6" /></button>
     </div>
+    <p key={`price-${turn}`} className={`price-words text-center leading-none font-bold tracking-[-.05em] ${amount.length > 11 ? "text-[clamp(2.2rem,6vw,4.75rem)]" : "text-[clamp(4rem,10vw,8rem)]"}`}>{chosen.price.startsWith("nuo ") && <span className="mr-3 text-[.32em] font-semibold tracking-normal">nuo</span>}{amount}</p>
+    <label className="mx-auto mt-7 mb-8 block max-w-sm text-center text-sm font-semibold" htmlFor="price-service">Kita paslauga ({count})
+      <select id="price-service" value={active} onChange={event => show(Number(event.target.value))} className="mt-2 min-h-12 w-full rounded-md border border-foreground/40 bg-background px-3 text-base font-semibold">
+        {serviceGroups.map(group => <optgroup key={group.id} label={group.title}>{services.map((service, index) => service.group === group.id && <option key={service.href} value={index}>{service.title}</option>)}</optgroup>)}
+      </select>
+    </label>
     {/* Every price stays in the page for search engines; only the chosen one is shown. */}
     {services.map((service, index) => <div key={service.href} hidden={index !== active}><Anatomy service={service} /></div>)}
   </>

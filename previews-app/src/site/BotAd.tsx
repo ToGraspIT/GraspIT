@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react"
-import { Volume2, VolumeX } from "lucide-react"
+import { VolumeX } from "lucide-react"
 
 // Our own bot ad (studio project 2026-12-30_boto-paaiskinimas, v5). Music: "House Vibez" by Lily J, Mixkit free licence.
-// It starts by itself without sound when it comes into view; the button starts it again from the beginning with sound.
+// It starts by itself without sound when it comes into view; the button on it starts it again from the beginning with sound
+// and then goes away (the player has its own volume control).
 // With reduced motion it waits for a press.
 export function BotAd() {
   const video = useRef<HTMLVideoElement>(null)
@@ -18,18 +19,16 @@ export function BotAd() {
     observer.observe(element)
     return () => observer.disconnect()
   }, [])
-  const toggle = () => {
+  const playWithSound = () => {
     const element = video.current
     if (!element) return
-    element.muted = !element.muted
-    if (element.muted) return
+    element.muted = false
     element.volume = 1
     element.currentTime = 0
     element.play().catch(() => {})
   }
-  const Icon = muted ? VolumeX : Volume2
-  return <section className="bg-foreground text-white" aria-label="Boto reklama"><div className="mx-auto max-w-[1280px] md:px-8 md:py-14">
+  return <section className="bg-foreground text-white" aria-label="Boto reklama"><div className="mx-auto max-w-[1280px] md:px-8 md:py-14"><div className="relative">
     <video ref={video} src="/ads/botas.mp4" poster="/ads/botas.jpg" width={1280} height={720} muted playsInline controls preload="none" onVolumeChange={event => setMuted(event.currentTarget.muted)} className="block h-auto w-full md:rounded-xl" aria-label="28 sekundžių reklama su muzika, be balso: klientas negauna atsakymo ir nueina pas kitą, o botas atsako per sekundes" />
-    <div className="px-5 py-5 md:px-0 md:pb-0"><button type="button" onClick={toggle} style={{ color: "var(--foreground)" }} className="inline-flex min-h-14 cursor-pointer items-center justify-center gap-3 rounded-md bg-white px-7 text-lg font-semibold max-sm:w-full"><Icon className="size-6" aria-hidden="true" />{muted ? "Įjungti garsą" : "Išjungti garsą"}</button></div>
-  </div></section>
+    {muted && <button type="button" onClick={playWithSound} style={{ color: "var(--foreground)" }} className="absolute top-3 right-3 inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-md bg-[var(--raise)] px-4 font-bold md:top-6 md:right-6 md:min-h-16 md:px-7 md:text-xl"><VolumeX className="size-5 md:size-7" aria-hidden="true" />Įjungti garsą</button>}
+  </div></div></section>
 }

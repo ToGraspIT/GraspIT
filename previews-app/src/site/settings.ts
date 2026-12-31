@@ -4,6 +4,11 @@ const email = (env.VITE_CONTACT_EMAIL ?? "tograsp.it@gmail.com").trim()
 const phone = (env.VITE_CONTACT_PHONE ?? "").trim()
 const booking = (env.VITE_BOOKING_URL ?? "").trim()
 export const bookingUrl = /^https:\/\/\S+$/.test(booking) ? booking : ""
+// Google Analytics 4 measurement id ("G-…"). Empty: no statistics at all. See docs/PALEIDIMAS.md.
+const ga = (env.VITE_GA_ID ?? "").trim()
+export const analyticsId = /^G-[A-Z0-9]{6,12}$/.test(ga) ? ga : ""
+// Sign-in for us and for clients: the bot server shows each person what they may manage.
+export const loginUrl = "https://pokalbiu-botas.viltauta.workers.dev/prisijungti"
 export const contact = {
   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "",
   phone: /^\+?[\d ()-]{7,}$/.test(phone) ? phone : "",

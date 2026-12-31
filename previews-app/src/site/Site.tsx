@@ -21,6 +21,7 @@ import { ServiceIndex } from "./ServiceIndex"
 import { PackageFinder } from "./PackageFinder"
 import { PhoneCollapse } from "./PhoneCollapse"
 import { prices } from "./pricing"
+import { BestDeal, BestDeals } from "./BestDeals"
 import { BotAd } from "./BotAd"
 import { OwnerPanel, PanelTeaser } from "./BotDashboard"
 import { Packs } from "./Packs"
@@ -366,6 +367,7 @@ function Services({ path }: { path: string }) {
   if (path === "/paslaugos")
     return (
       <>
+        <BestDeals />
         <ServiceIndex />
         <ServiceScenarios />
         <Section
@@ -414,6 +416,7 @@ function Services({ path }: { path: string }) {
           </div>
         </div>
       </Section>}
+      {(kind === "websites" || kind === "ai" || kind === "meta") && <BestDeal kind={kind} />}
       {kind === "meta" && <><AdsResults /><AdsAndBot from="ads" /><Packs /></>}
       <Section number="02" label="Sprendimo dalys" title={serviceTitles[kind]} sand>
         {slot && hasMedia(slot) && <Media id={slot} className="mb-10" />}
@@ -623,6 +626,7 @@ export function Site({ path = "/" }: { path?: string }) {
     return () => document.removeEventListener("keydown", close)
   }, [menu])
   const page = pages[path]
+  const isPanel = path === "/pokalbiu-boto-skydelis"
   const photo = pageBackdrops[path]
   useEffect(() => {
     document.documentElement.lang = "lt"
@@ -730,12 +734,12 @@ export function Site({ path = "/" }: { path?: string }) {
           <Home />
         ) : (
           <>
-            <section className={`${path === "/kontaktai" ? "py-9 md:py-24" : band} ${photo ? "relative isolate overflow-hidden bg-[#0b2219] text-white" : "border-b border-foreground/20"}`}>
+            <section className={`${path === "/kontaktai" ? "py-9 md:py-24" : isPanel ? "py-5 md:py-7" : band} ${photo ? "relative isolate overflow-hidden bg-[#0b2219] text-white" : "border-b border-foreground/20"}`}>
               {photo && <PageBackdrop name={photo} />}
               <div className={`${wrap} ${photo ? "relative z-10" : ""}`}>
                 <nav
                   aria-label="Naršymo kelias"
-                  className={`mb-6 flex flex-wrap items-center gap-2 text-sm ${photo ? "text-white/80" : "text-muted-foreground"}`}
+                  className={`${isPanel ? "hidden" : "mb-6 flex"} flex-wrap items-center gap-2 text-sm ${photo ? "text-white/80" : "text-muted-foreground"}`}
                 >
                   <a href="/" className="inline-flex min-h-11 min-w-11 items-center justify-center hover:underline">
                     Pradžia
@@ -753,13 +757,13 @@ export function Site({ path = "/" }: { path?: string }) {
                   {path.startsWith("/darbai/") && <><a href="/darbai/" className="inline-flex min-h-11 min-w-11 items-center justify-center hover:underline">Darbai</a><span aria-hidden="true">/</span></>}
                   <span aria-current="page">{page.label}</span>
                 </nav>
-                <p className={`${eyebrow} ${photo ? "text-[#bfe8d8]" : "text-[var(--signal)]"}`}>
+                {!isPanel && <p className={`${eyebrow} ${photo ? "text-[#bfe8d8]" : "text-[var(--signal)]"}`}>
                   {page.label}
-                </p>
-                <h1 className={path.startsWith("/blogas/") ? "mt-5 mb-8 max-w-[24ch] text-[clamp(1.9rem,5vw,4.6rem)] leading-[1.02] font-bold tracking-[-.045em]" : "mt-5 mb-8 max-w-[20ch] text-[clamp(2rem,7vw,6.4rem)] leading-[.98] font-bold tracking-[-.05em]"}>
+                </p>}
+                <h1 className={isPanel ? "text-3xl leading-tight font-bold tracking-[-.04em] md:text-5xl" : path.startsWith("/blogas/") ? "mt-5 mb-8 max-w-[24ch] text-[clamp(1.9rem,5vw,4.6rem)] leading-[1.02] font-bold tracking-[-.045em]" : "mt-5 mb-8 max-w-[20ch] text-[clamp(2rem,7vw,6.4rem)] leading-[.98] font-bold tracking-[-.05em]"}>
                   {page.heading}
                 </h1>
-                {path === "/kainos" ? <KeyPrices /> : <div className={`grid gap-6 border-t pt-6 lg:grid-cols-12 ${photo ? "border-white/70" : "border-foreground"}`}>
+                {path === "/kainos" ? <KeyPrices /> : isPanel ? <p className="mt-2 text-lg leading-snug">Spauskite ir žiūrėkite, ką mato klientas. Žmonės ir pokalbiai išgalvoti.</p> : <div className={`grid gap-6 border-t pt-6 lg:grid-cols-12 ${photo ? "border-white/70" : "border-foreground"}`}>
                   <span className="hidden lg:col-span-3 lg:block">
                     <ArrowDown className="size-6" />
                   </span>

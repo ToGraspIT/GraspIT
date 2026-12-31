@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react"
 import { ArrowRight, Check, Download } from "lucide-react"
+import { track } from "./analytics"
 import { PackageFinder } from "./PackageFinder"
 import { serviceNames } from "./serviceNames"
 import { loadTurnstile } from "./turnstile"
@@ -88,6 +89,7 @@ function BriefForm({ search }: { search: string | null }) {
       if (!response.ok || result.sent !== true) { setNotice(result.error || "Išsiųsti nepavyko. Jūsų įrašai liko formoje."); return }
       try { sessionStorage.removeItem(briefKey) } catch { /* storage blocked: nothing to clear */ }
       setSent(true)
+      track("generate_lead", { service: String(service || "nenurodyta") })
     } catch { setNotice("Nepavyko patvirtinti išsiuntimo. Jūsų įrašai liko formoje. Bandykite vėliau arba išsisaugokite aprašymą.") }
     finally { setBusy(false); if (checkId.current) window.turnstile?.reset(checkId.current) }
   }

@@ -54,6 +54,8 @@ for (const [path, page] of Object.entries(pages)) {
   const jsonLd = JSON.stringify(structuredData(path, origin ?? "")).replace(/</g, "\\u003c")
   const metadata = [
     `<meta property="og:type" content="${post ? "article" : "website"}" />`,
+    // Google Search Console ownership, home page only (GSC_TOKEN = the content value Google gives).
+    ...(path === "/" && process.env.GSC_TOKEN ? [`<meta name="google-site-verification" content="${escape(process.env.GSC_TOKEN.trim())}" />`] : []),
     ...(post
       ? [
           `<meta property="article:published_time" content="${post.date}" />`,

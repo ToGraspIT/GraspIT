@@ -31,3 +31,9 @@ Kol konfigūracija tuščia, forma siūlo tik aiškiai pažymėtą aprašymo ats
 - Pašalinti pavyzdiniai kontaktai, atsiliepimų rezervai ir įprastoje peržiūroje tušti media blokai.
 
 Cloudflare Email Sending dokumentacija: https://developers.cloudflare.com/email-service/
+
+## Statistika ir „Google“ paieška
+
+1. **Google Analytics 4**: sukurkite „property“ svetainei ir gautą `G-…` įrašykite į `VITE_GA_ID` prieš build. Tada pranešimas ima klausti „Sutinku / Nesutinku“, o slapukų ir privatumo puslapiai pasikeičia patys. Be ID statistikos nėra.
+2. **Search Console**: patvirtinkite domeną per DNS (Cloudflare) arba įrašykite `GSC_TOKEN`. Tada pateikite `/sitemap.xml`.
+3. Įvykiai GA4: `choose_service` (paslauga ir paketas), `contact` (telefonas ar el. paštas), `generate_lead` (išsiųsta užklausa). `generate_lead` pažymėkite kaip „key event“. Kad matytumėte paketus ataskaitose, sukurkite „custom dimensions“: `service`, `package`, `from_page`, `method`.

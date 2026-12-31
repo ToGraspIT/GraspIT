@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import { contact, phoneHref, social } from "./settings"
+import { contact, loginUrl, phoneHref, social } from "./settings"
 import { InstagramIcon, TikTokIcon } from "./socialIcons"
 
 type Item = readonly [href: string, label: string]
@@ -59,7 +59,7 @@ function Wordmark() {
   )
 }
 
-const legal = <nav aria-label="Teisinė informacija" className="fm-legal"><a href="/privatumo-politika/">Privatumo politika</a><a href="/slapukai/">Slapukai</a></nav>
+const legal = <nav aria-label="Teisinė informacija" className="fm-legal"><a href="/privatumo-politika/">Privatumo politika</a><a href="/slapukai/">Slapukai</a><a href={loginUrl} rel="nofollow noreferrer">Prisijungti</a></nav>
 
 // The home page ends with the full footer; every other page gets a short one, because the page above it already asks to write.
 export function Footer({ links, full = false }: { links: readonly Item[]; full?: boolean }) {

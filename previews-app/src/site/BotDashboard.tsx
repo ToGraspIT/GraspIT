@@ -52,15 +52,13 @@ export function OwnerPanel() {
   }
   const chatKey = `${tab}-${person}-${tone}-${on.answers}-${answer}-${times.join()}`
 
-  return <section className="bg-secondary py-14 md:py-20" aria-labelledby="panel-heading"><div className={wrap}>
-    <h2 id="panel-heading" className="max-w-[18ch] text-3xl leading-tight font-bold tracking-tight md:text-5xl">Paspauskite. Klientas iškart mato.</h2>
-    <p className="mt-4 text-lg">Taip atrodo valdymas. Žmonės ir pokalbiai išgalvoti.</p>
-    <div className="panel mt-9 md:mt-12">
+  return <section className="bg-secondary py-5 md:py-7" aria-label="Boto skydelio pavyzdys"><div className={wrap}>
+    <div className="panel">
       <div className="panel-app">
         <div role="group" aria-label="Skydelio skyriai" className="panel-tabs">{tabs.map(([Icon, label], index) => <button key={label} type="button" aria-pressed={tab === index} onClick={() => setTab(index)}><Icon className="size-5" aria-hidden="true" /><span>{label}</span></button>)}</div>
         <div className="panel-body">
           {tab === 0 && <>
-            <h3 className="flex items-end gap-4"><span className="text-8xl leading-[.8] font-bold tracking-[-.06em] tabular-nums" aria-live="polite">{waiting}</span><span className="text-xl leading-tight font-semibold">{waiting ? <>laukia<br />skambučio</> : <>visiems<br />paskambinta</>}</span></h3>
+            <h2 className="flex items-end gap-4"><span className="text-8xl leading-[.8] font-bold tracking-[-.06em] tabular-nums" aria-live="polite">{waiting}</span><span className="text-xl leading-tight font-semibold">{waiting ? <>laukia<br />skambučio</> : <>visiems<br />paskambinta</>}</span></h2>
             <ul className="mt-7 grid gap-2">{people.map(({ name, need }, index) => {
               const done = called.includes(index)
               return <li key={name} className={`flex items-center gap-2 rounded-lg pr-3 ${person === index ? "bg-[var(--raise)]" : "bg-secondary"}`}>
@@ -70,13 +68,13 @@ export function OwnerPanel() {
             })}</ul>
           </>}
           {tab === 1 && <>
-            <h3 className="text-2xl font-bold tracking-tight">Ką botas daro</h3>
+            <h2 className="text-2xl font-bold tracking-tight">Ką botas daro</h2>
             <ul className="mt-3">{switches.map(([id, label]) => <li key={id} className="border-b border-foreground/15"><button type="button" role="switch" aria-checked={on[id]} onClick={() => setOn({ ...on, [id]: !on[id] })} className="dash-switch"><span>{label}</span><i aria-hidden="true" /></button></li>)}</ul>
-            <h3 className="mt-8 text-2xl font-bold tracking-tight">Kaip botas kalba</h3>
+            <h2 className="mt-8 text-2xl font-bold tracking-tight">Kaip botas kalba</h2>
             <div role="group" aria-label="Pasirinkite toną" className="mt-4 flex flex-wrap gap-2">{tones.map((item, index) => <button key={item.label} type="button" aria-pressed={tone === index} onClick={() => setTone(index)} className={`min-h-11 cursor-pointer rounded-full border-2 border-foreground px-4 font-semibold ${tone === index ? "bg-foreground text-white" : ""}`}>{item.label}</button>)}</div>
           </>}
           {tab === 2 && <>
-            <h3 className="text-2xl font-bold tracking-tight">Ko botas dar nežino</h3>
+            <h2 className="text-2xl font-bold tracking-tight">Ko botas dar nežino</h2>
             <p className="mt-5 rounded-lg bg-[var(--raise)] p-5 text-lg font-semibold">Ar valote odinius krėslus?</p>
             <form onSubmit={event => { event.preventDefault(); setAnswer(draft.trim()) }}>
               <label htmlFor="panel-answer" className="mt-6 block font-semibold">Jūsų atsakymas</label>
@@ -86,7 +84,7 @@ export function OwnerPanel() {
             {answer && <button type="button" onClick={() => setAnswer("")} className="mt-2 min-h-11 cursor-pointer font-semibold underline underline-offset-4">Pradėti iš naujo</button>}
           </>}
           {tab === 3 && <>
-            <h3 className="text-2xl font-bold tracking-tight">Kada galite atvykti</h3>
+            <h2 className="text-2xl font-bold tracking-tight">Kada galite atvykti</h2>
             <div className="mt-6 grid grid-cols-5 gap-2">{days.map((day, d) => <div key={day} className="grid gap-2 text-center"><span className="font-bold" aria-hidden="true">{day}</span>{halves.map((half, h) => {
               const code = `${d}-${h}`
               const picked = times.includes(code)
@@ -108,7 +106,7 @@ export function OwnerPanel() {
         </div>
       </div>
     </div>
-    <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+    <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
       <a href={`/kontaktai/?paslauga=${encodeURIComponent("AI pokalbių botas")}`} className="inline-flex min-h-14 items-center gap-3 rounded-md bg-foreground px-7 font-semibold text-background! max-sm:w-full max-sm:justify-center">Noriu tokio boto<ArrowRight className="size-4" aria-hidden="true" /></a>
       <p className="text-lg"><strong>{prices.chatbot}</strong> paruošimas ir <strong>{prices.chatbotMonthly}</strong> per mėnesį. Skydelis įskaičiuotas.</p>
     </div>

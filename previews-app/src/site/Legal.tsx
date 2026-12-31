@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react"
+import { choose } from "./analytics"
 import { documents, legal } from "./legalText"
+import { analyticsId } from "./settings"
 
 const wrap = "mx-auto max-w-[1280px] px-5 md:px-8"
 const placeholder = /(\[ĮRAŠYTI[^\]]*\])/
@@ -22,6 +24,7 @@ export function Legal({ kind }: { kind: "privacy" | "cookies" }) {
       </div>
     </aside>
     <div className="space-y-12 lg:col-span-8">
+      {kind === "cookies" && analyticsId && <div className="rounded-lg bg-secondary p-6"><h2 className="text-2xl font-bold tracking-tight">Jūsų pasirinkimas</h2><div className="mt-4 flex flex-wrap gap-3"><button type="button" onClick={() => choose("all")} className="min-h-12 cursor-pointer rounded-md border border-foreground bg-white px-5 font-semibold">Leisti statistiką</button><button type="button" onClick={() => choose("necessary")} className="min-h-12 cursor-pointer rounded-md border border-foreground bg-white px-5 font-semibold">Neleisti statistikos</button></div></div>}
       {sections.map((section, index) => <section key={section.h} id={`dalis-${index + 1}`} className="scroll-mt-28 border-t border-foreground pt-6" aria-labelledby={`dalis-${index + 1}-h`}>
         <h2 id={`dalis-${index + 1}-h`} className="text-2xl font-bold tracking-tight md:text-3xl"><span className="mr-3 text-base text-[var(--signal)]">0{index + 1}</span>{section.h}</h2>
         {section.p?.map(text => <p key={text} className="mt-4 max-w-[65ch] text-lg leading-relaxed text-muted-foreground"><Text>{text}</Text></p>)}

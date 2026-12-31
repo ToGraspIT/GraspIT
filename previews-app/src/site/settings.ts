@@ -1,7 +1,7 @@
 const env = (import.meta as ImportMeta & { env: Record<string, string | undefined> }).env
-// Public address chosen by Nojus on 31 December 2026.
+// Public address and phone number chosen by Nojus on 31 December 2026.
 const email = (env.VITE_CONTACT_EMAIL ?? "tograsp.it@gmail.com").trim()
-const phone = (env.VITE_CONTACT_PHONE ?? "").trim()
+const phone = (env.VITE_CONTACT_PHONE ?? "+370 601 16008").trim()
 const booking = (env.VITE_BOOKING_URL ?? "").trim()
 export const bookingUrl = /^https:\/\/\S+$/.test(booking) ? booking : ""
 // Google Analytics 4 measurement id ("G-…"). Empty: no statistics at all. See docs/PALEIDIMAS.md.

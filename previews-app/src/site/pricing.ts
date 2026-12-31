@@ -6,11 +6,12 @@ const botOfferActive = Date.now() < botOfferEnds
 export const botOffer = { active: botOfferActive, ends: botOfferEnds, until: "sausio 31 d.", nextFrom: "vasario 1 d.", nextPrice: "€350", saving: "€100" } as const
 export const prices = { website: "€350", business: "€450", shop: "€700", chatbot: botOfferActive ? "€250" : botOffer.nextPrice, chatbotMonthly: "€50", ads: "€300" } as const
 
-// Packs: the discount is taken from the sum of the same services at today's prices, so it is always a real one.
+// Packs: the price is counted from today's prices. The struck price is the sum of the regular prices: for the chatbot that is
+// the announced price from botOffer.nextFrom, so wherever it is struck the page must also say from when it applies (regularNote).
 const parts = {
-  website: { id: "website", label: "Svetainė iki 4 puslapių", price: prices.website },
-  chatbot: { id: "chatbot", label: "Pokalbių botas", price: prices.chatbot },
-  ads: { id: "ads", label: "20 reklamų ir pirmas mėnuo", price: prices.ads },
+  website: { id: "website", label: "Svetainė iki 4 puslapių", price: prices.website, regular: prices.website },
+  chatbot: { id: "chatbot", label: "Pokalbių botas", price: prices.chatbot, regular: botOffer.nextPrice },
+  ads: { id: "ads", label: "20 reklamų ir pirmas mėnuo", price: prices.ads, regular: prices.ads },
 } as const
 export const packs = [
   { name: "Svetainė + botas", off: 10, items: [parts.website, parts.chatbot] },
@@ -18,10 +19,13 @@ export const packs = [
   { name: "Svetainė + botas + reklama", off: 15, items: [parts.website, parts.chatbot, parts.ads] },
 ] as const
 export function packTotals(pack: (typeof packs)[number]) {
-  const before = pack.items.reduce((sum, item) => sum + Number(item.price.slice(1)), 0)
-  const price = Math.round(before * (100 - pack.off) / 100)
-  return { before: `€${before}`, price: `€${price}`, saving: `€${before - price}` }
+  const sum = (key: "price" | "regular") => pack.items.reduce((total, item) => total + Number(item[key].slice(1)), 0)
+  const before = sum("regular")
+  const price = Math.round(sum("price") * (100 - pack.off) / 100)
+  return { before: `€${before}`, price: `€${price}`, saving: `€${before - price}`, percent: Math.floor((before - price) / before * 100) }
 }
+
+export const regularNote = botOffer.active ? `nuo ${botOffer.nextFrom}` : ""
 
 // Monthly plans, from the same price list. Shown on service pages and on /pristatymas.
 export const monthlyPlans = [

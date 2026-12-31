@@ -644,6 +644,7 @@ html[data-cookie-notice] button[aria-label="Grįžti į puslapio viršų"] { dis
 @media (prefers-reduced-motion: reduce) { .ad-card, .lib-object { transition: none; } }
 
 /* Best deals (/paslaugos and the service pages): the bot on yellow, the others on dark green. */
+.price-was { width: fit-content; line-height: 1; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; text-decoration-thickness: .09em; }
 .deal-main { display: flex; flex-direction: column; padding: 1.75rem; border-radius: 14px; background: var(--raise); }
 .deal img, .deal-main img { background: none !important; animation: none !important; }
 .deal-main img { width: auto; height: clamp(150px, 22vw, 230px); margin: 1rem auto; object-fit: contain; transition: transform .25s; }

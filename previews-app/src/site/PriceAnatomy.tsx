@@ -36,38 +36,44 @@ const arrow = "grid size-12 place-items-center rounded-full border border-foregr
 const count = services.length
 const amountOf = (price: string) => price.replace(/^(nuo |Kaina (aptariama )?)/, "")
 
-// What one service's price covers, what raises it and what the client does.
-function Anatomy({ service }: { service: (typeof services)[number] }) {
-  const [kind, raises] = priced[service.href]
-  const detail = details[kind]
-  const row = (start: string) => detail.gets.find(([label]) => label.startsWith(start))?.[1]
-  const outside = row("Ko kainoje")
-  const time = row("Kiek")
+type Service = (typeof services)[number]
+const rowOf = (service: Service, start: string) => details[priced[service.href][0]].gets.find(([label]) => label.startsWith(start))?.[1]
+
+// Left of the object: what the price covers.
+function Included({ service }: { service: Service }) {
   return <>
     <h3 className="sr-only">{service.title}: {service.price}</h3>
-    <p className="mx-auto max-w-[52ch] text-center text-lg leading-relaxed md:text-xl">{row("Ką gau")}</p>
-    <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
-      <div>
-        <h4 className={heading}>Įeina į kainą</h4>
-        <ul className="grid gap-2.5 md:grid-cols-2">
-          {detail.included.items.map((item) => <li key={item} className={`${line} border-l-[6px] border-[var(--signal)] bg-background`}>{item}</li>)}
-        </ul>
-      </div>
-      {raises.length > 0 && <div>
-        <h4 className={heading}>Kas didina kainą</h4>
-        <ul className="grid gap-2.5">
-          {raises.map((item) => <li key={item} className={`${line} flex items-start gap-2 border border-[var(--raise-border)] bg-[var(--raise)]`}><ArrowUp aria-hidden="true" className="mt-1 size-4 shrink-0" />{item}</li>)}
-        </ul>
-      </div>}
-    </div>
-    {outside && <div className="mt-8 rounded-lg border-2 border-dashed border-foreground/50 px-5 py-4">
-      <h4 className="ux-eyebrow mb-1">Į kainą neįeina</h4>
-      <p>{outside}</p>
-    </div>}
-    <div className="mt-8 grid gap-6 md:grid-cols-3">
-      {time && <div className="border-t-2 border-foreground pt-3"><h4 className={heading}>Kiek užtrunka</h4><p>{time}</p></div>}
-      <div className="border-t-2 border-foreground pt-3"><h4 className={heading}>Ką darote jūs</h4><p>{row("Ką darote")}</p></div>
-      <a href={`/kontaktai/?paslauga=${encodeURIComponent(detail.service)}`} className="inline-flex min-h-14 items-center justify-center gap-3 self-start rounded-md bg-foreground px-6 font-semibold text-background!">
+    <h4 className={heading}>Įeina į kainą</h4>
+    <ul className="grid gap-2.5">
+      {details[priced[service.href][0]].included.items.map((item) => <li key={item} className={`${line} border-l-[6px] border-[var(--signal)] bg-background`}>{item}</li>)}
+    </ul>
+  </>
+}
+
+// Right of the object: what raises the price and how long the work takes.
+function Raises({ service }: { service: Service }) {
+  const raises = priced[service.href][1]
+  const time = rowOf(service, "Kiek")
+  return <>
+    {raises.length > 0 && <>
+      <h4 className={heading}>Kas didina kainą</h4>
+      <ul className="grid gap-2.5">
+        {raises.map((item) => <li key={item} className={`${line} flex items-start gap-2 border border-[var(--raise-border)] bg-[var(--raise)]`}><ArrowUp aria-hidden="true" className="mt-1 size-4 shrink-0" />{item}</li>)}
+      </ul>
+    </>}
+    {time && <div className="mt-7 border-t-2 border-foreground pt-3"><h4 className={heading}>Kiek užtrunka</h4><p>{time}</p></div>}
+  </>
+}
+
+// Under the price: what the client gets, what is not included and what they do.
+function Rest({ service }: { service: Service }) {
+  const outside = rowOf(service, "Ko kainoje")
+  return <>
+    <p className="mx-auto max-w-[52ch] text-center text-lg leading-relaxed md:text-xl">{rowOf(service, "Ką gau")}</p>
+    <div className="mt-10 grid gap-6 md:grid-cols-[1fr_1fr_auto] md:gap-10">
+      {outside && <div className="border-t-2 border-dashed border-foreground/60 pt-3"><h4 className={heading}>Į kainą neįeina</h4><p>{outside}</p></div>}
+      <div className="border-t-2 border-foreground pt-3"><h4 className={heading}>Ką darote jūs</h4><p>{rowOf(service, "Ką darote")}</p></div>
+      <a href={`/kontaktai/?paslauga=${encodeURIComponent(details[priced[service.href][0]].service)}`} className="inline-flex min-h-14 items-center justify-center gap-3 self-start rounded-md bg-foreground px-6 font-semibold text-background!">
         Aptarti šią kainą<ArrowRight aria-hidden="true" className="size-4" />
       </a>
     </div>
@@ -115,25 +121,32 @@ export function PriceAnatomy() {
     event.preventDefault()
     show(active + (event.key === "ArrowRight" ? 1 : -1), event.key === "ArrowLeft")
   }
+  // Every service stays in the page for search engines; only the chosen one is shown.
+  const each = (Part: typeof Included) => services.map((service, index) => <div key={service.href} hidden={index !== active} className="price-words"><Part service={service} /></div>)
   return <>
     <div className="text-center" aria-live="polite">
       <p key={`name-${turn}`} className="price-words text-[clamp(2rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-.035em] text-balance">{chosen.title}</p>
     </div>
+    <div className="price-layout">
     <div ref={stage} role="group" aria-label="Paslaugų kainos" data-back={back || undefined} className="price-stage" onKeyDown={keys} onPointerMove={lean} onPointerDown={event => { start.current = event.clientX }} onPointerUp={swipe} onPointerCancel={() => { start.current = null }}
       onPointerLeave={() => { stage.current?.style.removeProperty("--ry"); stage.current?.style.removeProperty("--rx") }}>
       {last >= 0 && <span key={`out-${turn}`} aria-hidden="true" className="price-fly price-fly-out"><img src={picture(last)} alt="" draggable={false} /></span>}
       <span key={`in-${turn}`} aria-hidden="true" className="price-fly price-fly-in"><span className="price-float"><img src={picture(active)} alt="" draggable={false} /></span></span>
       <span aria-hidden="true" className="price-ground" />
-      <button type="button" aria-label="Ankstesnė paslauga" onClick={() => show(active - 1, true)} className={`${arrow} absolute top-1/2 left-0 z-10 -translate-y-1/2 lg:left-[14%]`}><ChevronLeft aria-hidden="true" className="size-6" /></button>
-      <button type="button" aria-label="Kita paslauga" onClick={() => show(active + 1)} className={`${arrow} absolute top-1/2 right-0 z-10 -translate-y-1/2 lg:right-[14%]`}><ChevronRight aria-hidden="true" className="size-6" /></button>
+      <button type="button" aria-label="Ankstesnė paslauga" onClick={() => show(active - 1, true)} className={`${arrow} absolute top-1/2 left-0 z-10 -translate-y-1/2`}><ChevronLeft aria-hidden="true" className="size-6" /></button>
+      <button type="button" aria-label="Kita paslauga" onClick={() => show(active + 1)} className={`${arrow} absolute top-1/2 right-0 z-10 -translate-y-1/2`}><ChevronRight aria-hidden="true" className="size-6" /></button>
     </div>
+    <div className="price-sum">
     <p key={`price-${turn}`} className={`price-words text-center leading-none font-bold tracking-[-.05em] ${amount.length > 11 ? "text-[clamp(2.2rem,6vw,4.75rem)]" : "text-[clamp(4rem,10vw,8rem)]"}`}>{chosen.price.startsWith("nuo ") && <span className="mr-3 text-[.32em] font-semibold tracking-normal">nuo</span>}{amount}</p>
     <label className="mx-auto mt-7 mb-8 block max-w-sm text-center text-sm font-semibold" htmlFor="price-service">Kita paslauga ({count})
       <select id="price-service" value={active} onChange={event => show(Number(event.target.value))} className="mt-2 min-h-12 w-full rounded-md border border-foreground/40 bg-background px-3 text-base font-semibold">
         {serviceGroups.map(group => <optgroup key={group.id} label={group.title}>{services.map((service, index) => service.group === group.id && <option key={service.href} value={index}>{service.title}</option>)}</optgroup>)}
       </select>
     </label>
-    {/* Every price stays in the page for search engines; only the chosen one is shown. */}
-    {services.map((service, index) => <div key={service.href} hidden={index !== active}><Anatomy service={service} /></div>)}
+    </div>
+    <div className="price-left">{each(Included)}</div>
+    <div className="price-right">{each(Raises)}</div>
+    </div>
+    <div className="mt-10">{each(Rest)}</div>
   </>
 }

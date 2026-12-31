@@ -598,6 +598,11 @@ html[data-cookie-notice] button[aria-label="Grįžti į puslapio viršų"] { dis
 @keyframes price-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @keyframes price-words { from { opacity: 0; transform: translateY(18px); } }
 @media (min-width: 768px) { .price-stage { height: 500px; } .price-ground { width: 380px; margin-left: -190px; } }
+/* Object in the middle, facts on both sides (wide screens); on narrower ones the facts follow the price. */
+.price-layout { display: grid; grid-template-columns: minmax(0, 1fr); overflow-x: clip; padding-bottom: 8px; }
+.price-left, .price-right { margin-top: 1rem; }
+@media (min-width: 700px) and (max-width: 1199px) { .price-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; } .price-stage, .price-sum { grid-column: 1 / -1; } }
+@media (min-width: 1200px) { .price-layout { grid-template-columns: minmax(0, 1fr) 540px minmax(0, 1fr); column-gap: 1.75rem; align-items: center; } .price-stage { grid-area: 1 / 2; overflow: visible; } .price-fly img { max-width: 400px; } .price-sum { grid-area: 2 / 1 / auto / -1; } .price-left { grid-area: 1 / 1; } .price-right { grid-area: 1 / 3; } }
 @media (prefers-reduced-motion: reduce) { .price-fly-in, .price-float, .price-words { animation: none; } .price-float { transition: none; } .price-fly-out { display: none; } }
 
 /* Ad videos in a row (/darbai, /biblioteka): two side by side on phones, more on wide screens. */

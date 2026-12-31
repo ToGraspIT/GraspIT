@@ -7,6 +7,7 @@ import { ProjectLibrary } from "./ProjectLibrary"
 import { About } from "./About"
 import { ProjectGallery } from "./ProjectGallery"
 import { MoreWorks } from "./MoreWorks"
+import { WorkBrowser } from "./WorkBrowser"
 import { StudioScene, TrustPhoto } from "./Photography"
 import { bookingUrl, contact, phoneHref, siteCopy } from "./settings"
 import { CookieNotice } from "./CookieNotice"
@@ -561,12 +562,13 @@ function Pitch() {
 }
 function Work() {
   return <>
-    <Section number="01" label="Projektai" title="Nuo poreikio iki veikiančios svetainės.">
-      <p className="mb-8 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Atverkite projekto pristatymą: pamatysite, kam skirta svetainė, iš kokių dalių ji sudaryta ir kodėl padaryta būtent taip.</p>
-      <ProjectGallery />
-    </Section>
-    <Section number="02" label="Reklama" title="Viltauta: reklamos, įrašai ir pokalbių botas." sand>
-      <p className="mb-8 max-w-[62ch] text-lg leading-relaxed">Žaliuzių ir roletų įmonei iš Kretingos kuriame reklamas ir įrašus „Facebook“, „Instagram“ ir „TikTok“, o į klientų žinutes atsako mūsų botas. Paspauskite video ir pažiūrėkite.</p>
+    <section className="py-10 md:py-16" aria-labelledby="sites-heading"><div className={wrap}>
+      <h2 id="sites-heading" className="mb-7 text-3xl leading-tight font-bold tracking-tight md:mb-10 md:text-5xl">Svetainės. Pasirinkite ir slinkite.</h2>
+      <WorkBrowser />
+    </div></section>
+    <section className="bg-secondary pt-14 pb-10 md:pt-20 md:pb-14" aria-labelledby="ads-heading"><div className={wrap}>
+      <h2 id="ads-heading" className="text-3xl leading-tight font-bold tracking-tight md:text-5xl">Viltauta: reklamos ir botas.</h2>
+      <p className="mt-4 mb-8 max-w-[56ch] text-lg leading-relaxed">Žaliuzių ir roletų įmonė iš Kretingos. Mes kuriame reklamas, o į klientų žinutes atsako mūsų botas. Paspauskite video.</p>
       <div className="work-ads">
         <AdWall ads={viltautaAds} />
         <ul className="work-posts">{viltautaPosts.map(post => <li key={post.src}><img src={`/ads/${post.src}.jpg`} alt={post.alt} width={720} height={900} loading="lazy" decoding="async" /></li>)}</ul>
@@ -574,18 +576,18 @@ function Work() {
       <div className="mt-10 grid gap-6 rounded-lg bg-foreground p-6 text-white md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:p-9">
         <p className="text-[clamp(3.5rem,8vw,6rem)] leading-none font-bold tracking-[-.05em] whitespace-nowrap tabular-nums">{totalViews}</p>
         <div><p className="max-w-[46ch] text-lg leading-relaxed">kartų žmonės matė Viltautos reklamas ir įrašus „Facebook“.</p>
-          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2"><a href="/paslaugos/facebook-reklamos/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Kaip darome reklamas<ArrowRight className="size-4" aria-hidden="true" /></a><a href="/paslaugos/ai-asistentas/" className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Kaip veikia botas<ArrowRight className="size-4" aria-hidden="true" /></a></div></div>
+          <a href="/paslaugos/facebook-reklamos/" className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold text-white">Kaip darome reklamas<ArrowRight className="size-4" aria-hidden="true" /></a></div>
       </div>
-    </Section>
-    <Section number="03" label="Daugiau darbų" title="Veikiančios svetainės.">
-      <p className="mb-8 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Atverkite ir pažiūrėkite patys. Lenkijos klientams atnaujinome dizainą.</p>
-      <MoreWorks kind="live" />
-    </Section>
-    <Section number="04" label="Dizaino pasiūlymai" title="Dizainai, kurie dar nepaleisti." sand>
-      <p className="mb-8 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Tai dizaino pasiūlymai: jie nėra paleisti klientų svetainėse.</p>
-      <MoreWorks kind="proposals" />
-    </Section>
-    <StructureExplorer />
+    </div></section>
+    <div className="bg-secondary"><div className={`${wrap} pt-4`}>
+      <h2 className="text-3xl leading-tight font-bold tracking-tight md:text-5xl">Boto skydelis. Išbandykite.</h2>
+      <p className="mt-4 max-w-[56ch] text-lg leading-relaxed">Tokį skydelį gauna kiekvienas boto klientas. Žmonės ir pokalbiai čia išgalvoti. <a href="/paslaugos/ai-asistentas/" className="font-semibold underline underline-offset-4">Kaip veikia botas</a></p>
+    </div><OwnerPanel /></div>
+    <section className="py-14 md:py-20" aria-labelledby="proposals-heading"><div className={wrap}>
+      <h2 id="proposals-heading" className="text-3xl leading-tight font-bold tracking-tight md:text-5xl">Dizaino pasiūlymai.</h2>
+      <p className="mt-4 mb-8 max-w-[56ch] text-lg leading-relaxed">Klientų svetainėse jie dar nepaleisti.</p>
+      <MoreWorks />
+    </div></section>
   </>
 }
 export function Site({ path = "/" }: { path?: string }) {

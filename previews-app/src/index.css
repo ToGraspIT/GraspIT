@@ -662,3 +662,34 @@ html[data-cookie-notice] button[aria-label="Grįžti į puslapio viršų"] { dis
   .deal-arrow { bottom: calc(50% - 11px); }
 }
 @media (prefers-reduced-motion: reduce) { .deal img, .deal-main img { transition: none; } .deal:hover img, .deal-main:hover img { transform: none; } }
+
+/* /darbai: pick a site on the left, scroll it inside the window on the right. On a phone the list is a swipeable row. */
+.wb { display: grid; gap: 1.25rem; min-width: 0; }
+.wb-list { display: flex; gap: .625rem; margin: 0 -1.25rem; padding: 0 1.25rem .5rem; overflow-x: auto; scroll-snap-type: x proximity; }
+.wb-list button { display: grid; flex: 0 0 10.5rem; align-content: start; gap: .625rem; padding: .5rem .5rem .75rem; border: 2px solid transparent; border-radius: 12px; background: var(--secondary); text-align: left; cursor: pointer; scroll-snap-align: start; scroll-margin-left: 1.25rem; transition: background .2s; }
+.wb-list button[aria-pressed="true"] { border-color: var(--foreground); background: var(--raise); }
+.wb-list img { width: 100%; aspect-ratio: 16 / 10; border-radius: 7px; object-fit: cover; object-position: top; }
+.wb-type { display: none; }
+.wb-window { overflow: hidden; border-radius: 16px; background: var(--foreground); }
+.wb-bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .625rem; color: #fff; }
+.wb-address { display: inline-flex; min-width: 0; min-height: 44px; align-items: center; gap: .5rem; padding: 0 .75rem; font-weight: 600; color: #fff !important; }
+.wb-address:hover { text-decoration: underline; text-underline-offset: 4px; }
+.wb-bar button { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: .5rem; padding: 0 .75rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.wb-bar button[aria-pressed="true"] { background: var(--raise); color: var(--foreground); }
+.wb-bar button span { display: none; }
+.wb-desk { padding: 0 .625rem .625rem; }
+.wb-screen { height: min(62svh, 30rem); overflow: hidden auto; border-radius: 9px; background: #fff; scrollbar-color: var(--signal) transparent; animation: wb-in .3s ease-out; }
+.wb-screen img { display: block; width: 100%; height: auto; }
+.wb-screen:focus-visible { outline: 3px solid var(--raise); outline-offset: -3px; }
+.wb-phone .wb-screen { width: min(100%, 340px); height: min(72svh, 40rem); margin: 0 auto; border: 9px solid #06170f; border-radius: 34px; }
+@keyframes wb-in { from { opacity: 0; transform: translateY(12px); } }
+@media (min-width: 640px) { .wb-bar button span { display: inline; } }
+@media (min-width: 1000px) {
+  .wb { grid-template-columns: 20rem minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+  .wb-list { display: grid; gap: .5rem; margin: 0; padding: 0; overflow: visible; }
+  .wb-list button { grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: .875rem; padding: .5rem; }
+  .wb-list button:hover { background: var(--raise); }
+  .wb-type { display: block; margin-top: .25rem; font-size: .875rem; line-height: 1.25; }
+  .wb-screen, .wb-phone .wb-screen { height: 38rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wb-screen { animation: none; } }

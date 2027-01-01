@@ -1,6 +1,6 @@
 import { HeroBackdrop } from "./HeroBackdrop"
 import { CaseStudy } from "./CaseStudy"
-import { ServiceDetails, ServiceScenarios, StructureExplorer, PackageScope } from "./DecisionContent"
+import { ServiceDetails, ServiceScenarios, PackageScope } from "./DecisionContent"
 import { Legal } from "./Legal"
 import { details, type ServiceKind } from "./serviceDetails"
 import { ProjectLibrary } from "./ProjectLibrary"
@@ -16,13 +16,13 @@ import { BackToTop } from "./BackToTop"
 import { Footer } from "./Footer"
 import { PageBackdrop, pageBackdrops } from "./PageBackdrop"
 import { KeyPrices } from "./KeyPrices"
+import { HeroEvening } from "./HeroEvening"
 import { Media } from "./Media"
-import { hasMedia, type MediaId } from "./mediaSlots"
+import { hasMedia } from "./mediaSlots"
 import { ServiceIndex } from "./ServiceIndex"
 import { PackageFinder } from "./PackageFinder"
 import { MoreMenu } from "./MoreMenu"
 import { PhoneCollapse } from "./PhoneCollapse"
-import { prices } from "./pricing"
 import { BestDeal, BestDeals } from "./BestDeals"
 import { BotAd } from "./BotAd"
 import { OwnerPanel, PanelTeaser } from "./BotDashboard"
@@ -119,15 +119,11 @@ function FaqItems({ items }: { items: typeof allFaq }) {
   )
 }
 function Home() {
-  const cards: { id: MediaId; title: string; text: string; href: string; link: string; note: string }[] = [
-    { id: "homeNew", title: "Reikia naujos svetainės", text: "Neturite svetainės? Sudėliosime paslaugas, darbus ir kontaktus ten, kur jų ieškos.", href: "/paslaugos/svetaines/", link: "Apie svetainių kūrimą", note: "Nuo " + prices.website },
-    { id: "homeRedesign", title: "Noriu atnaujinti turimą", text: "Turite svetainę, bet ji atrodo pasenusi? Atnaujinsime dizainą ir pritaikysime telefonui, taip pat WordPress.", href: "/paslaugos/svetainiu-atnaujinimas/", link: "Apie svetainės atnaujinimą", note: "Kaina pagal apimtį" },
-  ]
   return <>
     <section className="home-hero">
       <HeroBackdrop />
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
-        <div className="hero-copy lg:col-span-12">
+        <div className="hero-copy lg:col-span-7">
           <p className={eyebrow}>GetIT · Svetainės, pokalbių botai, reklama</p>
           <h1 className="mt-8 max-w-[14ch] text-[clamp(2.75rem,6.6vw,6.4rem)] font-bold leading-[1] tracking-[-.045em]">Programos jūsų verslui</h1>
           <p className="mt-7 max-w-[43ch] text-lg leading-relaxed md:text-xl">Svetainė parodo, ką darote. Botas atsako klientams. Automatizacija perima pasikartojančius darbus. Kainą žinote prieš pradėdami darbą.</p>
@@ -136,41 +132,32 @@ function Home() {
             <Link href="/paslaugos/ai-asistentas/">Pamatyti botą</Link>
           </div>
           <p className="hero-price mt-6 max-w-[48ch] text-sm leading-relaxed">{siteCopy.note}</p>
-          <a href="/kainos/" className="hero-price mt-3 inline-flex min-h-11 items-center gap-3 text-sm"><span>Svetainės nuo <strong>{prices.website}</strong></span><span aria-hidden="true">·</span><span>Pokalbių botas <strong>{prices.chatbot}</strong></span><span aria-hidden="true" className="max-sm:hidden">·</span><span className="max-sm:hidden">Visos kainos</span><ArrowRight className="size-4" /></a>
         </div>
+        <HeroEvening />
       </div>
     </section>
-    <TrustStrip />
+    <section className="home-rise bg-background pt-12 pb-10 md:pt-16 md:pb-14" aria-labelledby="home-services"><div className={wrap}>
+      <h2 id="home-services" className="mb-8 text-3xl leading-tight font-bold tracking-tight md:mb-10 md:text-5xl">Ko reikia jūsų verslui?</h2>
+      <KeyPrices home />
+      <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2"><Link href="/paslaugos/">Visos paslaugos</Link><Link href="/paslaugos/svetainiu-atnaujinimas/">Atnaujinti turimą svetainę</Link></div>
+    </div></section>
+    <section className="home-rise bg-secondary py-14 md:py-20" aria-labelledby="home-works"><div className={wrap}>
+      <h2 id="home-works" className="mb-7 text-3xl leading-tight font-bold tracking-tight md:mb-10 md:text-5xl">Mūsų svetainės. Pasirinkite ir slinkite.</h2>
+      <div className="home-wb"><WorkBrowser /></div>
+      <div className="mt-8"><Link href="/darbai/">Visi darbai</Link></div>
+    </div></section>
     <BotShowcase home />
     <BotPrice link />
     <AdsResults home />
     <div className="bg-secondary"><Packs /></div>
-    <Section number="01" label="Paslaugos" title="Pradėkite nuo tos paslaugos, kurios labiausiai trūksta." sand>
-      <div className="grid gap-6 md:grid-cols-2">
-        {cards.map((item, i) => <article key={item.title} className="lift flex flex-col overflow-hidden rounded-lg border border-foreground/20 bg-background">
-          {hasMedia(item.id) && <Media id={item.id} className="rounded-none" />}
-          <div className="flex flex-1 flex-col p-7 md:p-9">
-            <p className={eyebrow}>0{i + 1} / {item.note}</p>
-            <h3 className="mt-5 text-3xl font-bold tracking-tight">{item.title}</h3>
-            <p className="my-5 max-w-[40ch] text-lg leading-relaxed text-muted-foreground">{item.text}</p>
-            <div className="mt-auto"><Link href={item.href}>{item.link}</Link></div>
-          </div>
-        </article>)}
-      </div>
-      <div className="mt-7"><Link href="/paslaugos/">Visos paslaugos</Link></div>
-    </Section>
+    <TrustStrip />
     <PhoneCollapse title="Atpažįstate savo kasdienybę?"><ServiceScenarios /></PhoneCollapse>
-    <Section number="02" label="Atlikti darbai" title="Mūsų kurtos svetainės.">
-      <ProjectGallery />
-      <div className="mt-9"><Link href="/darbai/">Visi darbai</Link></div>
-    </Section>
-    <Section number="03" label="Pasirinkimas" title="Nuo ko pradėti jūsų projektą?" sand>
+    <Section number="01" label="Pasirinkimas" title="Nuo ko pradėti jūsų projektą?" sand>
       <div className="lg:ml-[25%]"><PackageFinder /></div>
     </Section>
     <Testimonials />
-    <PhoneCollapse title="Nuo pirmo įspūdžio iki užklausos."><StructureExplorer /></PhoneCollapse>
     <StudioScene />
-    <Section number="04" label="Apie mus" title="Kas kuria GetIT?">
+    <Section number="02" label="Apie mus" title="Kas kuria GetIT?">
       <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
         <img src="/img/team/team-professional.webp" alt="Abu GetIT komandos nariai prie šviesios sienos" width={1086} height={1448} loading="lazy" decoding="async" className="aspect-[4/5] w-full max-w-[360px] rounded-lg object-cover lg:col-span-4" />
         <div className="lg:col-span-8">
@@ -180,7 +167,7 @@ function Home() {
       </div>
     </Section>
     <PhoneCollapse title="Patarimai, kaip būti randamam internete"><RelatedArticles path="/" title="Patarimai, kaip būti randamam internete" /></PhoneCollapse>
-    <Section number="05" label="Klausimai" title="Prieš užsakant svetainę." sand>
+    <Section number="03" label="Klausimai" title="Prieš užsakant svetainę." sand>
       <div className="lg:ml-[25%]"><FaqItems items={[allFaq[0], allFaq[5], allFaq[19]]} /><div className="mt-6"><Link href="/duk/">Visi klausimai ir atsakymai</Link></div></div>
     </Section>
   </>

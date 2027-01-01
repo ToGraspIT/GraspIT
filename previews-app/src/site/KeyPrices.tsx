@@ -10,7 +10,7 @@ const items = [
 ]
 
 // The four prices people come for, readable before any paragraph. Everything else on /kainos follows below.
-export function KeyPrices() {
+export function KeyPrices({ home = false }: { home?: boolean }) {
   return <>
     <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">{items.map(item => <li key={item.name} className="border-t border-foreground">
       <a href={item.href} className="group flex h-full items-end justify-between gap-4 py-5 sm:block sm:py-6">
@@ -25,6 +25,6 @@ export function KeyPrices() {
         <span className="mt-3 hidden text-muted-foreground sm:block">{item.note}</span>
       </a>
     </li>)}</ul>
-    <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Kitų paslaugų ir mėnesinių planų kainas rasite žemiau. Ten pat – kas skaičiuojama atskirai.</p>
+    {!home && <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">Kitų paslaugų ir mėnesinių planų kainas rasite žemiau. Ten pat – kas skaičiuojama atskirai.</p>}
   </>
 }
